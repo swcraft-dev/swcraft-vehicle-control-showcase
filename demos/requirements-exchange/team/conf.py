@@ -24,6 +24,10 @@ needs_fields = {
         "description": "The file in the SWCraft model that declares the need.", "nullable": True,
         "parse_dynamic_functions": False,
     },
+    "uuid": {
+        "description": "The UUID of the SWCraft element the need stands for, as the model holds it.", "nullable": True,
+        "parse_dynamic_functions": False,
+    },
 }
 needs_links = {
     "satisfies": {

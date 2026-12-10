@@ -26,7 +26,7 @@ missing: on a copy of the model with one element file deleted, or one key
 removed, exactly the ids only that file carried go missing; and the walk itself
 is exercised on a hand-written contract with JSON files (JSON is YAML), on any
 Python, so its branches are tested where SWCraft is absent too. The element
-count the README states is the number of files the probe walked.
+count the model tour states is the number of files the probe walked.
 
 What this does not reach: "carries" is key presence (the probe's docstring);
 enumeration values and rules are not coverage targets -- a valid model cannot
@@ -440,7 +440,7 @@ class TestProbeHealth(unittest.TestCase):
     def test_the_stated_element_count_is_the_number_of_files_walked(self) -> None:
         walked = {rel for carriers in report()["kinds"].values() for rel in carriers}
         stated = f"{len(walked)} elements"
-        for page in ("README.md", "docs/guide/install-on-a-workstation.md"):
+        for page in ("docs/guide/model-tour.md", "docs/guide/install-on-a-workstation.md"):
             with self.subTest(page=page):
                 text = " ".join((gate.PROJECT_ROOT / page).read_text(encoding="utf-8").split())
                 self.assertIn(stated, text)

@@ -12,7 +12,7 @@ colleague kit, its `README.md`) takes them:
    model check with the one rule it breaks.
 4. [Test tables](test-tables.md) — the tables a test team verifies the architecture against, joined
    with a synthetic test team's review of last week's model, so that every review state shows:
-   accepted, rejected, not reviewed, stale and an orphaned annotation. Its files are under
+   accepted, rejected, not reviewed and stale, and a renamed runnable keeps its review. Its files are under
    `test-tables/`.
 5. [The requirements exchange](requirements-exchange.md) — a walkthrough, in VS Code and on the
    command line. A synthetic requirements team delivers its requirements as a Sphinx-Needs
@@ -84,7 +84,7 @@ each one is a few lines in the editor.
 
 ### The nine demos
 
-The "what the build says" column quotes the message of SWCraft **0.24.0**, the release these demos
+The "what the build says" column quotes the message of SWCraft **0.25.0**, the release these demos
 were measured on. The rule id is what identifies a refusal; the wording of a message may change
 between releases.
 

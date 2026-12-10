@@ -15,22 +15,27 @@ folder, ``demos/test-tables/annotations/``, from the installed SWCraft (``swcraf
    its earlier name ``RefreshThermalStatus``, every reference renamed with it;
 3. ``swcraft generate test-tables`` writes the copy's tables, and the team's columns are
    filled in them as a test team fills them in a spreadsheet tool: every row accepted
-   with the table's verification method (:data:`METHODS`), except the one row the team
-   rejected, with its comment (:data:`REJECTED`). The three tables are written as the
+   with its row kind's verification method (:data:`METHODS`), except the one row the team
+   rejected, with its comment (:data:`REJECTED`). The two tables are written as the
    team hands them back: SWCraft's columns as generated, the team's filled in.
 
 Against the committed model this folder gives every state: ``accepted``; ``rejected``
-(:data:`REJECTED`); ``stale`` (``DiagnosticManager``'s component row: a component row
-records its runnable *count*, two last week and three now); ``not-reviewed`` (the rows of
-``ConfirmSnapshotStored`` and of ``UpdateThermalStatus``, new since); and one orphaned
-annotation (the ``RefreshThermalStatus`` row, whose identity no longer exists). The
-states are held by ``tests/test_test_tables.py``. No git history is read: last week's
-model is this week's with the two edits undone.
+(:data:`REJECTED`); two ``stale`` rows -- in ``components.csv`` the runnable row of
+``UpdateThermalStatus`` (the rename keeps the runnable's ``uuid``, so the team's
+``RefreshThermalStatus`` annotation joins it by ``row_uuid``; the runnable declares no
+``symbol``, so its name is its entry point and the rename changes a fact), and in
+``scheduling.csv`` its entry row in ``Task_100ms`` (an entry hashes no symbol, so the rename
+alone would keep it; its ``position`` moved from 3 to 4 when ``ConfirmSnapshotStored`` was
+listed ahead of it); ``not-reviewed`` (the runnable row and the entry row of
+``ConfirmSnapshotStored``, new since); and no orphaned annotation. ``DiagnosticManager``'s
+component row stays accepted: a type row hashes none of its runnables. The states are held
+by ``tests/test_test_tables.py``. No git history is read: last week's model is this week's
+with the two edits undone.
 
 ``--check`` writes nothing and exits 1 when a committed file differs, byte for byte, from
 what this script would write; a write replaces the folder's files and removes a file the
-script no longer writes. Operating-system litter (``scripts/repository_rules.py``'s ``IGNORED_NAMES``) is
-neither compared nor removed. It needs SWCraft at the pinned release
+script no longer writes. Operating-system litter (``scripts/repository_rules.py``'s
+``IGNORED_NAMES``) is neither compared nor removed. It needs SWCraft at the pinned release
 (``scripts/pinned_swcraft.py``, shared with the requirements exchange's generator); a
 failure of any step is one ``Error:`` line and exit 2. Maintainer tooling, not a kit
 member. Run it again when the model changes and ``tests/test_test_tables.py`` fails.
@@ -59,7 +64,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ANNOTATIONS_DIR = PROJECT_ROOT / "demos" / "test-tables" / "annotations"
 #: What the temporary copy holds: the manifest and the model, nothing else is read.
 COPIED = ("swcraft.yaml", "model")
-TABLES = ("components.csv", "component-placement.csv", "runnable-scheduling.csv")
+TABLES = ("components.csv", "scheduling.csv")
 TEAM_COLUMNS = ("verification_method", "comment", "accepted", "accepted_facts_hash")
 
 #: The runnable added this week: removed, with its mapping and its sequence step.
@@ -84,16 +89,17 @@ RENAMES = (
     "sequences/thermal_status_display.yaml",
 )
 
-#: How the team verifies the rows of each table.
+#: How the team verifies the rows of each kind: a table holds a group kind and its child kind.
 METHODS = {
-    "components.csv": "Review of the component's configuration against the architecture",
-    "component-placement.csv": "Inspection of the generated RTE and OS configuration",
-    "runnable-scheduling.csv": "Timing measurement on the target",
+    "component": "Review of the component's configuration against the architecture",
+    "runnable": "Timing measurement on the target",
+    "task": "Inspection of the generated OS configuration",
+    "entry": "Inspection of the generated RTE and OS configuration",
 }
 #: The one row the team rejected, and why.
 REJECTED = (
-    "runnable-scheduling.csv",
-    "occurrence:Chassis/BrakeSubsystem/BrakeThermalProtection:InitThermalProtection",
+    "components.csv",
+    "runnable:BrakeThermalProtection:InitThermalProtection",
     "Mapped to no task, so there is no schedule to verify; we need the task that runs its init event "
     "before we can accept it.",
 )
@@ -148,7 +154,7 @@ def annotate(table: str, text: str) -> str:
     rejected_table, rejected_row, rejected_comment = REJECTED
     found = False
     for row in rows:
-        row["verification_method"] = METHODS[table]
+        row["verification_method"] = METHODS[row["row_id"].partition(":")[0]]
         if (table, row["row_id"]) == (rejected_table, rejected_row):
             row["accepted"], row["comment"] = "no", rejected_comment
             found = True
@@ -160,7 +166,7 @@ def annotate(table: str, text: str) -> str:
 
 
 def outputs(swcraft: str, project_root: Path = PROJECT_ROOT) -> dict[str, bytes]:
-    """The three annotated tables of last week's model, by file name."""
+    """The two annotated tables of last week's model, by file name."""
     with tempfile.TemporaryDirectory() as temporary:
         copy = Path(temporary) / "project"
         copy.mkdir()

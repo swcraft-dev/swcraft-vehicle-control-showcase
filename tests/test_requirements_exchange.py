@@ -100,7 +100,8 @@ COPIED = ("swcraft.yaml", "model", "experiments", "demos")
 STUB = "HAZ_BTP_BRAKE_FADE"
 CHANGED = "SWR-THP-003"
 WITHDRAWN = "SWR-BRK-011"
-CHANGED_HOLDER = "PORT-BrakeThermalProtection-pPermittedBrakeAction"
+#: The element whose link to ``CHANGED`` turns unconfirmed at delivery 1.1, as a key target addresses it.
+CHANGED_HOLDER = {"kind": "port", "owner": "BrakeThermalProtection", "name": "pPermittedBrakeAction"}
 PREPARED_SCRIPT = PROJECT_ROOT / "scripts" / "generate_requirements_prepared.py"
 #: Where the page's two hand links stand in the panel's row order: the third row and the
 #: fourth -- the panel shows a window of three rows, so the fourth is the **first** row under
@@ -154,6 +155,8 @@ LINK_LIMITS = (
 )
 #: A component member kind -> its need id prefix; every other kind -> its layer's prefix.
 MEMBER_PREFIX = {"port": "PORT", "runnable": "RUN"}
+#: A component member kind -> the list of its component file that holds it.
+MEMBER_LIST = {"port": "ports", "runnable": "runnables"}
 LAYER_PREFIX = {
     "swc": "SWC",
     "interface": "IF",
@@ -164,6 +167,8 @@ LAYER_PREFIX = {
     "processor": "HW",
     "memory": "HW",
 }
+#: The prefixes whose elements hold no UUID and keep a name-form need id.
+NAME_FORM_PREFIXES = {"TASK", "HW"}
 
 
 PREPARED = gate.load_script("generate_requirements_prepared")
@@ -194,11 +199,55 @@ def with_unallocated(by_design: list[str], need_ids: list[str]) -> list[str]:
     return sorted([*by_design, *(UNALLOCATED_WARNING.format(id=need_id) for need_id in need_ids)])
 
 
-def element_need_id(target: dict[str, Any]) -> str:
-    """The id SWCraft's needs file gives the element a key target addresses."""
+def need_prefix_and_title(target: dict[str, Any]) -> tuple[str, str]:
+    """The need id prefix of a key target's kind and the title of its need, the element's dotted name
+    (``owner.name`` for a port or a runnable, ``name`` otherwise)."""
     if target["kind"] in MEMBER_PREFIX:
-        return f"{MEMBER_PREFIX[target['kind']]}-{target['owner']}-{target['name']}"
-    return f"{LAYER_PREFIX[target['kind']]}-{target['name']}"
+        return MEMBER_PREFIX[target["kind"]], f"{target['owner']}.{target['name']}"
+    return LAYER_PREFIX[target["kind"]], target["name"]
+
+
+def need_id_by(prefix: str, title: str, needs: dict[str, Any]) -> str:
+    """The one need of *needs* whose id has *prefix* and whose title is *title*."""
+    found = [need_id for need_id, need in needs.items() if need_id.startswith(f"{prefix}-") and need["title"] == title]
+    if len(found) != 1:
+        raise AssertionError(f"{len(found)} needs of prefix {prefix}- titled {title!r}, expected one: {found}")
+    return found[0]
+
+
+def element_need_id(target: dict[str, Any], needs: dict[str, Any]) -> str:
+    """The id SWCraft's needs file *needs* gives the element a key target addresses.
+
+    An element holding a UUID is published as ``<PREFIX>-<uuid>`` (SWCraft 0.25.0), so the id is
+    looked up by the kind's prefix and the element's title, not built; :meth:`TestTheWalk.check_needs`
+    and :class:`TestQuotedNeedIds` hold the id's UUID part against the model.
+    """
+    return need_id_by(*need_prefix_and_title(target), needs)
+
+
+def uuid_need_id(prefix: str, uuid: str) -> str:
+    """The need id SWCraft 0.25.0 gives an element holding *uuid*: the kind's *prefix* and the UUID with
+    a ``DCE:`` prefix dropped, lowercase; the need's ``uuid`` field keeps the model's spelling."""
+    bare = uuid[len("DCE:"):] if uuid.upper().startswith("DCE:") else uuid
+    return f"{prefix}-{bare.lower()}"
+
+
+def model_uuid(path: Path, member: tuple[str, str] | None = None) -> str | None:
+    """The ``uuid`` line of the element YAML file at *path*, or of its *member* ``(list, name)``
+    (``("ports", "pPermittedBrakeAction")``); None when it holds none."""
+    text = path.read_text(encoding="utf-8")
+    found = gate.yaml_uuids(text) if member is None else gate.yaml_uuids(text, member[1], member[0])
+    if len(found) > 1:
+        raise AssertionError(f"{path.name}: {len(found)} uuid lines for {member or 'the element'}: {found}")
+    return found[0] if found else None
+
+
+def element_model_uuid(path: Path, kind: str, title: str) -> str | None:
+    """The ``uuid`` line the model file at *path* holds for the element of *kind* titled *title*
+    (every other kind is its own file)."""
+    if kind in MEMBER_LIST:
+        return model_uuid(path, (MEMBER_LIST[kind], title.partition(".")[2]))
+    return model_uuid(path)
 
 
 def address(target: dict[str, Any]) -> str:
@@ -441,6 +490,60 @@ class TestThePage(unittest.TestCase):
                 self.assertIn(sentence, text)
 
 
+#: The deck's Markdown sources, the one for the room and the public one.
+DECK_SOURCES = tuple(
+    PROJECT_ROOT / "demos" / f"requirements-exchange-presentation{audience}.md" for audience in ("", "-public")
+)
+#: The page and the deck's sources and HTML copies: where a UUID-form need id is quoted.
+QUOTING_FILES = (PAGE, *DECK_SOURCES, *(source.with_suffix(".html") for source in DECK_SOURCES))
+#: The need id prefixes of the elements that hold a UUID.
+UUID_PREFIXES = sorted({*MEMBER_PREFIX.values(), *LAYER_PREFIX.values()} - NAME_FORM_PREFIXES)
+#: A need id of an element holding a UUID, as a page quotes it.
+UUID_NEED_ID_RE = re.compile(
+    rf"\b(?P<prefix>{'|'.join(UUID_PREFIXES)})"
+    r"-[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\b"
+)
+#: A need id prefix of a component member -> its kind.
+MEMBER_KIND = {prefix: kind for kind, prefix in MEMBER_PREFIX.items()}
+
+
+class TestQuotedNeedIds(unittest.TestCase):
+    """The UUID-form ids the page and the deck quote are the model's: a renewed UUID fails here."""
+
+    def setUp(self) -> None:
+        self.needs = json.loads(handover_file("1.0").read_text(encoding="utf-8"))["versions"]["1.0"]["needs"]
+
+    def test_each_quoted_id_is_a_need_of_the_site_with_the_models_uuid(self) -> None:
+        for path in QUOTING_FILES:
+            text = path.read_text(encoding="utf-8")
+            quoted = {match.group(0): match.group("prefix") for match in UUID_NEED_ID_RE.finditer(text)}
+            self.assertTrue(quoted, project_relative(path))
+            for need_id, prefix in sorted(quoted.items()):
+                with self.subTest(file=project_relative(path), need=need_id):
+                    self.assertIn(need_id, self.needs)
+                    need = self.needs[need_id]
+                    self.assertEqual(uuid_need_id(prefix, need["uuid"]), need_id)
+                    kind = MEMBER_KIND.get(prefix, "")
+                    model_file = PROJECT_ROOT / "model" / need["swcraft_path"]
+                    self.assertEqual(element_model_uuid(model_file, kind, need["title"]), need["uuid"])
+
+    def test_the_quoted_port_is_the_changed_holder(self) -> None:
+        holder = element_need_id(CHANGED_HOLDER, self.needs)
+        for path in QUOTING_FILES:
+            text = path.read_text(encoding="utf-8")
+            ports = {match.group(0) for match in UUID_NEED_ID_RE.finditer(text) if match.group("prefix") == "PORT"}
+            with self.subTest(file=project_relative(path)):
+                self.assertEqual({holder}, ports)
+
+    def test_the_decks_port_excerpt_holds_the_models_uuid_line(self) -> None:
+        holder = self.needs[element_need_id(CHANGED_HOLDER, self.needs)]
+        expected = element_model_uuid(PROJECT_ROOT / "model" / holder["swcraft_path"], "port", holder["title"])
+        for path in DECK_SOURCES:
+            with self.subTest(file=project_relative(path)):
+                found = gate.yaml_uuids(path.read_text(encoding="utf-8"), CHANGED_HOLDER["name"])
+                self.assertEqual([expected], found)
+
+
 class TestTheWalk(unittest.TestCase):
     """``demos/requirements-exchange.md`` on the command line, on a temporary copy."""
 
@@ -548,7 +651,7 @@ class TestTheWalk(unittest.TestCase):
             self.assertEqual("1.0", needs_file["current_version"])
             needs = needs_file["versions"]["1.0"]["needs"]
             self.check_needs(walk, needs, answer, linked_by_key, delivery_ids("1.0"))
-            self.assertIn(CHANGED, needs[CHANGED_HOLDER].get("satisfies", []))
+            self.assertIn(CHANGED, needs[element_need_id(CHANGED_HOLDER, needs)].get("satisfies", []))
             self.assertEqual(
                 52, len(needs), "demos/requirements-exchange.md, step 3 states that dist/needs.json holds 52 needs"
             )
@@ -585,8 +688,9 @@ class TestTheWalk(unittest.TestCase):
             needs_file = walk.generate_needs()
             self.assertEqual("1.1", needs_file["current_version"])
             needs = needs_file["versions"]["1.1"]["needs"]
-            self.assertIn(CHANGED, needs[CHANGED_HOLDER].get("satisfies_unconfirmed", []))
-            self.assertNotIn(CHANGED, needs[CHANGED_HOLDER].get("satisfies", []))
+            holder = needs[element_need_id(CHANGED_HOLDER, needs)]
+            self.assertIn(CHANGED, holder.get("satisfies_unconfirmed", []))
+            self.assertNotIn(CHANGED, holder.get("satisfies", []))
             self.assertFalse(any(WITHDRAWN in json.dumps(need) for need in needs.values()))
             walk.keep("1.1-unconfirmed")
             self.assert_handover(walk, "1.1-unconfirmed")
@@ -619,8 +723,9 @@ class TestTheWalk(unittest.TestCase):
             needs_file = walk.generate_needs()
             self.assertEqual("1.1", needs_file["current_version"])
             needs = needs_file["versions"]["1.1"]["needs"]
-            self.assertIn(CHANGED, needs[CHANGED_HOLDER].get("satisfies", []))
-            self.assertNotIn(CHANGED, needs[CHANGED_HOLDER].get("satisfies_unconfirmed", []))
+            holder = needs[element_need_id(CHANGED_HOLDER, needs)]
+            self.assertIn(CHANGED, holder.get("satisfies", []))
+            self.assertNotIn(CHANGED, holder.get("satisfies_unconfirmed", []))
             self.check_needs(walk, needs, answer, [n for n in linked_by_key if n != WITHDRAWN], delivery_ids("1.1"))
             walk.keep("1.1-confirmed")
             self.assert_handover(walk, "1.1-confirmed")
@@ -652,18 +757,28 @@ class TestTheWalk(unittest.TestCase):
         """Every key element a need satisfying its requirement, with its file; the stale case; no incoming need."""
         for need_id in linked_by_key:
             for target in answer[need_id]:
-                element = element_need_id(target)
+                element = element_need_id(target, needs)
                 with self.subTest(requirement=need_id, element=element):
                     self.assertIn(element, needs)
                     self.assertIn(need_id, needs[element].get("satisfies", []))
                     path = needs[element].get("swcraft_path", "")
                     self.assertTrue(path)
                     self.assertTrue((walk.root / "model" / path).is_file(), path)
+                    self.assert_uuid_form(needs[element], target, walk.root / "model" / path)
         for holder in STALE_HOLDERS:
-            self.assertIn(STALE_REQUIREMENT, needs[f"IF-{holder}"].get("satisfies_unconfirmed", []), holder)
+            interface = need_id_by(LAYER_PREFIX["interface"], holder, needs)
+            self.assertIn(STALE_REQUIREMENT, needs[interface].get("satisfies_unconfirmed", []), holder)
         self.assertEqual([], sorted(set(needs) & {*incoming, STUB}))
         for need in needs.values():
             self.assertTrue(need.get("swcraft_path"), need["id"])
+
+    def assert_uuid_form(self, need: dict[str, Any], target: dict[str, Any], path: Path) -> None:
+        """An element holding a UUID is the need ``<prefix>-<uuid>``, its ``uuid`` the model file's line."""
+        prefix, title = need_prefix_and_title(target)
+        uuid = need.get("uuid")
+        if uuid is not None:
+            self.assertEqual(uuid_need_id(prefix, uuid), need["id"])
+        self.assertEqual(element_model_uuid(path, target["kind"], title), uuid, need["id"])
 
 
 if __name__ == "__main__":

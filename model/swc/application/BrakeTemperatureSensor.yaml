@@ -6,16 +6,21 @@ ports:
   interface: IBrakeTemperature
   satisfies:
   - REQ_SHOWCASE_BASELINE_001@1
+  uuid: 9719553e-15b3-4820-aa6d-0c88eb968b06
 runnables:
 - name: PublishBrakeTemperature
   events:
   - type: timing
     period: 0.05
+    uuid: 7a40117f-52e9-46a4-99ed-d858cb3b0b41
   writes:
   - port: pBrakeTemperature
     element: temperature
+    uuid: 3ee3c643-d66b-4821-a932-3dbdd8ce9c53
   - port: pBrakeTemperature
     element: wheelTemperatures
+    uuid: e8eeabfd-14ea-4de5-b486-4736633ccea3
+  uuid: fa5b6308-2d64-4f68-b190-a140929c2373
 memory:
   RAM: 2048
 handle_termination_and_restart: no_support
@@ -23,3 +28,4 @@ data_type_mappings:
 - BrakeThermalMappings
 satisfies:
 - REQ_BTP_DECOMP_MAIN@1
+uuid: 7e7d81fb-e81c-4adf-85a4-cf49659bd4c2

@@ -4,10 +4,14 @@ elements:
 - name: sampleCount
   type: uint8
   description: Number of samples the snapshot holds.
+  uuid: ced270f7-d372-4fdd-a94a-ae6bd3fc1914
 - name: temperatures
   type: WheelTemperatures_Impl
   description: The four wheel brake temperatures at the time of the snapshot.
+  uuid: 2b5144b3-3739-4931-ad28-2b0df943f86f
 - name: counter
   type: PlatformCounter16
   description: The platform counter value when the snapshot was taken.
+  uuid: e8da49dc-c7e9-4e81-b19b-b68c1ab52911
 description: A diagnostic snapshot of the brake temperatures, returned by the diagnostic service.
+uuid: 2a59d9ef-8018-4ab1-bd51-15aed21c4dd4

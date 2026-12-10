@@ -4,4 +4,6 @@ data_elements:
 - name: permittedAction
   application_type: ThermalProtectionState
   asil: B
+  uuid: 276adced-ddd5-4765-955d-d8e3fa034361
   init: NORMAL
+uuid: d57f450c-a165-479e-9d17-fe24fe88b6a6

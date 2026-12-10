@@ -68,7 +68,7 @@ __all__ = ["IGNORED_NAMES", "SITE_REFUSED_NAMES", "ManifestError", "parse_toolch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 KIT_NAME = "vehicle-control-showcase"
-DEFAULT_VERSION = "0.24.0"
+DEFAULT_VERSION = "0.25.0"
 OVERLAY_DIR = PROJECT_ROOT / "kit" / "overlay"
 #: The install page, relative to a project root: the one path both the default and ``main``'s
 #: ``--project-root`` read, so it is written once.
@@ -107,7 +107,7 @@ PROJECT_FILES = (
 #: the architect's mapping, the answer key, the prepared links, the team's two
 #: deliveries, the team's Sphinx project (its ``conf.py``, its ``requirements.txt`` and
 #: both sources) and the three needs files the ready-made sites were built from; and the
-#: test tables: ``demos/test-tables.md`` and the test team's three annotated tables, which
+#: test tables: ``demos/test-tables.md`` and the test team's two annotated tables, which
 #: ``.vscode/settings.json`` names as the annotations folder. Nothing
 #: else under ``demos/`` ships beyond :data:`DEMO_TREES`: not the team's copy of the
 #: architecture (``team/swcraft/``, written in step 4), not the tests that run the demos,
@@ -137,8 +137,7 @@ DEMO_FILES = (
     "demos/requirements-exchange/sites/1.1-confirmed.needs.json",
     "demos/test-tables.md",
     "demos/test-tables/annotations/components.csv",
-    "demos/test-tables/annotations/component-placement.csv",
-    "demos/test-tables/annotations/runnable-scheduling.csv",
+    "demos/test-tables/annotations/scheduling.csv",
 )
 #: The requirements team's ready-made sites, which steps 4 and 5 open, and delivery 1.0's site
 #: as the team built it before any handover (``1.0-original``): every file under each

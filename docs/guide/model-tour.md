@@ -7,14 +7,14 @@ checked, and how the demo is released. Paths on this page are from the repositor
 ## The storefront
 
 The model on `main` is the **storefront**: one coherent vehicle-control story that uses every kind
-and every field of the model contract of the SWCraft release it is pinned to, **SWCraft 0.24.0**
-(model contract `12.7.1`). Enumeration values and rules are not coverage targets: not
+and every field of the model contract of the SWCraft release it is pinned to, **SWCraft 0.25.0**
+(model contract `12.10.0`). Enumeration values and rules are not coverage targets: not
 every value of an enumeration is used, and a valid model breaks no rule — showing a rule is what
 the rejected changes below are for.
 
 ## What the model shows
 
-76 elements in the fifteen layers of contract `12.7.1`. Brake Thermal
+76 elements in the fifteen layers of contract `12.10.0`. Brake Thermal
 Protection is the feature, committed, inside a three-level vehicle: `VehicleControl` holds
 `Chassis`, which holds `BrakeSubsystem`, with boundary ports and delegations on the two nested
 compositions; the root holds the connectors between its members. Seven components — six
@@ -62,11 +62,40 @@ its own could not contain. `swcraft metrics --project swcraft.yaml` reports what
 architecture is in and where it is heading — on this model one hub, `BrakeThermalProtection` — with
 no overall score; it is no gate.
 
-## What SWCraft 0.24.0 changes for the project
+## What SWCraft 0.25.0 changes for the project
 
-Nothing in the model: contract `12.7.1` is a patch
-that adds, removes and renames nothing, and the build's ARXML, needs file and component exports are
-the same bytes as 0.23.0's. Two things around it change:
+Every element keeps its AUTOSAR `UUID`. Contract `12.10.0` gives 42 kinds a `uuid` field, so a tool
+that recognises an element by its UUID still recognises it after a rename and a re-export:
+
+- **The model holds its UUIDs.** One `swcraft uuid assign --project swcraft.yaml` gave 165 UUIDs to
+  49 elements and their members and added only `uuid` lines. Without them `check-model` warns
+  `identity.missing-uuid` once per element, and `--warnings-as-errors` refuses the model; with them
+  it prints the 4 warnings by design again. `swcraft uuid renew` repairs a UUID held twice; this model
+  holds none twice.
+- **The ARXML carries them.** The build writes each element's `UUID` attribute, 163 of them: the
+  platform's `NvM` stub and its port hold the other two and are written as no element. With the
+  attributes taken out, the ARXML and the four component exports are the same bytes as 0.24.0's.
+  The interface and type stubs, `INvStorage` among them, carry no UUID, so chat step 4's change to
+  `INvStorage` shows no `uuid` line.
+- **`dist/needs.json` names an element by its UUID.** A need of a component, port, runnable,
+  interface or composition that holds a UUID is `SWC-<uuid>`, `PORT-<uuid>`, … with a `uuid` field;
+  18 of the 33 needs. The requirements team's `conf.py` declares `uuid` and its mapping ignores it,
+  and its site shows the UUID-form ids, so its links hold after a rename
+  (`demos/requirements-exchange.md`).
+- **The test tables are `schema_version` `3.0.0`**: two grouped tables, `components.csv` (each
+  component type, then its runnables) and `scheduling.csv` (each task, then its entries), with
+  `row_uuid` after `row_id`, the UUID of the one element the row stands for. An annotation joins its
+  row by `row_uuid`, so the test team's verdicts on the renamed runnable and on its entry are kept and
+  flagged `stale`, with no orphan (`demos/test-tables.md`).
+- **A `true` or `false` in a number field is refused.** The model holds none, and `check-model`
+  reported none before the UUIDs were assigned.
+- **The clients' files list the `uuid` field.** Copilot's agent profile and Kiro's steering, from a
+  fresh 0.25.0 scaffold, add it to the 42 kinds SWCraft writes as ARXML elements; requirements,
+  tasks, sequences and hardware have none.
+
+## The model guard and the `.env`
+
+Since SWCraft 0.24.0 two things around the model hold:
 
 - **The model guard refuses a path that names the model.** A path that holds the model folder's
   name as one of its parts (`notes/model/x.md`) or ends like a model file
@@ -106,8 +135,8 @@ one; `docs/briefs/FB-SHOWCASE-001-brake-thermal-protection.md` § 5 names them.
 
 `tests/test_model_coverage.py` reads the model contract of the **installed**
 SWCraft and fails when a kind or a field of it is absent from the model, or when the model carries a
-key that contract does not declare. On SWCraft 0.24.0 the model carries 67 of 67 kinds and 359 of
-359 fields, with no undeclared key, and passes `swcraft check-model` with no error and **exactly 4
+key that contract does not declare. On SWCraft 0.25.0 the model carries 67 of 67 kinds and 401 of
+401 fields, with no undeclared key, and passes `swcraft check-model` with no error and **exactly 4
 warnings, by design**: `HAZ_BTP_BRAKE_FADE` is a stub, the placeholder the requirements import
 writes for a parent it does not have — here the hazard the safety goal derives from — and every
 stub is a warning; and three are one stale case:
@@ -167,7 +196,8 @@ where each one runs, each runnable's task, period and budget — as CSV tables, 
 own columns to them by row. A synthetic test team's review of last week's model is committed under
 `demos/test-tables/annotations/` (written by `scripts/generate_test_annotations.py` from a copy of
 the model with this week's two changes undone), so the *Test Tables* tab shows every review state —
-accepted, one rejected with the team's comment, not reviewed, stale and an orphaned annotation.
+accepted, one rejected with the team's comment, not reviewed and stale, and a renamed runnable keeps
+its review, flagged stale, with no orphaned annotation.
 `demos/test-tables.md` reads it; `tests/test_test_tables.py` holds every state.
 
 ## Chat with the model, in GitHub Copilot and in Kiro
@@ -225,9 +255,9 @@ or ISO 26262 qualification claim.
 ## Setup and build
 
 **This project installs nothing.** The SWCraft toolchain is installed **once per machine** from
-the workstation archive. Download `swcraft-0.24.0-<platform>.zip` (`linux-x64`, `windows-x64` or
+the workstation archive. Download `swcraft-0.25.0-<platform>.zip` (`linux-x64`, `windows-x64` or
 `macos-arm64`) and its `SHA256SUMS-<platform>` from the Releases page of SWCraft's repository,
-<https://github.com/swcraft-dev/swcraft/releases/tag/v0.24.0>, check the zip's SHA-256 against its
+<https://github.com/swcraft-dev/swcraft/releases/tag/v0.25.0>, check the zip's SHA-256 against its
 line in that file (`WI-SHOWCASE-001` § 8.3 has the commands), and unpack it. On macOS, clear the
 quarantine flag on the unpacked folder once before the installer, since the archive is not signed:
 

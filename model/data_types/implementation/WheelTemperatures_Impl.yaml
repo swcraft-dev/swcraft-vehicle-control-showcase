@@ -5,3 +5,4 @@ length: 4
 element_name: temperature
 description: Stored layout of the four wheel brake temperatures.
 package: Brake
+uuid: d1787274-6df1-4766-a7e0-82cdaa121de7

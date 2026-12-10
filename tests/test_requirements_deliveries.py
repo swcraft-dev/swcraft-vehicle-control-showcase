@@ -266,8 +266,27 @@ class TestTeamProject(unittest.TestCase):
         self.assertIn(f'        "target_url": "{TARGET_URL}",', region)
         self.assertIn('        "json_path": "swcraft/needs.json",', region)
         self.assertEqual(4, sum(line.count('"parse_conditions": False') for line in region))
-        self.assertEqual(5, sum(line.count('"parse_dynamic_functions": False') for line in region))
+        self.assertEqual(6, sum(line.count('"parse_dynamic_functions": False') for line in region))
         self.assertEqual(2, sum(line.count('"allow_dead_links": True') for line in region))
+
+    def test_the_region_declares_the_uuid_field_as_text(self) -> None:
+        """SWCraft 0.25.0 writes ``uuid`` on every element need; undeclared, a ``-W`` build fails."""
+        region = self.region()
+        fields = region[region.index("needs_fields = {") : region.index("needs_links = {")]
+        start = fields.index('    "uuid": {')
+        entry = fields[start : fields.index("    },", start) + 1]
+        self.assertTrue(any('"nullable": True' in line for line in entry), entry)
+        self.assertTrue(any('"parse_dynamic_functions": False' in line for line in entry), entry)
+        # No ``type``: Sphinx-Needs then reads the field as a string, as SWCraft's guide declares it.
+        self.assertFalse(any('"type"' in line for line in entry), entry)
+
+    def test_the_mapping_ignores_the_uuid_field(self) -> None:
+        """The team's needs carry ``uuid`` once its conf declares it; the import does not read it."""
+        lines = MAPPING.read_text(encoding="utf-8").splitlines()
+        ignore = [line for line in lines if line.startswith("ignore:")]
+        self.assertEqual(1, len(ignore), ignore)
+        keys = [key.strip() for key in ignore[0].partition(":")[2].strip().strip("[]").split(",")]
+        self.assertIn("uuid", keys)
 
     def test_the_conditional_follows_the_region(self) -> None:
         tail = self.lines[self.lines.index(REGION_END) + 1 :]

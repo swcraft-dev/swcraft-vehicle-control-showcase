@@ -6,12 +6,17 @@ wcet: 12000us
 runnables:
 - instance: Chassis/BrakeSubsystem/FrontBrakeSensor
   runnable: PublishBrakeTemperature
+  uuid: 164b6dfe-93cc-4dac-85ee-9501bd736079
 - instance: Chassis/RearBrakeSensor
   runnable: PublishBrakeTemperature
+  uuid: 77aecac8-cdff-46a8-a872-ed5a364046fb
 - swc: BrakeThermalProtection
   runnable: EvaluateThermalProtection
+  uuid: fca9f032-ffc6-4dcc-b390-c64374a444c7
 - swc: BrakeController
   runnable: ProcessBrakeRequest
+  uuid: 8704a6a3-4087-4d64-a7cb-c0d85b9625fe
 satisfies:
 - REQ_BTP_CORE_LOAD@1
 - REQ_BTP_EXECUTION_CONTEXT@1
+uuid: e244d057-f271-4dd0-beea-5819154e665a

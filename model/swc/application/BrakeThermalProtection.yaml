@@ -16,11 +16,13 @@ ports:
     handle_out_of_range: saturate
     uses_end_to_end_protection: true
     init: 25
+  uuid: 7faa90f9-4371-409d-9a56-e7b465c593ce
   measures:
     wheelTemperatures: Feeds only the thermal status, never the permitted brake action; range-checked before use; illustrative.
 - name: rBrakeRequest
   direction: require
   interface: IBrakeRequest
+  uuid: 43a2cbaa-14c8-4827-95a5-ed5cf2b6f4e7
 - name: rOperatingState
   direction: require
   interface: IVehicleOperatingState
@@ -28,31 +30,40 @@ ports:
   measures:
     state: Plausibility check against the brake request; illustrative.
     vehicleSpeed: Read by no runnable of this component; illustrative.
+  uuid: f6f19b3b-9570-4757-87ae-d715f11aeddd
 - name: pPermittedBrakeAction
   satisfies:
   - REQ_SHOWCASE_FEATURE_001@1
+  uuid: ac1bf963-3af8-4e4a-88e1-b343f9f09c0b
   direction: provide
   interface: IPermittedBrakeAction
 - name: pThermalProtectionStatus
   direction: provide
   interface: IThermalProtectionStatus
+  uuid: 0ae7c4e8-bd6c-4beb-885f-2458b62b39ea
 - name: pThermalProtectionEvent
   direction: provide
   interface: IThermalProtectionEvent
+  uuid: 3c706405-03c9-4f69-8482-72ab5b52daed
 runnables:
 - name: InitThermalProtection
   events:
   - type: init
     name: IT_ThermalProtectionStart
+    uuid: 3e55ec71-d4b5-4a52-8c60-8ca53bac6fba
   writes:
   - port: pPermittedBrakeAction
     element: permittedAction
+    uuid: c15029c8-6230-497c-9c06-f9b9a5b73517
   writes_variables:
   - variable: FilteredBrakeTemperature
     name: WV_InitFilteredBrakeTemperature
+    uuid: 25ce57ee-54e9-4d02-9d56-c457305fff92
   - variable: DerateStepCount
+    uuid: a1172f02-0061-4853-a354-3c48030017fa
   can_enter:
   - area: ThermalState
+  uuid: 2d45a73c-30cc-45d3-bd70-49aaceee1da8
 - name: EvaluateThermalProtection
   description: Compares the brake temperature against the derating thresholds and publishes the permitted action.
   symbol: Btp_EvaluateThermalProtection
@@ -61,6 +72,7 @@ runnables:
   - type: timing
     period: 0.05
     name: TMT_Evaluate50ms
+    uuid: 4af72762-1e24-4594-81a0-70dec7a7c011
   wcet: 3500us
   wcet_type: gross
   reads:
@@ -68,48 +80,63 @@ runnables:
     element: temperature
     by: value
     name: R_BrakeTemperature
+    uuid: 3b513dea-a05e-4844-8793-fbfa1f4a7892
   - port: rBrakeTemperature
     element: wheelTemperatures
+    uuid: 284fb2d4-c7ba-486a-bece-4ed101a25852
   - port: rBrakeRequest
     element: request
     by: implicit
+    uuid: 78c2b25b-0593-40c9-8620-28d0d636d8ab
   - port: rOperatingState
     element: state
     by: implicit
+    uuid: d03e7000-6afd-4a97-ab4d-0a849a6be5f1
   writes:
   - port: pPermittedBrakeAction
     element: permittedAction
     by: implicit
     name: W_PermittedAction
+    uuid: 3f65555a-8950-43f3-88e0-c625616da226
   - port: pThermalProtectionStatus
     element: status
+    uuid: 1804b9ad-6f9d-4eda-a523-8713466a650b
   - port: pThermalProtectionEvent
     element: event
+    uuid: 3d588407-414d-4336-816e-1b6bef94ba73
   reads_variables:
   - variable: FilteredBrakeTemperature
     name: RV_FilteredBrakeTemperature
+    uuid: 500840d7-fd9d-43b7-995f-7cbecfba64e0
   - variable: DerateStepCount
+    uuid: e4419363-70b9-44e1-8c3f-4ac9f869fd05
   writes_variables:
   - variable: FilteredBrakeTemperature
+    uuid: bdf5ccad-583c-4d0c-8d00-8fa292ffae54
   - variable: DerateStepCount
+    uuid: fcff2d37-aa8c-494c-a79b-a44e68d6cec5
   runs_inside:
   - area: ThermalState
   satisfies:
   - REQ_SHOWCASE_FEATURE_001@1
+  uuid: efdf02c5-4362-423f-84dc-9c5bfe221655
 variables:
 - name: FilteredBrakeTemperature
   access: implicit
   application_type: BrakeTemperature_C
   init: 25
   sw_calibration_access: read_only
+  uuid: 34b9c2e4-bcf2-49ab-86ae-8842dca152ce
   description: The brake temperature after filtering, which the 50 ms evaluation compares against the derating thresholds.
 - name: DerateStepCount
   access: explicit
   implementation_type: uint16
   init: 0
+  uuid: 6310424f-3e7b-46b8-8429-3cc377e18316
 exclusive_areas:
 - name: ThermalState
   description: Guards the derating state the start-up and the 50 ms evaluation share.
+  uuid: 61da6427-54ab-4a93-ad51-30378a94360c
 memory:
   RAM: 4096
 handle_termination_and_restart: no_support
@@ -117,3 +144,4 @@ data_type_mappings:
 - BrakeThermalMappings
 satisfies:
 - REQ_BTP_DECOMP_MONITOR@1
+uuid: 79f9441a-7197-4385-8bfc-b2e1ceedb4e6

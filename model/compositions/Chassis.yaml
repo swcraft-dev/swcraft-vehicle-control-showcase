@@ -9,35 +9,45 @@ ports:
   - name: rOperatingState
     direction: require
     interface: IVehicleOperatingState
+    uuid: 69c31737-478d-46bc-b511-999063463458
   - name: pThermalProtectionStatus
     direction: provide
     interface: IThermalProtectionStatus
+    uuid: 279b3ab1-c78f-4b4c-8b29-a6a8cbed84b9
   - name: pThermalProtectionEvent
     direction: provide
     interface: IThermalProtectionEvent
+    uuid: 0c8fc649-f1ca-4f02-a55d-f34c73ab6cb8
 
 members:
   - name: BrakeSubsystem
     composition: BrakeSubsystem
+    uuid: 673e0f03-8117-4cab-9558-5ec6a3351521
   - name: BrakeController
     type: BrakeController
+    uuid: 8ec131bd-422c-4326-b71f-c58331d6f948
   - name: RearBrakeSensor
     type: BrakeTemperatureSensor
     description: The rear occurrence of the sensor type; the front one is inside the brake subsystem.
+    uuid: db05699c-3356-4f31-ab8e-874f785944ed
 
 delegations:
   - name: DelegateOperatingState
     port: rOperatingState
     member: BrakeSubsystem
     member_port: rOperatingState
+    uuid: c58803ce-5367-42de-82c0-967723c97f74
   - name: DelegateThermalStatus
     port: pThermalProtectionStatus
     member: BrakeSubsystem
     member_port: pThermalProtectionStatus
+    uuid: c66c632c-274b-46af-b0d3-eaef714f9899
   - name: DelegateThermalEvent
     port: pThermalProtectionEvent
     member: BrakeSubsystem
     member_port: pThermalProtectionEvent
+    uuid: 43faa152-2d85-4127-8f01-430e6102587a
 
 satisfies:
   - REQ_BTP_SAFETY_GOAL@1
+uuid: c4e31d04-65a5-4d23-b670-b1c01c2c299e

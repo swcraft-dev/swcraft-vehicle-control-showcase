@@ -98,7 +98,7 @@ Konstantin Tarandevich · November 2026
 
 - **In:** a delivery's `needs.json`, imported into the model as versioned requirements
 - **Out to AUTOSAR:** the same model generates ARXML, schema-checked
-- **Out to testing:** test tables (components, placement, scheduling) as CSV files testers review
+- **Out to testing:** test tables (components with their runnables, tasks with their entries) as CSV files testers review
 - **Back to the requirements:** the architecture and its links, as a `needs.json` the site loads
 
 **SWCraft is the bridge from software requirements to AUTOSAR in the V-model.**
@@ -160,14 +160,14 @@ revision: '1'           # the authors' revision
 ```text
 Safety goal: Prevent brake fade from thermal overload   REQ_BTP_SAFETY_GOAL
 status: approved   safety: D   rev: 4
-satisfied by: COMP-Chassis
+satisfied by: COMP-c4e31d04-65a5-4d23-b670-b1c01c2c299e
 derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
 ```
 
 - The safety goal is a requirement of the Sphinx-Needs project, ASIL D
 - The architect decomposes it into two architecture requirements, each ASIL B(D)
 - In the model: `source: architecture`, `derived_from: [REQ_BTP_SAFETY_GOAL@1]`
-- On the requirements site: "derives" under the goal, the goal itself unchanged
+- On the requirements site: "derives" under the goal, "satisfied by" the composition `Chassis`
 
 **The architect's decisions appear where the requirements are read.**
 
@@ -182,6 +182,7 @@ derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
   satisfies:
   - REQ_SHOWCASE_FEATURE_001@1
   - SWR-THP-003@1
+  uuid: ac1bf963-3af8-4e4a-88e1-b343f9f09c0b
   direction: provide
   interface: IPermittedBrakeAction
 ```
@@ -189,7 +190,7 @@ derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
 - In the model, the port lists the requirement, at its version, under `satisfies`
 - The trace link search proposes candidates; the architect decides
 - The build writes each linked element into `needs.json`, with its YAML file
-- On the requirements site: "satisfied by: PORT-BrakeThermalProtection-pPermittedBrakeAction"
+- On the requirements site: "satisfied by: PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b"
 
 **Every requirement shows the element that realises it, one click from its file.**
 

@@ -65,7 +65,7 @@
 <ul>
 <li><strong>In:</strong> a delivery's <code>needs.json</code>, imported into the model as versioned requirements</li>
 <li><strong>Out to AUTOSAR:</strong> the same model generates ARXML, schema-checked</li>
-<li><strong>Out to testing:</strong> test tables (components, placement, scheduling) as CSV files testers review</li>
+<li><strong>Out to testing:</strong> test tables (components with their runnables, tasks with their entries) as CSV files testers review</li>
 <li><strong>Back to the requirements:</strong> the architecture and its links, as a <code>needs.json</code> the site loads</li>
 </ul>
 <p><strong>SWCraft is the bridge from software requirements to AUTOSAR in the V-model.</strong></p>
@@ -112,14 +112,14 @@ needs_external_needs = [{<span class="hljs-string">&quot;json_path&quot;</span>:
 <h1 id="enrichment-1-architectural-decisions">Enrichment 1: architectural decisions</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-text">Safety goal: Prevent brake fade from thermal overload   REQ_BTP_SAFETY_GOAL
 status: approved   safety: D   rev: 4
-satisfied by: COMP-Chassis
+satisfied by: COMP-c4e31d04-65a5-4d23-b670-b1c01c2c299e
 derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
 </code></pre>
 <ul>
 <li>The safety goal is a requirement of the Sphinx-Needs project, ASIL D</li>
 <li>The architect decomposes it into two architecture requirements, each ASIL B(D)</li>
 <li>In the model: <code>source: architecture</code>, <code>derived_from: [REQ_BTP_SAFETY_GOAL@1]</code></li>
-<li>On the requirements site: &quot;derives&quot; under the goal, the goal itself unchanged</li>
+<li>On the requirements site: &quot;derives&quot; under the goal, &quot;satisfied by&quot; the composition <code>Chassis</code></li>
 </ul>
 <p><strong>The architect's decisions appear where the requirements are read.</strong></p>
 </section>
@@ -129,6 +129,7 @@ derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
   <span class="hljs-attr">satisfies:</span>
   <span class="hljs-bullet">-</span> <span class="hljs-string">REQ_SHOWCASE_FEATURE_001@1</span>
   <span class="hljs-bullet">-</span> <span class="hljs-string">SWR-THP-003@1</span>
+  <span class="hljs-attr">uuid:</span> <span class="hljs-string">ac1bf963-3af8-4e4a-88e1-b343f9f09c0b</span>
   <span class="hljs-attr">direction:</span> <span class="hljs-string">provide</span>
   <span class="hljs-attr">interface:</span> <span class="hljs-string">IPermittedBrakeAction</span>
 </code></pre>
@@ -136,7 +137,7 @@ derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
 <li>In the model, the port lists the requirement, at its version, under <code>satisfies</code></li>
 <li>The trace link search proposes candidates; the architect decides</li>
 <li>The build writes each linked element into <code>needs.json</code>, with its YAML file</li>
-<li>On the requirements site: &quot;satisfied by: PORT-BrakeThermalProtection-pPermittedBrakeAction&quot;</li>
+<li>On the requirements site: &quot;satisfied by: PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b&quot;</li>
 </ul>
 <p><strong>Every requirement shows the element that realises it, one click from its file.</strong></p>
 </section>

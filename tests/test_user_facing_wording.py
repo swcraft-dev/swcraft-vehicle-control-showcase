@@ -54,6 +54,9 @@ SCOPE_DIRS = ("docs/briefs", "docs/guide", "kit", "demos", "experiments", "model
 #: other file in scope must decode as UTF-8.
 IGNORED_NAMES = frozenset(KIT.IGNORED_NAMES)
 IGNORED_DIRS = frozenset({"__pycache__"})
+#: Pictures a page shows (the README's under ``.github/readme/``): binary, so no sentence of
+#: theirs can name a roadmap. Skipped by suffix only; any other file in scope is still read.
+IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".gif", ".webp"})
 #: Generated, not written: the requirements team's ready-made sites are Sphinx's output
 #: (its pages, scripts, style sheets and images), built by
 #: ``scripts/generate_requirements_prepared.py``; their text is the deliveries' and the
@@ -74,7 +77,7 @@ def scope_files(root: Path) -> list[Path]:
         if not directory.is_dir():
             continue
         for path in directory.rglob("*"):
-            if not path.is_file() or path.name in IGNORED_NAMES:
+            if not path.is_file() or path.name in IGNORED_NAMES or path.suffix.lower() in IMAGE_SUFFIXES:
                 continue
             if IGNORED_DIRS & set(path.relative_to(root).parts):
                 continue
@@ -144,13 +147,19 @@ class TestPatterns(unittest.TestCase):
                 "docs/evidence/run.md": b"Phase 4\n",
                 "docs/plans/p.md": b"Phase 5\n",
                 "demos/requirements-exchange/sites/1.0/_static/plus.png": b"\x89PNG Phase 6",
+                ".github/readme/picture.jpg": b"\xff\xd8\xff Phase 7",
+                ".github/readme/notes.md": b"the release plan\n",
                 "demos/requirements-exchange/sites/1.0/index.html": b"the release plan\n",
             }.items():
                 path = root / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
             self.assertEqual(
-                ["README.md:1: 'Phase 1'", "demos/README.md:1: 'docs/plans/'"],
+                [
+                    ".github/readme/notes.md:1: 'release plan'",
+                    "README.md:1: 'Phase 1'",
+                    "demos/README.md:1: 'docs/plans/'",
+                ],
                 scan(root),
             )
 

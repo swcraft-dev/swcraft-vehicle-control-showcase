@@ -8,8 +8,8 @@ sign in:
 
 | File | Where it comes from | What it is |
 |---|---|---|
-| `swcraft-0.24.0-windows-x64.zip`, `swcraft-0.24.0-macos-arm64.zip` or `swcraft-0.24.0-linux-x64.zip` — the one for your system | <https://github.com/swcraft-dev/swcraft/releases/tag/v0.24.0> | SWCraft itself: the `swcraft` command, the VS Code extension and everything they need. Installed once per machine. |
-| `vehicle-control-showcase-kit-0.24.0.zip` | <https://github.com/swcraft-dev/swcraft-vehicle-control-showcase/releases> | The demo project: a small vehicle-control architecture model. The same zip on every system; unpacked anywhere, it installs nothing. |
+| `swcraft-0.25.0-windows-x64.zip`, `swcraft-0.25.0-macos-arm64.zip` or `swcraft-0.25.0-linux-x64.zip` — the one for your system | <https://github.com/swcraft-dev/swcraft/releases/tag/v0.25.0> | SWCraft itself: the `swcraft` command, the VS Code extension and everything they need. Installed once per machine. |
+| `vehicle-control-showcase-kit-0.25.0.zip` | <https://github.com/swcraft-dev/swcraft-vehicle-control-showcase/releases> | The demo project: a small vehicle-control architecture model. The same zip on every system; unpacked anywhere, it installs nothing. |
 
 Each zip has its sums file beside it on the same page: `SHA256SUMS-windows-x64`,
 `SHA256SUMS-macos-arm64` or `SHA256SUMS-linux-x64` for SWCraft's, `SHA256SUMS` for the demo's. To
@@ -24,7 +24,7 @@ The SWCraft zip is a large file — well over a hundred megabytes — because it
 everything the installation runs on rather than asking your workstation for it. That is what makes
 the list below as short as it is.
 
-The two versions must match. The project is pinned to SWCraft 0.24.0 and every `swcraft` command
+The two versions must match. The project is pinned to SWCraft 0.25.0 and every `swcraft` command
 checks that pin before doing anything else. Against another release, the commands that write,
 check or start the assistant refuse with a sentence naming both versions; the six read-only ones
 (`diff`, `impact`, `list`, `metrics`, `query`, `resource-report`) print that sentence and answer
@@ -100,20 +100,20 @@ same path with `\`, and both work in a terminal.
    swcraft --version
    ```
 
-   Expected: `swcraft 0.24.0`. The installation also brings `swcraft-specimens` at the same
+   Expected: `swcraft 0.25.0`. The installation also brings `swcraft-specimens` at the same
    version, installed beside `swcraft`, which writes example projects; the steps below do not use
    it.
 4. If the installer said it could not find VS Code, it installed none of the three extensions;
    install them yourself from the unpacked folder: Extensions view → the `…` menu → *Install from
    VSIX…*, first the two companions, `extensions/redhat.vscode-xml.vsix` and
-   `extensions/redhat.vscode-yaml.vsix`, then `swcraft-vscode-0.24.0.vsix`. Nothing is fetched.
+   `extensions/redhat.vscode-yaml.vsix`, then `swcraft-vscode-0.25.0.vsix`. Nothing is fetched.
 
 ## Unpack the demo
 
-5. Unpack `vehicle-control-showcase-kit-0.24.0.zip` where you keep projects. You get one folder,
+5. Unpack `vehicle-control-showcase-kit-0.25.0.zip` where you keep projects. You get one folder,
    `vehicle-control-showcase`: the manifest `swcraft.yaml`, the model under `model/` (one YAML
    file per element, one directory per layer — 76 elements that between them use every kind and
-   every field of SWCraft 0.24.0's model contract, though not every value of every enumeration),
+   every field of SWCraft 0.25.0's model contract, though not every value of every enumeration),
    the demonstrations under `demos/` — the rejected changes and the diagrams in VS Code
    (`demos/README.md`), the chat with the model in Copilot and in Kiro, the test tables with a test
    team's folder, and the requirements exchange: the walkthrough, a synthetic requirements team's
@@ -134,7 +134,7 @@ same path with `\`, and both work in a terminal.
    restart.
 7. Click the SWCraft icon in the Activity Bar (two blocks joined by a connector) and run
    **Check Editor Tooling** from the `…` menu at the top of the SWCraft view (it shows when the
-   pointer is over the view). Expected: the installation and its version `0.24.0`, the two
+   pointer is over the view). Expected: the installation and its version `0.25.0`, the two
    companion extensions marked `[ok]`, and `No problems found.` A companion marked `[problem]` is
    one the installer could not hand over; install its `.vsix` from the unpacked folder's
    `extensions/` folder as in step 4, or run the installer again, and run the check afterwards.
@@ -254,7 +254,7 @@ same path with `\`, and both work in a terminal.
 
     VS Code asks once per tool whether the assistant may run it; answer *Allow in this
     Workspace*. Expected: the assistant calls `discover` and `read` and answers with version
-    0.24.0 and the model's components. The model holds seven — BrakeController,
+    0.25.0 and the model's components. The model holds seven — BrakeController,
     BrakeTemperatureSensor, BrakeThermalProtection, DiagnosticManager, InstrumentCluster,
     VehicleStateManager and the platform stub NvM — which is what `swcraft list swc --project
     swcraft.yaml` prints in a terminal; how the assistant words its answer, and whether it counts
@@ -268,7 +268,7 @@ same path with `\`, and both work in a terminal.
 
 12. **The same in Kiro** — optional, and only if Kiro is on this machine. SWCraft's installer hands
     the extension to VS Code, not to Kiro, so in Kiro install it yourself, once: Extensions view →
-    the `…` menu → *Install from VSIX…* → `swcraft-vscode-0.24.0.vsix` from the unpacked SWCraft
+    the `…` menu → *Install from VSIX…* → `swcraft-vscode-0.25.0.vsix` from the unpacked SWCraft
     folder. Kiro takes the two companion extensions from its own extension store with it. Then
     *File → Open Folder…* and pick the project folder itself, choose **Trust** when Kiro asks, and
     run **Developer: Reload Window** from the command palette, once: until that reload Kiro reads
@@ -290,7 +290,8 @@ same path with `\`, and both work in a terminal.
 14. **Test tables** — panel → *Model → Test Tables*, directly under *Diagrams*. It writes the
     tables a test team verifies the architecture against — the components, where each one runs,
     and each runnable's task, period and budget — as CSV files under `dist/test-tables/`, and opens
-    them in a read-only tab, one sub-tab per table. The project already holds a synthetic test
+    them in a read-only tab, one sub-tab per table, each component with its runnables and each
+    task with its entries grouped under it. The project already holds a synthetic test
     team's review of last week's model, `demos/test-tables/annotations/`, and the project's
     settings name that folder, so the first press asks nothing: each row is coloured by its review
     state — accepted, rejected, not reviewed, or `stale` where the model changed since the team
@@ -316,12 +317,12 @@ same path with `\`, and both work in a terminal.
 | `swcraft` is not recognised (Windows), or `swcraft: command not found` (macOS, Linux) | the terminal predates the install, or on macOS and Linux the installer's `export PATH=` line is not in your shell profile | add that line to your profile (step 2), then open a new terminal; for VS Code's own terminal, quit VS Code and start it again. Until then the full path `$HOME/.swcraft/current/bin/swcraft` works on macOS and Linux |
 | on macOS, the installer or a program it starts is refused by the system | the quarantine flag is still on the unpacked folder | run `xattr -dr com.apple.quarantine <unpacked folder>` (step 1), then the installer again |
 | *Check Editor Tooling* says the installation is missing | VS Code was started before the install | restart VS Code; if it persists, *Setup → Install Toolchain* and point it at the SWCraft zip |
-| `…pins toolchain_version 0.24.0 and this is SWCraft …` | another release is installed | install the 0.24.0 archive |
+| `…pins toolchain_version 0.25.0 and this is SWCraft …` | another release is installed | install the 0.25.0 archive |
 | a companion extension is `[problem]` | the installer could not hand that one to VS Code | install its `.vsix` from the unpacked folder's `extensions/` folder as in step 4, or run the installer again; SWCraft's own commands work without it |
-| *Diagrams* opens nothing, or a page with no drawing | SWCraft was installed from an older archive, or the page was opened from a `views/` that a failed build removed | install the 0.24.0 archive — *Setup → Update Toolchain* takes the zip directly — and press *Build*, then *Diagrams* again |
+| *Diagrams* opens nothing, or a page with no drawing | SWCraft was installed from an older archive, or the page was opened from a `views/` that a failed build removed | install the 0.25.0 archive — *Setup → Update Toolchain* takes the zip directly — and press *Build*, then *Diagrams* again |
 | the Diagrams tab says the pages were generated by another SWCraft release | `views/` was written by another release | press **Generate** in the tab, once |
 | Kiro's chat has no SWCraft tools and lists no SWCraft steering | the window was not reloaded after **Trust**, or Kiro opened a folder other than the project's | open the project folder itself and run **Developer: Reload Window** once |
-| Kiro's review tab does not open, or the SWCraft panel is missing in Kiro | SWCraft's extension is not installed in Kiro — the installer serves VS Code only | install `swcraft-vscode-0.24.0.vsix` in Kiro, step 12 |
+| Kiro's review tab does not open, or the SWCraft panel is missing in Kiro | SWCraft's extension is not installed in Kiro — the installer serves VS Code only | install `swcraft-vscode-0.25.0.vsix` in Kiro, step 12 |
 | the install takes minutes with no output | the anti-virus scanner reads every file as it lands | wait — it finishes; next time exclude the installation folder first — `%LOCALAPPDATA%\SWCraft` on Windows, `$HOME/.swcraft` on macOS and Linux |
 | the assistant answers without calling a tool | the chat is in the default mode | pick **SWCraft Architect** in the mode dropdown — every new chat starts in the default mode |
 | the assistant reports a change, the files are unchanged | the question in the SWCraft review tab is not answered yet — it waits until it is | nothing commits without your approval; answer it in the review tab, or ask again |

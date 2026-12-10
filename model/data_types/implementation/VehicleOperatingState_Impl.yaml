@@ -3,3 +3,4 @@ kind: value_type
 base: uint8_base
 compu_method_ref: VehicleOperatingState_Values
 description: Stored vehicle operating state, one byte read through the operating state table.
+uuid: e1beb7e9-b20b-4cdf-b1ff-53031bcc3773

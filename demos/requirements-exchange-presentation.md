@@ -147,7 +147,7 @@ Transition: SWCraft closes that gap, and goes further down the V.
 
 - **In:** a delivery's `needs.json`, imported into the model as versioned requirements
 - **Out to AUTOSAR:** the same model generates ARXML, schema-checked
-- **Out to testing:** test tables (components, placement, scheduling) as CSV files testers review
+- **Out to testing:** test tables (components with their runnables, tasks with their entries) as CSV files testers review
 - **Back to the requirements:** the architecture and its links, as a `needs.json` the site loads
 
 **SWCraft is the bridge from software requirements to AUTOSAR in the V-model.**
@@ -167,11 +167,11 @@ Talk track:
    verify, every value computed from the model, nothing written by AI.
 5. And back: the architecture goes into the Sphinx-Needs build as a `needs.json`, the next slides.
 
-[Sources, checked against the SWCraft 0.24.0 guide]
+[Sources, checked against the SWCraft 0.25.0 guide]
 - `docs/guide/index.md` (ARXML, diagrams and the requirements file are what SWCraft generates)
 - `docs/guide/reference/requirements-interchange.md` (`swcraft import requirements` reads a
   Sphinx-Needs `needs.json`)
-- `docs/guide/test-tables.md` (the command, the three tables, CSV, computed from the model)
+- `docs/guide/test-tables.md` (the command, the two grouped tables, CSV, computed from the model)
 -->
 
 ---
@@ -271,14 +271,14 @@ Talk track:
 ```text
 Safety goal: Prevent brake fade from thermal overload   REQ_BTP_SAFETY_GOAL
 status: approved   safety: D   rev: 4
-satisfied by: COMP-Chassis
+satisfied by: COMP-c4e31d04-65a5-4d23-b670-b1c01c2c299e
 derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
 ```
 
 - The safety goal is a requirement of the Sphinx-Needs project, ASIL D
 - The architect decomposes it into two architecture requirements, each ASIL B(D)
 - In the model: `source: architecture`, `derived_from: [REQ_BTP_SAFETY_GOAL@1]`
-- On the requirements site: "derives" under the goal, the goal itself unchanged
+- On the requirements site: "derives" under the goal, "satisfied by" the composition `Chassis`
 
 **The architect's decisions appear where the requirements are read.**
 
@@ -295,6 +295,8 @@ Talk track:
 3. The requirements site shows them under the goal, "derives: REQ_BTP_DECOMP_MAIN,
    REQ_BTP_DECOMP_MONITOR", and the architecture, its six requirements with it, in a table of its own.
 4. The goal itself is unchanged: the "derives" line is the incoming side of the architecture's link.
+5. "satisfied by: COMP-c4e31d04-…" is the composition `Chassis`: the need id of an element that
+   holds a UUID is its kind's prefix and that UUID (the next slides).
 
 [Sources] the ready-made requirements site of delivery 1.0, `demos/requirements-exchange/sites/1.0/`
 (the goal's text left out; `parent: HAZ_BTP_BRAKE_FADE` left out);
@@ -313,6 +315,7 @@ Talk track:
   satisfies:
   - REQ_SHOWCASE_FEATURE_001@1
   - SWR-THP-003@1
+  uuid: ac1bf963-3af8-4e4a-88e1-b343f9f09c0b
   direction: provide
   interface: IPermittedBrakeAction
 ```
@@ -320,7 +323,7 @@ Talk track:
 - In the model, the port lists the requirement, at its version, under `satisfies`
 - The trace link search proposes candidates; the architect decides
 - The build writes each linked element into `needs.json`, with its YAML file
-- On the requirements site: "satisfied by: PORT-BrakeThermalProtection-pPermittedBrakeAction"
+- On the requirements site: "satisfied by: PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b"
 
 **Every requirement shows the element that realises it, one click from its file.**
 
@@ -337,7 +340,9 @@ Talk track:
    requirements end up linked; the 8 others are distractors the architecture does not realise.
 3. The build writes the element into `dist/needs.json` with its file, `swcraft_path`
    (`swc/application/BrakeThermalProtection.yaml`). On the requirements site SWR-THP-003 lists it
-   under "satisfied by", and a click leads to that YAML file in the showcase repository.
+   under "satisfied by", and a click leads to that YAML file in the showcase repository. The id
+   it shows, `PORT-ac1bf963-…`, is the port kind's prefix and the port's UUID, so the link survives
+   a rename of the port.
 
 [Sources] `model/swc/application/BrakeThermalProtection.yaml` after the walkthrough's step 2;
 the ready-made requirements site of delivery 1.0 (SWR-THP-003's "satisfied by" line);
@@ -375,7 +380,7 @@ Talk track:
 2. The link was made against version 1. SWCraft does not silently carry it over: the report lists it
    as needing confirmation, `check-model` warns, and the architecture's `needs.json` puts it under
    `satisfies_unconfirmed`, so the requirements site says "satisfied by (unconfirmed):
-   PORT-BrakeThermalProtection-pPermittedBrakeAction".
+   PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b".
 3. The architect reads the new text and confirms, with the quick fix on the warning or in the trace
    view. The link becomes `SWR-THP-003@2`, and after the next build the requirements site shows it
    confirmed.
@@ -428,15 +433,15 @@ Talk track:
    opening the architecture tool.
 2. Architects get the requirements under version control in the model, and a list of what is open
    (the import report, `check-model`) instead of a spreadsheet.
-3. Testers get the test tables: components (with the requirements they satisfy), component
-   placement, runnable scheduling. They fill their own columns (verification method, comment,
+3. Testers get the test tables: components with their runnables (and the requirements they
+   satisfy), and tasks with their entries, each row keyed by one element's UUID. They fill their own columns (verification method, comment,
    accepted); SWCraft regenerates the tables from the model and joins those columns back by each
    row's identity, and a row whose facts changed since it was accepted is marked `stale`. The
    testers' files are never written.
 4. If asked: the tables are a view of the model, not verification evidence; an accepted row is the
    testers' statement, not SWCraft's.
 
-[Sources] the slides before; SWCraft's guide `docs/guide/test-tables.md` (the three tables and
+[Sources] the slides before; SWCraft's guide `docs/guide/test-tables.md` (the two grouped tables and
 their columns, the round trip with the testers' folder, `stale`, what the tables do not say).
 -->
 

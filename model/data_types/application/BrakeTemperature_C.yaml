@@ -16,3 +16,4 @@ range:
   max: 1000
 description: Physical brake disc temperature in degrees Celsius.
 package: Brake
+uuid: a6466adc-e57f-49fc-9ad7-923572c778a3

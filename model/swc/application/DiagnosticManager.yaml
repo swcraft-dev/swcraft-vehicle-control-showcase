@@ -4,6 +4,7 @@ ports:
 - name: rThermalProtectionEvent
   satisfies:
   - REQ_BTP_DIAGNOSTICS@1
+  uuid: 7e328273-1ba1-4169-8889-172b670e2d56
   direction: require
   interface: IThermalProtectionEvent
   com_specs:
@@ -14,12 +15,15 @@ ports:
   interface: IBrakeDiagnostics
   satisfies:
   - REQ_SHOWCASE_BASELINE_002@1
+  uuid: 77dad4e2-119b-498b-a743-673c6b5b67a3
 - name: rNvStorage
   direction: require
   interface: INvStorage
+  uuid: 0240ee93-a0f1-495f-98dd-1092db0e627a
 - name: rEcuMode
   direction: require
   interface: IEcuMode
+  uuid: 557abef1-c571-45b7-884e-e8b48bf09f5d
 runnables:
 - name: ProcessDiagnosticEvent
   events:
@@ -29,10 +33,12 @@ runnables:
     - port: rEcuMode
       mode_group_ref: /Platform/Interfaces/EcuMode/currentMode
       mode_ref: /Platform/ModeDeclarationGroups/EcuModes/SLEEP
+    uuid: 07effcc1-06d0-49e6-8a17-f24f20848776
   - type: data
     port: rThermalProtectionEvent
     element: event
     name: DRT_ThermalProtectionEvent
+    uuid: b5421829-728e-46f4-83b5-01031efdbced
     disabled_modes:
     - port: rEcuMode
       mode_group_ref: /Platform/Interfaces/EcuMode/currentMode
@@ -40,23 +46,28 @@ runnables:
   reads:
   - port: rThermalProtectionEvent
     element: event
+    uuid: 5b882a5d-9ad2-4a35-a472-f6631aebf924
   calls:
   - port: rNvStorage
     operation: WriteBlock
     name: Call_StoreSnapshot
+    uuid: 8d75e850-0205-49e1-a8df-11eb178c506b
     asynchronous: true
     timeout: 0.5
   - port: rNvStorage
     operation: GetErrorStatus
     name: Call_NvErrorStatus
+    uuid: 26aa03ee-433d-4d4e-be67-faae4a2c0322
     asynchronous: true
     poll: true
     result: Result_NvErrorStatus
     timeout: 0.01
   writes_variables:
   - variable: LastThermalEvent
+    uuid: 156bc80f-05c6-4c5c-815f-6f773918f6e4
   satisfies:
   - REQ_BTP_DIAGNOSTICS@1
+  uuid: 50f205b3-644e-413a-80db-2ea8d80af588
 - name: ConfirmSnapshotStored
   description: Records whether the non-volatile storage stored the snapshot ProcessDiagnosticEvent started writing.
   events:
@@ -65,10 +76,12 @@ runnables:
     operation: WriteBlock
     result: Result_StoreSnapshot
     name: ASRT_SnapshotStored
+    uuid: 5c317d59-4238-4ce5-8668-0de8c47d5d93
   wcet: 200us
   wcet_type: net
   satisfies:
   - REQ_BTP_DIAGNOSTICS@1
+  uuid: 07bc481f-6008-4725-8a8a-51a644d160ca
 - name: ServeSnapshot
   concurrent: true
   events:
@@ -76,14 +89,19 @@ runnables:
     port: pBrakeDiagnostics
     operation: ReadSnapshot
     name: OIT_ServeReadSnapshot
+    uuid: d2b3bc75-7c93-4a36-8d53-303e9150da41
   reads_variables:
   - variable: LastThermalEvent
+    uuid: cd528453-c17c-4480-82d0-b5695617d54a
+  uuid: 4537470d-f4dd-4932-95a4-41dfbd7f70c9
 variables:
 - name: LastThermalEvent
   access: implicit
   application_type: ThermalProtectionState
   init: NORMAL
+  uuid: 0e24db71-2061-4a63-a6d0-bf2d178ecaf0
 behavior_name: DiagnosticManagerBehavior
+uuid: 9bbbdf92-8037-45c2-a3b8-e4b0d502c0dc
 memory:
   RAM: 1536
 handle_termination_and_restart: can_be_terminated

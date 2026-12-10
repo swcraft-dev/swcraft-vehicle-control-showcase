@@ -28,7 +28,8 @@ they are loaded: ``scripts/`` goes on ``sys.path``, as running a script puts it 
 and each script is imported under its own name, once. The answer to ``swcraft --version``,
 the refusal of another release and every command's timeout (:data:`COMMAND_TIMEOUT`) are
 the generators' own (``scripts/pinned_swcraft.py``); and the generators' tests share a fake
-``swcraft`` (:func:`fake_swcraft`) and a fixture (:class:`GeneratorCase`).
+``swcraft`` (:func:`fake_swcraft`) and a fixture (:class:`GeneratorCase`). The tests read an
+element's ``uuid`` line from YAML text one way (:func:`yaml_uuids`).
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ from __future__ import annotations
 import importlib
 import json
 import os
+import re
 import shutil
 import contextlib
 import io
@@ -195,6 +197,21 @@ def check_model(toolchain: Toolchain, manifest: Path = MANIFEST, *extra: str) ->
     return PINNED.run_command(
         [str(toolchain.swcraft), "check-model", "--project", str(manifest), *extra], "swcraft check-model"
     )
+
+
+def yaml_uuids(text: str, name: str | None = None, section: str | None = None) -> list[str]:
+    """The ``uuid`` lines of an element's YAML *text*: the element's own (no *name*), or those of
+    the list items ``- name: <name>`` at any indent, only inside the top-level *section* when given
+    (``ports``, ``runnables``). A list, so the caller says how many it expects."""
+    if name is None:
+        return [line.partition(":")[2].strip() for line in text.splitlines() if line.startswith("uuid:")]
+    if section is not None:
+        lines = text.splitlines()
+        start = lines.index(f"{section}:") + 1
+        end = next((i for i in range(start, len(lines)) if re.match(r"[A-Za-z_]", lines[i])), len(lines))
+        text = "\n".join(lines[start:end]) + "\n"
+    item = re.compile(rf"^(?P<indent> *)- name: {re.escape(name)}\n(?:(?P=indent)  .*\n)*?(?P=indent)  uuid: (?P<uuid>\S+)$", re.M)
+    return [match.group("uuid") for match in item.finditer(text)]
 
 
 def fake_swcraft(directory: Path, version: str) -> Path:

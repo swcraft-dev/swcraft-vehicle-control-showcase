@@ -3,3 +3,5 @@ kind: sender_receiver
 data_elements:
 - name: request
   implementation_type: uint16
+  uuid: 4b879cb8-14d4-48af-8811-96505a97dbd5
+uuid: f2b8c665-5810-41ee-b4f8-31498f409acc

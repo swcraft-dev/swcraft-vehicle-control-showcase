@@ -12,3 +12,4 @@ literals:
   description: The brake is overheated and only protective action is permitted.
 description: The thermal protection state of the brake.
 package: Brake
+uuid: 350581f2-0091-49ec-901d-dd77a538fcf8

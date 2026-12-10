@@ -7,18 +7,24 @@ ports:
   interface: IVehicleOperatingState
   satisfies:
   - REQ_SHOWCASE_BASELINE_001@1
+  uuid: 0b910476-5367-43cb-b95a-3c504eb92ff3
 runnables:
 - name: PublishOperatingState
   events:
   - type: timing
     period: 0.1
+    uuid: 08fa1cf4-aee9-491c-aa2e-63facc679952
   writes:
   - port: pOperatingState
     element: state
+    uuid: 11d07051-b689-4973-a6d6-87d9bfa334b4
   - port: pOperatingState
     element: vehicleSpeed
+    uuid: d3155e1f-4cf5-4d31-9e9b-cfedb88e86eb
+  uuid: 98b493e2-aa1a-4a00-9fba-361a8715bc57
 memory:
   RAM: 2048
 handle_termination_and_restart: can_be_terminated_and_restarted
 data_type_mappings:
 - BrakeThermalMappings
+uuid: 43da2337-5043-4ceb-82bd-fff9b08ca65f

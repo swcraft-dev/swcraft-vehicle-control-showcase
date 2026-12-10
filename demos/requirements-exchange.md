@@ -237,11 +237,15 @@ needs file, which leaves the rest of `dist/` as it is; in the repository, `moon 
 
 `dist/needs.json` now names `current_version` `1.0` and holds 52 needs: the six architecture
 requirements and the 46 elements linked to a requirement, each with `swcraft_path`, its file
-relative to `model/`. `PORT-BrakeThermalProtection-pPermittedBrakeAction`, for one, has
-`swcraft_path` `swc/application/BrakeThermalProtection.yaml` and lists `REQ_SHOWCASE_FEATURE_001` and
-`SWR-THP-003` under `satisfies`; the stale case's three interfaces list `REQ_BTP_TEMPERATURE_RANGE`
-under `satisfies_unconfirmed`. The team's requirements are not in it: the file holds the
-architecture and its links.
+relative to `model/`. The port `BrakeThermalProtection.pPermittedBrakeAction`, for one, is the need
+`PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b`, has `swcraft_path`
+`swc/application/BrakeThermalProtection.yaml` and lists `REQ_SHOWCASE_FEATURE_001` and `SWR-THP-003`
+under `satisfies`; the stale case's three interfaces list `REQ_BTP_TEMPERATURE_RANGE` under
+`satisfies_unconfirmed`. An element that holds a UUID, the `uuid` line of its YAML, is the need of
+its kind's prefix and that UUID, so the team's links to it still hold after the element is renamed;
+hardware, tasks and the interface and type stubs hold no UUID and keep their name-form ids, such as
+`TASK-Task_50ms`, while the platform's `NvM` stub holds one like any component. The
+team's requirements are not in it: the file holds the architecture and its links.
 
 ## 4. The team's site
 
@@ -261,7 +265,7 @@ presenter's copy: if the presenter's links differ from the answer key, the ready
 show them.
 
 - each of the team's requirements lists the elements that satisfy it under *satisfied by* —
-  `SWR-THP-003` lists `PORT-BrakeThermalProtection-pPermittedBrakeAction`;
+  `SWR-THP-003` lists `PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b`, the port `pPermittedBrakeAction`;
 - the section *Architecture requirements (SWCraft)* lists the architect's own requirements, the six
   decisions no requirement of the team's asks for (the decomposition of the safety goal, the
   execution context, the temperature range, …), each with what it derives from and the elements

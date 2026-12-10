@@ -1,5 +1,6 @@
 name: SensorToProtection
 composition: BrakeSubsystem
+uuid: d160422f-b5a9-446b-9f71-09d44cc35401
 from:
   swc: BrakeTemperatureSensor
   port: pBrakeTemperature

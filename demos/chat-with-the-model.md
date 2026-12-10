@@ -13,7 +13,7 @@ Everything you ask is in the boxes below; copy each one into the chat as it stan
 
 ## Before you start
 
-- SWCraft 0.24.0 is installed and `swcraft --version` answers `swcraft 0.24.0` in a new terminal —
+- SWCraft 0.25.0 is installed and `swcraft --version` answers `swcraft 0.25.0` in a new terminal —
   the project's install page says how (in the colleague kit, it is the kit's `README.md`).
 - The project's files for both clients are already in it — the files the pinned release's onboarding
   writes for each client, taken from a fresh `swcraft init --client copilot --client kiro` scaffold —
@@ -47,7 +47,7 @@ Workspace**. That permission lets the tool run; it is **not** the review of a ch
 
 1. **Install SWCraft's extension into Kiro, once.** SWCraft's installer hands the extension to
    VS Code, not to Kiro. In Kiro, open the Extensions view, its `…` menu, **Install from VSIX…**, and
-   pick `swcraft-vscode-0.24.0.vsix` from the folder you unpacked the SWCraft archive into. Kiro takes
+   pick `swcraft-vscode-0.25.0.vsix` from the folder you unpacked the SWCraft archive into. Kiro takes
    the two companion extensions, Red Hat YAML and Red Hat XML, from its own extension store with it.
    The extension is what opens the review tab, so Kiro needs it even though its chat finds SWCraft
    through the project's files.

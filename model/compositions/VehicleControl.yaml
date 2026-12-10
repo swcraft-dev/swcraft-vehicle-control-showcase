@@ -11,15 +11,21 @@ members:
   - name: Chassis
     composition: Chassis
     description: The chassis, with the brake controller and the brake subsystem inside it.
+    uuid: 754bb083-dd1c-4591-b9a9-8a63b9a79f93
   - name: VehicleStateManager
     type: VehicleStateManager
     description: Publishes the vehicle operating state the other components read.
+    uuid: 9cf676c2-7bc8-4743-9249-f3fa8fe3f94c
   - name: DiagnosticManager
     type: DiagnosticManager
     description: Receives the thermal-protection events.
+    uuid: 41fa677f-4222-4031-87a1-ca3b56b0ffdc
   - name: InstrumentCluster
     type: InstrumentCluster
     description: Shows the thermal-protection status to the driver.
+    uuid: 79933b16-901e-4511-8b5e-d2f670c01715
   - name: NvM
     type: NvM
     description: The platform's storage service, declared here as a stub.
+    uuid: 5c4035ff-7bd9-4e6b-bb6c-277d13f5582c
+uuid: 408e04f3-8226-44ca-a074-24c5a2869c8b

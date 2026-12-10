@@ -6,5 +6,7 @@ data_elements:
   init:
     temperature: 20
     state: NORMAL
+  uuid: a077a6fa-c5ed-4001-977e-5f8d32792aa3
 satisfies:
 - REQ_BTP_TEMPERATURE_RANGE@1
+uuid: a355d947-4c59-4558-8452-a9f042c3a39b

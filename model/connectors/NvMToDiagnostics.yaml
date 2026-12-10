@@ -6,3 +6,4 @@ to:
   swc: DiagnosticManager
   port: rNvStorage
 description: The storage stub serves the diagnostic manager's write requests.
+uuid: 0b489ab6-ee75-42d0-8e46-3262910dd2f6

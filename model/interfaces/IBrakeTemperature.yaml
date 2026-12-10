@@ -7,13 +7,16 @@ data_elements:
   init: 20
   description: The brake disc temperature the sensor measures.
   sw_calibration_access: read_only
+  uuid: 21773c07-9f58-4d48-9775-c309ff0c30ec
 - name: wheelTemperatures
   application_type: WheelTemperatures
   asil: QM
   init: [20, 20, 20, 20]
   description: The per-wheel temperatures, for the thermal status and diagnostics; no safety requirement is allocated to them.
+  uuid: c16bbab5-e928-4810-9611-6ea7ba6977bb
 description: The brake temperature as the sensor publishes it, for the disc and for each wheel.
 package: Brake
 is_service: true
 satisfies:
 - REQ_BTP_TEMPERATURE_RANGE@1
+uuid: 38a8fb7a-8f98-4dde-9282-a93f09b31482

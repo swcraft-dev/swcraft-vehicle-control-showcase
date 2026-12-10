@@ -4,3 +4,4 @@ max: 300
 level: 0
 description: The physical limits of the vehicle speed in km/h.
 package: Vehicle
+uuid: 62dcb744-1c80-4cb6-bf4b-6370dd0810e0

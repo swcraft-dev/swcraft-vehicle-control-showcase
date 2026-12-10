@@ -8,15 +8,21 @@ holds the page's facts:
 * with the SWCraft on ``PATH`` (``swcraft_on_path``: skipped without it or with another
   release, a failure under ``SHOWCASE_REQUIRE_SWCRAFT=1``): ``swcraft generate
   test-tables --annotations`` on a copy of the committed model gives each state its count
-  and its rows -- ``accepted``, ``rejected``, ``stale``, ``not-reviewed`` and one orphaned
-  annotation; two runs write the same bytes; the team's folder is not written; the
-  generator's ``--check`` finds the committed folder current;
-* without SWCraft: the editor setting names the folder, the folder holds the three
-  tables, the page names each row not accepted (the rejected one aside) and the orphan by
-  its whole ``row_id`` and quotes the figures (its table and the command line's lines), the
-  generator's two edits apply to the committed model and refuse a model they no longer fit
-  (a removal that matches no longer, a rename that does not appear once, a name left
-  behind), and the generator's ``main`` -- with its SWCraft steps replaced and a fake
+  and its rows -- ``accepted``, ``rejected``, ``stale``, ``not-reviewed`` -- and no orphaned
+  annotation: the renamed runnable's row keeps the team's verdict by its ``row_uuid`` and is
+  ``stale`` for its entry point, its entry row keeps the verdict and is ``stale`` for its
+  position, the type rows of both changes stay accepted; the tables are at
+  ``schema_version`` ``3.0.0`` with no ``row_kind`` column; two runs write the same bytes;
+  the team's folder is not written; the generator's ``--check`` finds the committed folder
+  current;
+* without SWCraft: the editor setting names the folder, the folder holds the two
+  tables with ``row_uuid`` beside ``row_id``, the page names each row not accepted (the
+  rejected one aside) by its whole ``row_id`` and quotes the figures (its table and the
+  command line's lines), the generator's two edits apply to the committed model -- the
+  renamed runnable keeps its ``uuid`` line, the removed one's leaves with it -- and refuse a
+  model they no longer fit (a removal that matches no longer, a rename that does not appear
+  once, a name left behind), the team's columns are filled with SWCraft's columns kept as
+  generated, and the generator's ``main`` -- with its SWCraft steps replaced and a fake
   ``swcraft`` -- refuses no ``swcraft`` and another release, reports a difference, writes
   and removes what it no longer writes, leaves operating-system litter alone, and turns a
   failed step into one ``Error:`` line.
@@ -49,39 +55,68 @@ PROJECT_ROOT = gate.PROJECT_ROOT
 ANNOTATIONS = PROJECT_ROOT / "demos" / "test-tables" / "annotations"
 GENERATOR = gate.load_script("generate_test_annotations")
 
-TABLES = ("components.csv", "component-placement.csv", "runnable-scheduling.csv")
+TABLES = ("components.csv", "scheduling.csv")
 OUTPUTS = (*TABLES, "orphaned-annotations.csv", "manifest.json")
-REJECTED_ROW = "occurrence:Chassis/BrakeSubsystem/BrakeThermalProtection:InitThermalProtection"
+REJECTED_ROW = "runnable:BrakeThermalProtection:InitThermalProtection"
 #: The page's figures: each table's review states on the committed model, as the run prints them.
 EXPECTED_SUMMARY = (
-    "components.csv: 7 rows (6 accepted, 1 stale, 0 rejected, 0 not reviewed)",
-    "component-placement.csv: 8 rows (8 accepted, 0 stale, 0 rejected, 0 not reviewed)",
-    "runnable-scheduling.csv: 10 rows (7 accepted, 0 stale, 1 rejected, 2 not reviewed)",
-    "Orphaned annotations: 1",
+    "components.csv: 16 rows (13 accepted, 1 stale, 1 rejected, 1 not reviewed)",
+    "scheduling.csv: 11 rows (9 accepted, 1 stale, 0 rejected, 1 not reviewed)",
+    "Orphaned annotations: 0",
 )
+#: The renamed runnable's rows: this week's ``row_id``, and the one the team's annotation holds.
+RENAMED_ROW = "runnable:InstrumentCluster:UpdateThermalStatus"
+LAST_WEEKS_ROW = "runnable:InstrumentCluster:RefreshThermalStatus"
+RENAMED_ENTRY = "entry:Task_100ms:InstrumentCluster:UpdateThermalStatus"
+LAST_WEEKS_ENTRY = "entry:Task_100ms:InstrumentCluster:RefreshThermalStatus"
+#: The added runnable's rows, which nobody has reviewed.
+ADDED_ROW = "runnable:DiagnosticManager:ConfirmSnapshotStored"
+ADDED_ENTRY = "entry:Task_100ms:DiagnosticManager:ConfirmSnapshotStored"
 #: Every row that is not ``accepted``, by table: the rows the page names.
 EXPECTED_NOT_ACCEPTED = {
-    "components.csv": {"component:DiagnosticManager": "stale"},
-    "component-placement.csv": {},
-    "runnable-scheduling.csv": {
+    "components.csv": {
         REJECTED_ROW: "rejected",
-        "occurrence:DiagnosticManager:ConfirmSnapshotStored": "not-reviewed",
-        "occurrence:InstrumentCluster:UpdateThermalStatus": "not-reviewed",
+        ADDED_ROW: "not-reviewed",
+        RENAMED_ROW: "stale",
+    },
+    "scheduling.csv": {
+        ADDED_ENTRY: "not-reviewed",
+        RENAMED_ENTRY: "stale",
     },
 }
-#: The one orphaned annotation: last week's row of the runnable now called UpdateThermalStatus.
-ORPHAN_ROW = "occurrence:InstrumentCluster:RefreshThermalStatus"
+#: The tables' schema since they were grouped into two tables.
+SCHEMA_VERSION = "3.0.0"
 PAGE = PROJECT_ROOT / "demos" / "test-tables.md"
 #: The page's counts table: its title for each table's file.
 PAGE_TABLE_TITLES = {
     "components.csv": "Components",
-    "component-placement.csv": "Component placement",
-    "runnable-scheduling.csv": "Runnable scheduling",
+    "scheduling.csv": "Scheduling",
 }
 SUMMARY_RE = re.compile(
     r"^(?P<table>\S+): (?P<rows>\d+) rows \((?P<accepted>\d+) accepted, (?P<stale>\d+) stale, "
     r"(?P<rejected>\d+) rejected, (?P<not_reviewed>\d+) not reviewed\)$"
 )
+
+
+def runnable_uuid(text: str, name: str) -> str:
+    """The ``uuid`` line of the runnable *name* in a component file's *text*."""
+    found = gate.yaml_uuids(text, name, "runnables")
+    assert len(found) == 1, f"{len(found)} runnables {name} with a uuid line"
+    return found[0]
+
+
+def committed_runnable_uuid(relative: str, name: str) -> str:
+    """The ``uuid`` line of the runnable *name* in the committed model file *relative* to ``model/``."""
+    return runnable_uuid((PROJECT_ROOT / "model" / relative).read_text(encoding="utf-8"), name)
+
+
+def committed_entry_uuid(task: str, runnable: str) -> str:
+    """The ``uuid`` line of the entry of *task*'s list that runs *runnable*, in the committed model."""
+    text = (PROJECT_ROOT / "model" / "tasks" / f"{task}.yaml").read_text(encoding="utf-8")
+    item = re.compile(rf"^- swc: \S+\n  runnable: {re.escape(runnable)}\n  uuid: (\S+)$", re.M)
+    found = item.findall(text)
+    assert len(found) == 1, f"{len(found)} entries of {task} running {runnable} with a uuid line"
+    return found[0]
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -105,7 +140,7 @@ class TestTheCommittedFolder(unittest.TestCase):
             with self.subTest(refused=refused):
                 self.assertFalse(ANNOTATIONS.is_relative_to(PROJECT_ROOT / refused))
 
-    def test_the_folder_holds_the_three_tables_as_the_team_handed_them_back(self) -> None:
+    def test_the_folder_holds_the_two_tables_as_the_team_handed_them_back(self) -> None:
         self.assertEqual(set(TABLES), set(folder_bytes(ANNOTATIONS)))
         for table in TABLES:
             with self.subTest(table=table):
@@ -113,17 +148,27 @@ class TestTheCommittedFolder(unittest.TestCase):
                 self.assertNotIn(b"\r", data)
                 rows = read_rows(ANNOTATIONS / table)
                 self.assertTrue(rows)
+                self.assertEqual(["row_id", "row_uuid"], list(rows[0])[:2])
+                self.assertNotIn("row_kind", rows[0])
                 for row in rows:
-                    self.assertEqual(GENERATOR.METHODS[table], row["verification_method"])
+                    kind = row["row_id"].partition(":")[0]
+                    self.assertEqual(GENERATOR.METHODS[kind], row["verification_method"])
                     self.assertEqual("no" if row["row_id"] == REJECTED_ROW else "yes", row["accepted"])
                     self.assertTrue(row["facts_hash"], row["row_id"])
+                    self.assertTrue(row["row_uuid"], row["row_id"])
                     self.assertEqual("", row["accepted_facts_hash"])
+        renamed_uuid = committed_runnable_uuid(GENERATOR.RENAMES[0], GENERATOR.RENAMED_RUNNABLE[0])
+        team = {row["row_id"]: row for row in read_rows(ANNOTATIONS / "components.csv")}
+        self.assertEqual(renamed_uuid, team[LAST_WEEKS_ROW]["row_uuid"])
+        entry_uuid = committed_entry_uuid("Task_100ms", GENERATOR.RENAMED_RUNNABLE[0])
+        team = {row["row_id"]: row for row in read_rows(ANNOTATIONS / "scheduling.csv")}
+        self.assertEqual(entry_uuid, team[LAST_WEEKS_ENTRY]["row_uuid"])
 
     def test_the_page_names_each_row_not_accepted_by_its_whole_row_id(self) -> None:
         """The rejected row aside, which the page names by its runnable: one form of ``row_id`` throughout."""
         text = PAGE.read_text(encoding="utf-8")
         named = [row_id for rows in EXPECTED_NOT_ACCEPTED.values() for row_id in rows if row_id != REJECTED_ROW]
-        for row_id in (*named, ORPHAN_ROW):
+        for row_id in named:
             with self.subTest(row_id=row_id):
                 self.assertIn(f"`{row_id}`", text)
 
@@ -140,16 +185,15 @@ class TestTheCommittedFolder(unittest.TestCase):
             )
             with self.subTest(table=figures["table"]):
                 self.assertIn(row, text)
-        self.assertEqual("Orphaned annotations: 1", EXPECTED_SUMMARY[-1])
-        self.assertIn("and **one** orphaned annotation", text)
 
     def test_the_team_reviewed_last_weeks_runnables(self) -> None:
-        runnables = {row["runnable"] for row in read_rows(ANNOTATIONS / "runnable-scheduling.csv")}
-        self.assertIn("RefreshThermalStatus", runnables)
-        self.assertNotIn("UpdateThermalStatus", runnables)
-        self.assertNotIn("ConfirmSnapshotStored", runnables)
-        components = {row["component"]: row["runnables"] for row in read_rows(ANNOTATIONS / "components.csv")}
-        self.assertEqual("2", components["DiagnosticManager"])
+        components = {row["row_id"] for row in read_rows(ANNOTATIONS / "components.csv")}
+        self.assertIn(LAST_WEEKS_ROW, components)
+        self.assertNotIn(RENAMED_ROW, components)
+        self.assertNotIn(ADDED_ROW, components)
+        scheduling = {row["row_id"]: row for row in read_rows(ANNOTATIONS / "scheduling.csv")}
+        self.assertNotIn(ADDED_ENTRY, scheduling)
+        self.assertEqual("3", scheduling[LAST_WEEKS_ENTRY]["position"])
 
     def test_the_two_edits_apply_to_the_committed_model(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -162,6 +206,12 @@ class TestTheCommittedFolder(unittest.TestCase):
             manager = (model / "swc" / "application" / "DiagnosticManager.yaml").read_text(encoding="utf-8")
             self.assertNotIn("call_returned", manager)
             self.assertIn("- name: ServeSnapshot\n", manager)
+            current, earlier = GENERATOR.RENAMED_RUNNABLE
+            renamed = (model / GENERATOR.RENAMES[0]).read_text(encoding="utf-8")
+            self.assertEqual(committed_runnable_uuid(GENERATOR.RENAMES[0], current), runnable_uuid(renamed, earlier))
+            removed_uuid = committed_runnable_uuid(GENERATOR.REMOVALS[0][0], GENERATOR.ADDED_RUNNABLE)
+            holding = [path.name for path in model.rglob("*.yaml") if removed_uuid in path.read_text(encoding="utf-8")]
+            self.assertEqual([], holding)
 
     def model_copy(self) -> Path:
         temporary = tempfile.TemporaryDirectory()
@@ -192,10 +242,33 @@ class TestTheCommittedFolder(unittest.TestCase):
         with self.assertRaisesRegex(GENERATOR.AnnotateError, f"model/interfaces/Note.yaml still names {current}"):
             GENERATOR.last_weeks_model(model)
 
+    #: A generated table's header at schema 3.0.0: ``row_uuid`` second, the team's columns, the state.
+    HEADER = ["row_id", "row_uuid", "symbol", "facts_hash", *GENERATOR.TEAM_COLUMNS, "review_state"]
+
+    def generated(self, *row_ids: str) -> str:
+        rows = [
+            dict.fromkeys(self.HEADER, "") | {"row_id": row_id, "row_uuid": f"a/b:{index}", "facts_hash": f"{index}"}
+            for index, row_id in enumerate(row_ids)
+        ]
+        return GENERATOR.csv_text(self.HEADER, rows)
+
     def test_a_missing_rejected_row_is_refused(self) -> None:
-        text = '"row_id","facts_hash","verification_method","comment","accepted","accepted_facts_hash"\n"x","0","","","",""\n'
         with self.assertRaisesRegex(GENERATOR.AnnotateError, "has no row"):
-            GENERATOR.annotate("runnable-scheduling.csv", text)
+            GENERATOR.annotate(GENERATOR.REJECTED[0], self.generated("component:x"))
+
+    def test_the_team_fills_its_columns_and_keeps_swcrafts_as_generated(self) -> None:
+        table, rejected_row, _ = GENERATOR.REJECTED
+        text = self.generated("component:x", rejected_row, "runnable:x:y")
+        annotated = GENERATOR.annotate(table, text)
+        self.assertEqual(text.splitlines()[0], annotated.splitlines()[0])
+        before = list(csv.DictReader(io.StringIO(text, newline="")))
+        after = list(csv.DictReader(io.StringIO(annotated, newline="")))
+        swcrafts = [column for column in self.HEADER if column not in GENERATOR.TEAM_COLUMNS]
+        for old, new in zip(before, after, strict=True):
+            with self.subTest(row=old["row_id"]):
+                self.assertEqual([old[column] for column in swcrafts], [new[column] for column in swcrafts])
+                self.assertEqual(GENERATOR.METHODS[old["row_id"].partition(":")[0]], new["verification_method"])
+                self.assertEqual("no" if old["row_id"] == rejected_row else "yes", new["accepted"])
 
 
 class TestTheReviewStates(unittest.TestCase):
@@ -250,26 +323,58 @@ class TestTheReviewStates(unittest.TestCase):
                 not_accepted = {row_id: state for row_id, state in states.items() if state != "accepted"}
                 self.assertEqual(EXPECTED_NOT_ACCEPTED[table], not_accepted)
 
-    def test_the_stale_row_keeps_the_teams_verdict(self) -> None:
+    def test_the_type_rows_of_both_changes_stay_accepted(self) -> None:
+        """A type row hashes none of its runnables: a runnable added or renamed leaves it as it was."""
         rows = {row["row_id"]: row for row in read_rows(self.tables / "components.csv")}
-        stale = rows["component:DiagnosticManager"]
-        self.assertEqual("3", stale["runnables"])
-        self.assertEqual("yes", stale["accepted"])
-        self.assertNotEqual(stale["facts_hash"], stale["accepted_facts_hash"])
+        for row_id in ("component:DiagnosticManager", "component:InstrumentCluster"):
+            with self.subTest(row_id=row_id):
+                self.assertEqual("accepted", rows[row_id]["review_state"])
 
     def test_the_rejected_row_carries_the_teams_comment(self) -> None:
-        rows = {row["row_id"]: row for row in read_rows(self.tables / "runnable-scheduling.csv")}
+        rows = {row["row_id"]: row for row in read_rows(self.tables / "components.csv")}
         rejected = rows[REJECTED_ROW]
         self.assertEqual("no", rejected["accepted"])
-        self.assertEqual("not-mapped", rejected["mapping"])
+        self.assertTrue(rejected["mapped"].endswith(" → not mapped"), rejected["mapped"])
         self.assertEqual(GENERATOR.REJECTED[2], rejected["comment"])
 
-    def test_the_renamed_runnables_annotation_is_the_one_orphan(self) -> None:
-        orphans = read_rows(self.tables / "orphaned-annotations.csv")
-        self.assertEqual(
-            [("runnable-scheduling", ORPHAN_ROW, "yes")],
-            [(row["table"], row["row_id"], row["accepted"]) for row in orphans],
-        )
+    def test_no_annotation_is_orphaned(self) -> None:
+        self.assertEqual([], read_rows(self.tables / "orphaned-annotations.csv"))
+
+    def test_the_renamed_runnable_keeps_the_teams_verdict_by_its_row_uuid_and_is_stale(self) -> None:
+        """Stale for its entry point: the runnable declares no symbol, so its name is one."""
+        team = {row["row_id"]: row for row in read_rows(ANNOTATIONS / "components.csv")}
+        rows = {row["row_id"]: row for row in read_rows(self.tables / "components.csv")}
+        renamed = rows[RENAMED_ROW]
+        self.assertTrue(renamed["row_uuid"])
+        self.assertEqual(team[LAST_WEEKS_ROW]["row_uuid"], renamed["row_uuid"])
+        self.assertEqual("", renamed["symbol"])
+        self.assertEqual(team[LAST_WEEKS_ROW]["mapped"], renamed["mapped"])
+        self.assertNotEqual(team[LAST_WEEKS_ROW]["facts_hash"], renamed["facts_hash"])
+        self.assertEqual("yes", renamed["accepted"])
+        self.assertEqual(GENERATOR.METHODS["runnable"], renamed["verification_method"])
+        self.assertEqual("stale", renamed["review_state"])
+
+    def test_the_renamed_runnables_entry_keeps_the_teams_verdict_and_is_stale_for_its_position(self) -> None:
+        """An entry hashes no symbol: its row is stale because the added entry shifted it from 3 to 4."""
+        team = {row["row_id"]: row for row in read_rows(ANNOTATIONS / "scheduling.csv")}
+        rows = {row["row_id"]: row for row in read_rows(self.tables / "scheduling.csv")}
+        entry = rows[RENAMED_ENTRY]
+        self.assertEqual(team[LAST_WEEKS_ENTRY]["row_uuid"], entry["row_uuid"])
+        self.assertEqual(("3", "4"), (team[LAST_WEEKS_ENTRY]["position"], entry["position"]))
+        self.assertEqual(team[LAST_WEEKS_ENTRY]["component"], entry["component"])
+        self.assertEqual("3", rows[ADDED_ENTRY]["position"])
+        self.assertEqual("yes", entry["accepted"])
+        self.assertEqual("stale", entry["review_state"])
+
+    def test_the_tables_are_at_schema_3_0_0_with_row_uuid_second(self) -> None:
+        manifest = json.loads((self.tables / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(SCHEMA_VERSION, manifest["schema_version"])
+        for table in TABLES:
+            with self.subTest(table=table):
+                with (self.tables / table).open(encoding="utf-8", newline="") as handle:
+                    header = next(csv.reader(handle))
+                self.assertEqual(["row_id", "row_uuid"], header[:2])
+                self.assertNotIn("row_kind", header)
 
     def test_two_runs_write_the_same_bytes(self) -> None:
         self.assertEqual(self.first.stdout, self.second.stdout)
