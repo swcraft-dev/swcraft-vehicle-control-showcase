@@ -52,7 +52,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ALLOW_LIST = PROJECT_ROOT / "public-paths.txt"
 
 #: The closed set: tracked, never opened.
-CLOSED = ("docs/evidence/", "docs/plans/", "docs/notes/", ".gitea/")
+CLOSED = ("docs/evidence/", "docs/plans/", "docs/notes/", "docs/backlog/", ".gitea/")
 #: The one folder whose children are opened or closed one by one.
 SPLIT_FOLDER = "docs/"
 

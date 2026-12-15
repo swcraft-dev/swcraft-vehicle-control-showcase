@@ -1,0 +1,28 @@
+Review this change set before it is committed.
+
+Intent: Connect BrakeController to VehicleStateManager's operating state and record how its signals are checked.
+
+The exact delta (3 entries):
+  1. create swc/BrakeController.ports[member "rOperatingState"]
+       name: rOperatingState
+       direction: require
+       interface: IVehicleOperatingState
+       measures:
+         state: "Checked against the brake request."
+         vehicleSpeed: "Checked against the wheel speeds."
+       uuid: 71d743da-725e-5f5a-832f-8f7c25d64870
+       (not set: observed_interface, description, com_specs, satisfies)
+  2. create swc/BrakeController.runnables[member "ProcessBrakeRequest"].reads [rOperatingState, vehicleSpeed]
+       port: rOperatingState
+       element: vehicleSpeed
+       uuid: fac619ae-1cb1-55dc-b1ae-0909c79de245
+       (not set: by, name)
+  3. create compositions/Chassis.delegations[member "DelegateOperatingStateToBrakeController"]
+       name: DelegateOperatingStateToBrakeController
+       port: rOperatingState
+       member: BrakeController
+       member_port: rOperatingState
+       uuid: 1606848c-3fb4-55ff-8cd5-04b131629166
+       (not set: description)
+
+Nothing has been applied yet and the model is byte-identical. Commit exactly this delta?

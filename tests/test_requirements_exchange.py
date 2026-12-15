@@ -167,7 +167,8 @@ LAYER_PREFIX = {
     "processor": "HW",
     "memory": "HW",
 }
-#: The prefixes whose elements hold no UUID and keep a name-form need id.
+#: The prefixes whose needs keep a name-form id and no ``uuid`` field: hardware holds no UUID, and a
+#: task's is a model identity its need does not publish.
 NAME_FORM_PREFIXES = {"TASK", "HW"}
 
 
@@ -773,8 +774,13 @@ class TestTheWalk(unittest.TestCase):
             self.assertTrue(need.get("swcraft_path"), need["id"])
 
     def assert_uuid_form(self, need: dict[str, Any], target: dict[str, Any], path: Path) -> None:
-        """An element holding a UUID is the need ``<prefix>-<uuid>``, its ``uuid`` the model file's line."""
+        """A task or hardware need is ``<prefix>-<name>`` with no ``uuid`` field; an element holding a UUID
+        is the need ``<prefix>-<uuid>``, its ``uuid`` the model file's line."""
         prefix, title = need_prefix_and_title(target)
+        if prefix in NAME_FORM_PREFIXES:
+            self.assertEqual(f"{prefix}-{title}", need["id"])
+            self.assertNotIn("uuid", need, need["id"])
+            return
         uuid = need.get("uuid")
         if uuid is not None:
             self.assertEqual(uuid_need_id(prefix, uuid), need["id"])

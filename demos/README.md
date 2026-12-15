@@ -84,7 +84,7 @@ each one is a few lines in the editor.
 
 ### The nine demos
 
-The "what the build says" column quotes the message of SWCraft **0.25.0**, the release these demos
+The "what the build says" column quotes the message of SWCraft **0.26.0**, the release these demos
 were measured on. The rule id is what identifies a refusal; the wording of a message may change
 between releases.
 

@@ -6,9 +6,10 @@ which refuses, before any work, a missing ``swcraft`` or one whose ``--version``
 pin (:func:`require_pinned_swcraft`), turns a failed step into one ``Error:`` line and exit 2,
 reports ``--check``'s differences with exit 1 and prints what a write wrote. Every command
 runs with a timeout (:func:`run_command`), and each generator copies the project it works on
-with :func:`copy_project`. The pin is read by ``scripts/repository_rules.py``'s parser, the
-one parser of ``toolchain_version`` the repository has (the kit builder and the publish
-workflow ask it too). ``tests/swcraft_on_path.py`` asks :func:`installed_version` and
+with :func:`copy_project`. :func:`locate_installation` finds ``swcraft`` and the interpreter
+beside it, for the README picture's renderer and the tests' gate. The pin is read by
+``scripts/repository_rules.py``'s parser, the one parser of ``toolchain_version`` the repository
+has (the kit builder and the publish workflow ask it too). ``tests/swcraft_on_path.py`` asks :func:`installed_version` and
 :func:`pin_mismatch` as well, so the answer to ``swcraft --version`` is read in one place.
 
 A generator imports this module from its own directory, which Python puts first on
@@ -32,6 +33,10 @@ from repository_rules import ManifestError, parse_toolchain_version
 COMMAND_TIMEOUT = 600
 #: What ``swcraft --version`` answers: ``swcraft`` and the bare version.
 VERSION_ANSWER_RE = re.compile(r"^swcraft\s+(\S+)\s*$")
+#: The names an installation's interpreter has beside ``swcraft``.
+INTERPRETER_NAMES = ("python", "python3", "python.exe")
+#: The refusal when no ``swcraft`` is on ``PATH``.
+NOT_ON_PATH = "swcraft is not on PATH"
 
 
 class ToolchainError(RuntimeError):
@@ -39,7 +44,7 @@ class ToolchainError(RuntimeError):
 
 
 def run_command(command: list[str], what: str, **kwargs: Any) -> subprocess.CompletedProcess[str]:
-    """*command* run with :data:`COMMAND_TIMEOUT`; a start failure or a timeout is a :class:`ToolchainError`."""
+    """Run *command* with :data:`COMMAND_TIMEOUT`; a start failure or a timeout is a :class:`ToolchainError`."""
     try:
         return subprocess.run(
             command, capture_output=True, text=True, encoding="utf-8", check=False, timeout=COMMAND_TIMEOUT, **kwargs
@@ -50,8 +55,28 @@ def run_command(command: list[str], what: str, **kwargs: Any) -> subprocess.Comp
         raise ToolchainError(f"{what} could not be started: {error}") from None
 
 
+def locate_installation(path_value: str | None = None) -> tuple[Path, Path]:
+    """Return ``swcraft`` on *path_value* (``PATH`` when ``None``) and the interpreter beside it.
+
+    The interpreter is taken as spelled, never resolved through symlinks: the installation is a
+    virtual environment, and that interpreter's ``site-packages`` holds what ``swcraft`` runs.
+
+    Raises:
+        ToolchainError: no ``swcraft`` is found, or no interpreter is beside it.
+    """
+    found = shutil.which("swcraft", path=path_value)
+    if found is None:
+        raise ToolchainError(NOT_ON_PATH)
+    swcraft = Path(found)
+    for name in INTERPRETER_NAMES:
+        candidate = swcraft.parent / name
+        if candidate.is_file():
+            return swcraft, candidate
+    raise ToolchainError(f"no Python interpreter ({', '.join(INTERPRETER_NAMES)}) beside {swcraft.as_posix()}")
+
+
 def pinned_version(manifest: Path) -> str:
-    """The one exact release the ``swcraft.yaml`` at *manifest* pins."""
+    """Return the one exact release the ``swcraft.yaml`` at *manifest* pins."""
     try:
         return parse_toolchain_version(manifest.read_text(encoding="utf-8"))
     except OSError as error:
@@ -61,7 +86,7 @@ def pinned_version(manifest: Path) -> str:
 
 
 def installed_version(swcraft: str) -> str:
-    """What *swcraft* ``--version`` answers, as the bare version string."""
+    """Return what *swcraft* ``--version`` answers, as the bare version string."""
     completed = run_command([swcraft, "--version"], "swcraft --version")
     answer = completed.stdout.strip()
     match = VERSION_ANSWER_RE.match(answer)
@@ -71,7 +96,7 @@ def installed_version(swcraft: str) -> str:
 
 
 def pin_mismatch(version: str, pin: str) -> str:
-    """The sentence that refuses a ``swcraft`` answering *version* where the manifest pins *pin*."""
+    """Return the sentence that refuses a ``swcraft`` answering *version* where the manifest pins *pin*."""
     return f"swcraft on PATH is {version}, but swcraft.yaml pins toolchain_version {pin}"
 
 
@@ -84,7 +109,7 @@ def require_pinned_swcraft(swcraft: str, project_root: Path, outputs: str) -> No
 
 
 def copy_project(project_root: Path, target: Path, names: Iterable[str], ignore: Callable[..., Any] | None = None) -> None:
-    """Each of *names* (a file or a folder of *project_root*) copied into *target*; *ignore* as ``copytree``'s."""
+    """Copy each of *names* (a file or a folder of *project_root*) into *target*; *ignore* as ``copytree``'s."""
     for name in names:
         source = project_root / name
         if source.is_dir():
@@ -103,7 +128,7 @@ def run_generator(
     differing: Callable[[dict[str, bytes]], list[str]],
     write: Callable[[dict[str, bytes]], None],
 ) -> int:
-    """A generator's run: the pinned ``swcraft``, then *produce*, then ``--check`` or *write*.
+    """Run a generator: the pinned ``swcraft``, then *produce*, then ``--check`` or *write*.
 
     Exit 0 when the committed files are current (``--check``) or were written; 1 when
     ``--check`` finds a difference (named on one line); 2 with one ``Error:`` line when
@@ -112,7 +137,7 @@ def run_generator(
     """
     swcraft = shutil.which("swcraft")
     if swcraft is None:
-        print("Error: swcraft is not on PATH", file=sys.stderr)
+        print(f"Error: {NOT_ON_PATH}", file=sys.stderr)
         return 2
     try:
         require_pinned_swcraft(swcraft, project_root, outputs)

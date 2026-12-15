@@ -7,14 +7,14 @@ checked, and how the demo is released. Paths on this page are from the repositor
 ## The storefront
 
 The model on `main` is the **storefront**: one coherent vehicle-control story that uses every kind
-and every field of the model contract of the SWCraft release it is pinned to, **SWCraft 0.25.0**
-(model contract `12.10.0`). Enumeration values and rules are not coverage targets: not
+and every field of the model contract of the SWCraft release it is pinned to, **SWCraft 0.26.0**
+(model contract `12.11.1`). Enumeration values and rules are not coverage targets: not
 every value of an enumeration is used, and a valid model breaks no rule — showing a rule is what
 the rejected changes below are for.
 
 ## What the model shows
 
-76 elements in the fifteen layers of contract `12.10.0`. Brake Thermal
+76 elements in the fifteen layers of contract `12.11.1`. Brake Thermal
 Protection is the feature, committed, inside a three-level vehicle: `VehicleControl` holds
 `Chassis`, which holds `BrakeSubsystem`, with boundary ports and delegations on the two nested
 compositions; the root holds the connectors between its members. Seven components — six
@@ -62,16 +62,41 @@ its own could not contain. `swcraft metrics --project swcraft.yaml` reports what
 architecture is in and where it is heading — on this model one hub, `BrakeThermalProtection` — with
 no overall score; it is no gate.
 
-## What SWCraft 0.25.0 changes for the project
+## What SWCraft 0.26.0 changes for the project
 
-Every element keeps its AUTOSAR `UUID`. Contract `12.10.0` gives 42 kinds a `uuid` field, so a tool
-that recognises an element by its UUID still recognises it after a rename and a re-export:
+- **A large change comes as a plan.** SWCraft refuses a change that names more than 10 elements or
+  states more than 30 operations until you have approved a plan for it in the review tab; then each
+  item of the plan comes to the tab on its own. Chat step 4 proposes one operation on one element, so
+  it is reviewed as before and no plan is shown.
+- **The clients' files know the plan.** Copilot's agent profile, Kiro's steering and both Copilot
+  instructions files, the project's and the kit's, name the `change_plan` tool, and Copilot's hook
+  file `.github/hooks/swcraft.json` is in its new form, `"version": 1` with a `preToolUse` hook. All
+  are taken from a fresh 0.26.0 scaffold, as *SWCraft: Onboard Project* writes them; the guard's
+  decisions on the chat page are unchanged.
+- **The model and what it builds are unchanged.** The model needed no change: its ARXML, the four
+  component exports, `dist/needs.json` and the test tables' CSVs are the same bytes as the released
+  0.25.0's, and `check-model` prints the same 4 warnings by design. Contract `12.11.1` rewords five
+  descriptions and adds no kind, field or rule.
+- **The review tab writes a created part one field a line.** Each of the three entries of the
+  README's picture lists its fields one a line, its `uuid` line among them, and names the fields
+  left empty on a closing line, such as `(not set: description)`; before, a created part was one
+  line of JSON. The picture is rendered from the installed release by
+  `scripts/render_readme_picture.py`, and `tests/test_readme_picture.py`, run with the pinned SWCraft
+  on `PATH`, fails when that change's review text moves.
+
+## Every element keeps its AUTOSAR UUID
+
+Since SWCraft 0.25.0 every element keeps its AUTOSAR `UUID`, so a tool that recognises an element by
+its UUID still recognises it after a rename and a re-export. Contract `12.11.1` gives 44 kinds a
+`uuid` field: the 42 SWCraft writes as ARXML elements, and a task and each entry of its list of
+runnables, which are the model's own identities and are not written as ARXML:
 
 - **The model holds its UUIDs.** One `swcraft uuid assign --project swcraft.yaml` gave 165 UUIDs to
   49 elements and their members and added only `uuid` lines. Without them `check-model` warns
   `identity.missing-uuid` once per element, and `--warnings-as-errors` refuses the model; with them
   it prints the 4 warnings by design again. `swcraft uuid renew` repairs a UUID held twice; this model
-  holds none twice.
+  holds none twice. The three tasks and their eight entries hold one each too, given when the test
+  tables were grouped by UUID, so the model now holds 176 `uuid` lines in 52 files.
 - **The ARXML carries them.** The build writes each element's `UUID` attribute, 163 of them: the
   platform's `NvM` stub and its port hold the other two and are written as no element. With the
   attributes taken out, the ARXML and the four component exports are the same bytes as 0.24.0's.
@@ -89,9 +114,8 @@ that recognises an element by its UUID still recognises it after a rename and a 
   flagged `stale`, with no orphan (`demos/test-tables.md`).
 - **A `true` or `false` in a number field is refused.** The model holds none, and `check-model`
   reported none before the UUIDs were assigned.
-- **The clients' files list the `uuid` field.** Copilot's agent profile and Kiro's steering, from a
-  fresh 0.25.0 scaffold, add it to the 42 kinds SWCraft writes as ARXML elements; requirements,
-  tasks, sequences and hardware have none.
+- **The clients' files list the `uuid` field.** Copilot's agent profile and Kiro's steering list it
+  on those 44 kinds; requirements, sequences and hardware have none.
 
 ## The model guard and the `.env`
 
@@ -135,8 +159,8 @@ one; `docs/briefs/FB-SHOWCASE-001-brake-thermal-protection.md` § 5 names them.
 
 `tests/test_model_coverage.py` reads the model contract of the **installed**
 SWCraft and fails when a kind or a field of it is absent from the model, or when the model carries a
-key that contract does not declare. On SWCraft 0.25.0 the model carries 67 of 67 kinds and 401 of
-401 fields, with no undeclared key, and passes `swcraft check-model` with no error and **exactly 4
+key that contract does not declare. On SWCraft 0.26.0 the model carries 67 of 67 kinds and 403 of
+403 fields, with no undeclared key, and passes `swcraft check-model` with no error and **exactly 4
 warnings, by design**: `HAZ_BTP_BRAKE_FADE` is a stub, the placeholder the requirements import
 writes for a parent it does not have — here the hazard the safety goal derives from — and every
 stub is a warning; and three are one stale case:
@@ -255,9 +279,9 @@ or ISO 26262 qualification claim.
 ## Setup and build
 
 **This project installs nothing.** The SWCraft toolchain is installed **once per machine** from
-the workstation archive. Download `swcraft-0.25.0-<platform>.zip` (`linux-x64`, `windows-x64` or
+the workstation archive. Download `swcraft-0.26.0-<platform>.zip` (`linux-x64`, `windows-x64` or
 `macos-arm64`) and its `SHA256SUMS-<platform>` from the Releases page of SWCraft's repository,
-<https://github.com/swcraft-dev/swcraft/releases/tag/v0.25.0>, check the zip's SHA-256 against its
+<https://github.com/swcraft-dev/swcraft/releases/tag/v0.26.0>, check the zip's SHA-256 against its
 line in that file (`WI-SHOWCASE-001` § 8.3 has the commands), and unpack it. On macOS, clear the
 quarantine flag on the unpacked folder once before the installer, since the archive is not signed:
 
@@ -336,7 +360,9 @@ Several of the tests run the installed SWCraft: `tests/test_model_coverage.py`, 
 model, `tests/test_requirements_exchange.py`, which walks the requirements exchange on one,
 `tests/test_requirements_deliveries.py`, which imports the team's two deliveries into one, and the
 tests of the demonstration pages — `tests/test_test_tables.py`, `tests/test_chat_scenario.py`,
-`tests/test_diagram_navigation.py` and `tests/test_client_files.py`. They find `swcraft` on `PATH`;
+`tests/test_diagram_navigation.py` and `tests/test_client_files.py` — and
+`tests/test_readme_picture.py`, which stages the README picture's recorded change on a copy. They
+find `swcraft` on `PATH`;
 the coverage gate runs the probe `tests/model_coverage_probe.py` under the installation's own
 Python. Without SWCraft on `PATH`, or with a release other than the one
 `swcraft.yaml` pins, they **skip** and say why; with `SHOWCASE_REQUIRE_SWCRAFT=1` in the environment
@@ -357,7 +383,7 @@ table; `tests/test_requirements_deliveries.py` holds the committed sources to it
 two deliveries and the answer key to that table, and the team's `conf.py` to the showcase's address
 and the handover path.
 
-Three more scripts write committed files. The first two take `--check`, which writes nothing and
+Four more scripts write committed files. The first three take `--check`, which writes nothing and
 exits 1 when a committed file differs from what the script would write:
 
 - `scripts/generate_requirements_prepared.py` writes the requirements exchange's prepared links and
@@ -372,12 +398,23 @@ exits 1 when a committed file differs from what the script would write:
 - `scripts/generate_test_annotations.py` writes the test team's folder
   `demos/test-tables/annotations/` from last week's model; it needs the pinned SWCraft. Run it again
   when the model changes and `tests/test_test_tables.py` fails, which runs its `--check`.
+- `scripts/render_readme_picture.py` draws the README's picture
+  `.github/readme/review-a-proposed-change.png` from the installed release's own review text of the
+  recorded change `.github/readme/review-a-proposed-change.json`: `scripts/readme_review_stage.py`
+  stages the change on a temporary copy of the project under the installation's Python, and headless
+  Google Chrome (the macOS one, or `--chrome <path>`) draws the review tab over the fixed frame
+  `review-frame.png`. It writes the review text `review-a-proposed-change.txt`, the picture and a
+  sidecar of the four files' digests; its `--check` stages the change again and compares the text
+  and the digests. It needs the pinned SWCraft on `PATH`. Run it when the pin moves and
+  `tests/test_readme_picture.py` fails; a new picture's form is the maintainer's to accept before it
+  is committed.
 - `demos/build_public.py` renders the presentation's presenter and public copies; it needs `marp`
   on `PATH` and has no `--check`. Run it after every edit to the deck;
   `tests/test_requirements_presentation.py` holds the public copies to the source.
 
-The two SWCraft generators share `scripts/pinned_swcraft.py`, which refuses a `swcraft` other than
-the release `swcraft.yaml` pins before any work starts.
+The three scripts that run SWCraft — the two generators and the picture's renderer — share
+`scripts/pinned_swcraft.py`, which refuses a `swcraft` other than the release `swcraft.yaml` pins
+before any work starts.
 
 ## Releasing the demo
 

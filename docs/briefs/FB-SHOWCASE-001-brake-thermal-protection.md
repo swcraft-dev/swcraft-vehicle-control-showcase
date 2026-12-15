@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | FB-SHOWCASE-001 |
-| Revision | 0.23 |
+| Revision | 0.24 |
 | Status | Revision 0.2 — the storefront scope; approved by the owner on 2026-10-08 (0.1 was approved as the scope baseline for model development) |
 | Owner | Vehicle Control Showcase project lead |
 | Applies to | Synthetic SWCraft showcase only |
@@ -32,7 +32,7 @@ Since revision 0.2 it also makes one observable claim of its own:
 > Every model feature SWCraft supports is visible in one coherent model.
 
 "Every model feature" is every kind and every field of the model contract of the SWCraft release
-the project pins — on SWCraft 0.25.0, contract `12.10.0`, 67 kinds and 401 fields — each used at
+the project pins — on SWCraft 0.26.0, contract `12.11.1`, 67 kinds and 403 fields — each used at
 least once by a model that passes `swcraft check-model` and `swcraft validate`. Showing the `stub`
 field costs one warning, and showing a link that needs confirmation three more, one per interface
 still naming the version before `REQ_BTP_TEMPERATURE_RANGE`'s (§ 5): the model passes with exactly
@@ -249,7 +249,7 @@ week's model is part of the feature's engineering story.
 ## 6. Complexity Budget
 
 Since revision 0.2 the budget is the storefront's element count, layer by layer — exactly what
-the claim of § 2 needs on SWCraft 0.25.0 (contract `12.10.0`), and no element more; the
+the claim of § 2 needs on SWCraft 0.26.0 (contract `12.11.1`), and no element more; the
 requirements exchange's requirements (§ 5) are not in the committed model:
 
 | Model layer | Maximum |
@@ -357,6 +357,7 @@ creep, not showcase progress.
 | 0.21 | 2026-11-10 | SWCraft 0.23.0 (contract `12.7.0`, a minor over `12.6.0`; 67 kinds and 359 fields): § 2 and § 6 name the release and the contract. The release's new kind and fields are shown in the story (§ 4): the asynchronous snapshot — `ProcessDiagnosticEvent` writes the snapshot without waiting, with a timeout, and a new runnable of `DiagnosticManager`, `ConfirmSnapshotStored`, started by the write's call-returned event, records whether it was stored, in `Task_100ms` and in the `thermal_status_display` sequence; the storage's error status polled through a second operation of `INvStorage`, `GetErrorStatus`; and `BrakeThermalProtection`'s evaluation reading the brake request and the operating state and writing the permitted brake action implicitly. § 5 names `ConfirmSnapshotStored`'s link to `REQ_BTP_DIAGNOSTICS` and declares the test tables' synthetic test team as demonstration content. A runnable is a member, not an element: the element count stays 76 (§ 6) and the warnings by design stay 4 (§ 2); two rejected changes show the implicit reads the rules refuse. Evidence `docs/evidence/20261110-migration-0.23.0.md`. |
 | 0.22 | 2026-11-26 | SWCraft 0.24.0 (contract `12.7.1`, a patch over `12.7.0`; 67 kinds and 359 fields, unchanged): § 2 and § 6 name the release and the contract. No element, member or link changes: the element count stays 76 (§ 6), the warnings by design stay 4 (§ 2), and the generated ARXML, needs file and component exports are byte-identical to 0.23.0's. Evidence: the migration's evidence record. |
 | 0.23 | 2026-12-10 | SWCraft 0.25.0 (contract `12.10.0`, three minors over `12.7.1`; 67 kinds and 401 fields, the 42 new ones each a `uuid`): § 2 and § 6 name the release and the contract. Every element and member that carries a `uuid` holds one, given once by `swcraft uuid assign` (165 UUIDs in 49 elements, `uuid` lines only), so the 42 new fields are covered. No element, member or link is added or removed: the element count stays 76 (§ 6) and the warnings by design stay 4 (§ 2). The generated ARXML carries the UUIDs; with them taken out, it and the component exports are byte-identical to 0.24.0's. Evidence: the migration's evidence record. |
+| 0.24 | 2026-12-15 | SWCraft 0.26.0 (contract `12.11.1`, a patch over `12.11.0`; 67 kinds and 403 fields, unchanged): § 2 and § 6 name the release and the contract, and correct the figures revision 0.23 gave: the released 0.25.0 is contract `12.11.0` with 403 fields, the two beyond the 42 a `uuid` on a task and on each entry of its list of runnables, which the model's three tasks and their eight entries hold. No element, member or link changes: the element count stays 76 (§ 6), the warnings by design stay 4 (§ 2), and the generated ARXML, needs file and component exports are byte-identical to the released 0.25.0's. Evidence: the migration's evidence record. |
 | 0.15 | 2026-10-23 | SWCraft 0.19.1 (contract `12.0.0`, unchanged; 59 kinds and 323 fields): § 2 and § 6 name the release; the element count stays 122, no model file moves, and the 35 warnings by design are unchanged. The ARXML, the Sphinx-Needs export, the component exports and the views are byte-identical to 0.19.0's |
 | 0.14 | 2026-10-23 | SWCraft 0.19.0 (contract `12.0.0`, unchanged; 59 kinds and 323 fields): § 2 and § 6 name the release; the element count stays 122, no model file moves, and the 35 warnings by design are unchanged. The ARXML, the Sphinx-Needs export, the component exports and the views are byte-identical to 0.18.1's |
 | 0.13 | 2026-10-22 | Requirements traceability: two natural port sites beside a runnable's link — `DiagnosticManager.rThermalProtectionEvent` satisfies `REQ_BTP_DIAGNOSTICS` and `BrakeThermalProtection.pPermittedBrakeAction` satisfies `REQ_SHOWCASE_FEATURE_001`, allocating nothing new — and one stale case: `REQ_BTP_TEMPERATURE_RANGE` goes to version 2 (its description now states that both ends of the range are included) while its three interfaces keep `@1`, so each link needs confirmation (§ 5). check-model's warnings by design go from 32 to 35 (§ 2); the trace link demonstration's 31 unlinked requirements and its walkthrough do not move, and no element is added (the count stays 122) |

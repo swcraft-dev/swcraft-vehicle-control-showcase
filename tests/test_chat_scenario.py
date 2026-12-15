@@ -18,7 +18,9 @@ reproducible, so this test holds what the chat's answers rest on:
   - the proposal the page rejects passes ``swcraft check-model`` on a copy of the model,
     so it reaches the review tab instead of being refused;
   - Copilot's guard (``swcraft guard``) denies a read of the model file with the page's
-    sentence, allows a read outside the model, and does not judge an edit;
+    sentence, allows a read outside the model, and does not judge an edit, with the same
+    answer to both payload shapes a Copilot host sends (``tool_name``/``tool_input`` and
+    ``toolName`` with ``toolArgs`` as a JSON string);
   - Kiro's guard (``swcraft guard --host kiro``) denies the page's direct edit with exit 2
     and its sentence on standard error, denies a read of the model, and allows a write
     outside it;
@@ -176,6 +178,11 @@ def run(
     )
 
 
+def hook_payload(tool: str, arguments: dict[str, str]) -> dict[str, object]:
+    """Return a ``PreToolUse`` hook's payload for *tool* in the ``tool_name``/``tool_input`` shape."""
+    return {"tool_name": tool, "tool_input": arguments, "hook_event_name": "PreToolUse", "cwd": str(PROJECT_ROOT)}
+
+
 class TestThePageQuotes(unittest.TestCase):
     """What holds without SWCraft: the page carries every command, answer and sentence held here."""
 
@@ -272,22 +279,28 @@ class TestTheGuards(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.toolchain = gate.toolchain_or_skip()
 
-    def guard(
-        self, tool: str, arguments: dict[str, str], *host: str, home: str | None = None
-    ) -> subprocess.CompletedProcess[str]:
-        payload = {"tool_name": tool, "tool_input": arguments, "hook_event_name": "PreToolUse", "cwd": str(PROJECT_ROOT)}
+    def guard(self, payload: dict[str, object], *host: str, home: str | None = None) -> subprocess.CompletedProcess[str]:
         env = None if home is None else {**os.environ, "HOME": home, "USERPROFILE": home}
         return run([str(self.toolchain.swcraft), "guard", *host], stdin=json.dumps(payload), env=env)
 
     def copilot(self, tool: str, arguments: dict[str, str]) -> dict:
-        completed = self.guard(tool, arguments)
-        self.assertEqual(0, completed.returncode, completed.stderr)
-        return json.loads(completed.stdout)
+        """Copilot's guard answer to *tool*, the same in both payload shapes."""
+        payloads = (
+            hook_payload(tool, arguments),
+            {"toolName": tool, "toolArgs": json.dumps(arguments), "cwd": str(PROJECT_ROOT)},
+        )
+        answers = []
+        for payload in payloads:
+            completed = self.guard(payload)
+            self.assertEqual(0, completed.returncode, completed.stderr)
+            answers.append(json.loads(completed.stdout))
+        self.assertEqual(answers[0], answers[1], "the toolName/toolArgs shape answers otherwise")
+        return answers[0]
 
     def kiro(
         self, tool: str, arguments: dict[str, str], home: str | None = None
     ) -> subprocess.CompletedProcess[str]:
-        return self.guard(tool, arguments, "--host", "kiro", home=home)
+        return self.guard(hook_payload(tool, arguments), "--host", "kiro", home=home)
 
     def test_copilot_denies_a_read_of_the_model_file(self) -> None:
         answer = self.copilot("view", {"path": MODEL_FILE})

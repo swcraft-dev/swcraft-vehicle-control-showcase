@@ -167,7 +167,7 @@ Talk track:
    verify, every value computed from the model, nothing written by AI.
 5. And back: the architecture goes into the Sphinx-Needs build as a `needs.json`, the next slides.
 
-[Sources, checked against the SWCraft 0.25.0 guide]
+[Sources, checked against the SWCraft 0.26.0 guide]
 - `docs/guide/index.md` (ARXML, diagrams and the requirements file are what SWCraft generates)
 - `docs/guide/reference/requirements-interchange.md` (`swcraft import requirements` reads a
   Sphinx-Needs `needs.json`)

@@ -68,7 +68,7 @@ __all__ = ["IGNORED_NAMES", "SITE_REFUSED_NAMES", "ManifestError", "parse_toolch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 KIT_NAME = "vehicle-control-showcase"
-DEFAULT_VERSION = "0.25.0"
+DEFAULT_VERSION = "0.26.0"
 OVERLAY_DIR = PROJECT_ROOT / "kit" / "overlay"
 #: The install page, relative to a project root: the one path both the default and ``main``'s
 #: ``--project-root`` read, so it is written once.

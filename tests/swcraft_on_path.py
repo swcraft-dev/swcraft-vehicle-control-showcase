@@ -38,7 +38,6 @@ import importlib
 import json
 import os
 import re
-import shutil
 import contextlib
 import io
 import subprocess
@@ -57,7 +56,6 @@ MANIFEST = PROJECT_ROOT / "swcraft.yaml"
 MODEL_ROOT = PROJECT_ROOT / "model"
 PROBE = Path(__file__).resolve().parent / "model_coverage_probe.py"
 REQUIRE_ENV = "SHOWCASE_REQUIRE_SWCRAFT"
-INTERPRETER_NAMES = ("python", "python3", "python.exe")
 SCRIPTS = PROJECT_ROOT / "scripts"
 
 
@@ -111,19 +109,11 @@ def installed_version(swcraft: Path) -> str:
 
 
 def locate(path_value: str | None) -> tuple[Path, Path]:
-    """``swcraft`` on ``path_value`` (PATH when ``None``) and the interpreter beside it."""
-    found = shutil.which("swcraft", path=path_value)
-    if found is None:
-        raise ToolchainUnavailable("swcraft is not on PATH")
-    swcraft = Path(found)
-    for name in INTERPRETER_NAMES:
-        candidate = swcraft.parent / name  # deliberately not resolved
-        if candidate.is_file():
-            return swcraft, candidate
-    raise ToolchainUnavailable(
-        f"no Python interpreter ({', '.join(INTERPRETER_NAMES)}) beside {swcraft}: "
-        "not a SWCraft installation this gate can probe"
-    )
+    """``swcraft`` on ``path_value`` (PATH when ``None``) and the interpreter beside it (the scripts' lookup)."""
+    try:
+        return PINNED.locate_installation(path_value)
+    except PINNED.ToolchainError as error:
+        raise ToolchainUnavailable(str(error)) from None
 
 
 def toolchain_or_skip(

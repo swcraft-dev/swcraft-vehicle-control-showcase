@@ -1,0 +1,60 @@
+{
+  "intent": "Connect BrakeController to VehicleStateManager's operating state and record how its signals are checked.",
+  "operations": [
+    {
+      "operation": "create",
+      "address": {
+        "layer": "swc",
+        "element": "BrakeController",
+        "path": [{"field": "ports"}, {"member": "rOperatingState"}]
+      },
+      "value": {
+        "name": "rOperatingState",
+        "direction": "require",
+        "interface": "IVehicleOperatingState",
+        "measures": {
+          "state": "Checked against the brake request.",
+          "vehicleSpeed": "Checked against the wheel speeds."
+        }
+      }
+    },
+    {
+      "operation": "create",
+      "address": {
+        "layer": "swc",
+        "element": "BrakeController",
+        "path": [
+          {"field": "runnables"},
+          {"member": "ProcessBrakeRequest"},
+          {"field": "reads"},
+          {"member": {"port": "rOperatingState", "element": "vehicleSpeed"}}
+        ]
+      },
+      "value": {"port": "rOperatingState", "element": "vehicleSpeed"}
+    },
+    {
+      "operation": "create",
+      "address": {
+        "layer": "compositions",
+        "element": "Chassis",
+        "path": [{"field": "delegations"}, {"member": "DelegateOperatingStateToBrakeController"}]
+      },
+      "value": {
+        "name": "DelegateOperatingStateToBrakeController",
+        "port": "rOperatingState",
+        "member": "BrakeController",
+        "member_port": "rOperatingState"
+      }
+    }
+  ],
+  "tab": {
+    "project": "vehicle-control-showcase",
+    "client": "vscode-agent-host",
+    "change_set": "cs-20261130T114916Z-1d2470",
+    "waiting_since": "12:49"
+  },
+  "caption": {
+    "title": "The exact change, before anything lands",
+    "lines": ["Three entries, as SWCraft computed them", "Approve or Reject in one click"]
+  }
+}

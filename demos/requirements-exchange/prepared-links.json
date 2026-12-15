@@ -7,9 +7,9 @@
   "formatVersion": 1,
   "kind": "trace",
   "model": {
-    "digest": "sha256:5a47e43c1f9c138631f98a19404492d385da20968cba853e83918a266eeda7c0",
+    "digest": "sha256:ef83683c1640561f80822c8081f2484db1ff799156777c85308c9e3a3fc2b6a4",
     "files": 122,
-    "swcraftVersion": "0.25.0"
+    "swcraftVersion": "0.26.0"
   },
   "name": "trace",
   "requirements": [
@@ -580,7 +580,7 @@
               }
             }
           ],
-          "fingerprint": "sha256:a9cff2c6432c78950ebec76da56e04d51ff0308e4536eff89a15a392848e558a",
+          "fingerprint": "sha256:1eb9d1fddfc1972afc78fa7dbee67fe497e9d0a62292eb1dfd52ce4c66a54858",
           "group": {
             "evidence": [
               {
@@ -5150,7 +5150,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:a9cff2c6432c78950ebec76da56e04d51ff0308e4536eff89a15a392848e558a",
+          "fingerprint": "sha256:1eb9d1fddfc1972afc78fa7dbee67fe497e9d0a62292eb1dfd52ce4c66a54858",
           "group": {
             "evidence": [
               {
@@ -8508,7 +8508,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -8904,7 +8904,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -11065,7 +11065,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -11205,7 +11205,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -11381,7 +11381,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:7efb501f457e3826ed1256033fe45319727bee8ea05839151cc0e9cc3cf785b0",
+          "fingerprint": "sha256:7e7fdcb659562d127e72ab1defdd912f7c267e6deaed76c17bb978ab963da193",
           "group": {
             "evidence": [
               {
@@ -11691,7 +11691,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -11951,7 +11951,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -12988,7 +12988,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -13071,7 +13071,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:7efb501f457e3826ed1256033fe45319727bee8ea05839151cc0e9cc3cf785b0",
+          "fingerprint": "sha256:7e7fdcb659562d127e72ab1defdd912f7c267e6deaed76c17bb978ab963da193",
           "group": {
             "evidence": [
               {
@@ -13169,7 +13169,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -13374,7 +13374,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:7efb501f457e3826ed1256033fe45319727bee8ea05839151cc0e9cc3cf785b0",
+          "fingerprint": "sha256:7e7fdcb659562d127e72ab1defdd912f7c267e6deaed76c17bb978ab963da193",
           "group": {
             "evidence": [
               {
@@ -13737,7 +13737,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:a9cff2c6432c78950ebec76da56e04d51ff0308e4536eff89a15a392848e558a",
+          "fingerprint": "sha256:1eb9d1fddfc1972afc78fa7dbee67fe497e9d0a62292eb1dfd52ce4c66a54858",
           "group": {
             "evidence": [
               {
@@ -15319,7 +15319,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {
@@ -16271,7 +16271,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:a9cff2c6432c78950ebec76da56e04d51ff0308e4536eff89a15a392848e558a",
+          "fingerprint": "sha256:1eb9d1fddfc1972afc78fa7dbee67fe497e9d0a62292eb1dfd52ce4c66a54858",
           "group": {
             "evidence": [
               {
@@ -19289,7 +19289,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:a9cff2c6432c78950ebec76da56e04d51ff0308e4536eff89a15a392848e558a",
+          "fingerprint": "sha256:1eb9d1fddfc1972afc78fa7dbee67fe497e9d0a62292eb1dfd52ce4c66a54858",
           "group": {
             "evidence": [
               {
@@ -20953,7 +20953,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:7efb501f457e3826ed1256033fe45319727bee8ea05839151cc0e9cc3cf785b0",
+          "fingerprint": "sha256:7e7fdcb659562d127e72ab1defdd912f7c267e6deaed76c17bb978ab963da193",
           "group": {
             "evidence": [
               {
@@ -23560,7 +23560,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:7efb501f457e3826ed1256033fe45319727bee8ea05839151cc0e9cc3cf785b0",
+          "fingerprint": "sha256:7e7fdcb659562d127e72ab1defdd912f7c267e6deaed76c17bb978ab963da193",
           "group": {
             "evidence": [
               {
@@ -24530,7 +24530,7 @@
               ]
             }
           ],
-          "fingerprint": "sha256:b47222f7b5326b090f9ce7efce5e0fa8f39372449ec4fd6d315e188fdd9718dd",
+          "fingerprint": "sha256:002c9bce2e74e839062f339f4b9cef87bc797ef3098e574174b2c8f53d7c166e",
           "group": {
             "evidence": [
               {

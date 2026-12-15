@@ -243,9 +243,10 @@ relative to `model/`. The port `BrakeThermalProtection.pPermittedBrakeAction`, f
 under `satisfies`; the stale case's three interfaces list `REQ_BTP_TEMPERATURE_RANGE` under
 `satisfies_unconfirmed`. An element that holds a UUID, the `uuid` line of its YAML, is the need of
 its kind's prefix and that UUID, so the team's links to it still hold after the element is renamed;
-hardware, tasks and the interface and type stubs hold no UUID and keep their name-form ids, such as
-`TASK-Task_50ms`, while the platform's `NvM` stub holds one like any component. The
-team's requirements are not in it: the file holds the architecture and its links.
+hardware and the interface and type stubs hold no UUID, and a task holds one that its need does not
+publish: all keep their name-form ids, such as `TASK-Task_50ms`, while the platform's `NvM` stub
+holds a UUID like any component. The team's requirements are not in it: the file holds the
+architecture and its links.
 
 ## 4. The team's site
 
