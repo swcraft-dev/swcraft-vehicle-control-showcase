@@ -12,7 +12,14 @@ project presentation; this deck marks none today. This script produces:
   (``<!-- _class: compact -->`` and the like: a one-line comment naming a directive Marp
   knows, :data:`MARP_DIRECTIVES`; ``<!-- Transition: ... -->`` is a note and is removed).
 
-Run it after every edit to the deck:
+Each HTML file stands alone: the pictures the deck shows, the files of
+``requirements-exchange-presentation/``, are written into both as ``data:`` URIs
+(:func:`embed_pictures`), because Marp keeps a local ``src`` as it is. A picture that is not there
+stops the build before anything is written (:func:`missing_pictures`), and when an HTML file would
+still load a file from elsewhere, both are removed (:func:`outside_references`). The public Markdown
+keeps the pictures' paths.
+
+Run it after every edit to the deck or a picture:
 
     python demos/build_public.py
 
@@ -34,6 +41,9 @@ never passed; a comment Marp would read inside a ``<pre>`` or ``<script>`` block
 
 from __future__ import annotations
 
+import base64
+import html
+import mimetypes
 import re
 import subprocess
 import sys
@@ -78,6 +88,15 @@ _FENCE_CLOSE = re.compile(r" {0,3}(`{3,}|~{3,})[ \t]*")
 #: A thematic break (CommonMark): at most three spaces, then three or more of one of ``-``, ``*``,
 #: ``_``, with spaces or tabs between and after. Marp starts a slide at every one.
 _BREAK = re.compile(r" {0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})")
+
+#: A picture in the deck's Markdown: an ``<img>`` tag's ``src``, or ``![alt](path)``.
+_PICTURE = re.compile(r"""<img\b[^>]*?\bsrc="([^"]*)"|!\[[^\]]*\]\(\s*([^)\s]+)""")
+#: An ``<img>`` tag's ``src`` in a rendered HTML file: what stands before it, its value, its closing quote.
+_IMG_SRC = re.compile(r"""(<img\b[^>]*?\bsrc=")([^"]*)(")""")
+#: What an HTML file loads: a ``src`` attribute's value, or the start of a CSS ``url()``'s.
+_REFERENCE = re.compile(r"""\bsrc=["']([^"']*)|\burl\(\s*(?:&quot;|["'])?([^)"'&]*)""")
+#: A reference that loads nothing from outside the file: a ``data:`` URI, or a fragment of it.
+_INSIDE = ("data:", "#")
 
 
 @dataclass(frozen=True)
@@ -307,8 +326,42 @@ def strip_notes(text: str) -> tuple[str, int]:
 _HELD = "\0"
 
 
-def render(md: Path, html: Path) -> None:
-    subprocess.run(["marp", "--html", "--no-stdin", str(md), "-o", str(html)], check=True)
+def missing_pictures(text: str, folder: Path) -> list[str]:
+    """The pictures *text* shows, code blocks and notes left out, that are no file under *folder*."""
+    shown = re.sub(r"<!--.*?-->", "", "\n".join(line.text for line in scan(text) if not line.in_fence), flags=re.S)
+    names = [tag or image for tag, image in _PICTURE.findall(shown)]
+    return [name for name in names if not name.startswith(_INSIDE) and not (folder / name).is_file()]
+
+
+def embed_pictures(page: str, folder: Path) -> str:
+    """The rendered HTML *page* with each ``<img>`` that names a file under *folder* holding its bytes."""
+
+    def replace(match: re.Match[str]) -> str:
+        path = folder / html.unescape(match.group(2))
+        if match.group(2).startswith(_INSIDE) or not path.is_file():
+            return match.group(0)
+        kind = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        return f"{match.group(1)}data:{kind};base64,{data}{match.group(3)}"
+
+    return _IMG_SRC.sub(replace, page)
+
+
+def outside_references(page: str) -> list[str]:
+    """Every ``src`` and ``url()`` of the HTML *page* that is neither a ``data:`` URI nor a fragment."""
+    found = [source or url for source, url in _REFERENCE.findall(page)]
+    return [name for name in found if name and not name.startswith(_INSIDE)]
+
+
+def render(md: Path, page: Path) -> None:
+    subprocess.run(["marp", "--html", "--no-stdin", str(md), "-o", str(page)], check=True)
+
+
+def finish(page: Path) -> str | None:
+    """Embed the pictures of the HTML file *page*; the first reference that still leaves it, or ``None``."""
+    text = embed_pictures(page.read_text(encoding="utf-8"), SOURCE.parent)
+    page.write_text(text, encoding="utf-8", newline="\n")
+    return next(iter(outside_references(text)), None)
 
 
 def main() -> int:
@@ -323,6 +376,10 @@ def main() -> int:
     left_open = unterminated(source)
     if left_open:
         print(f"error: {SOURCE.name} ends inside {left_open}; nothing written", file=sys.stderr)
+        return 1
+    missing = missing_pictures(source, SOURCE.parent)
+    if missing:
+        print(f"error: {SOURCE.name} shows a picture that is not there: {missing[0]}; nothing written", file=sys.stderr)
         return 1
 
     # Both copies are built and checked in memory before either is written.
@@ -350,9 +407,15 @@ def main() -> int:
 
     PUBLIC_MD.write_text(text, encoding="utf-8", newline="\n")
     render(PUBLIC_MD, PUBLIC_HTML)
-    html = PUBLIC_HTML.read_text(encoding="utf-8")
+    outside = [name for page in (MAIN_HTML, PUBLIC_HTML) if (name := finish(page)) is not None]
+    if outside:
+        MAIN_HTML.unlink()
+        PUBLIC_HTML.unlink()
+        print(f"error: the HTML would load {outside[0][:60]!r} from outside the file; both removed", file=sys.stderr)
+        return 1
+    public_page = PUBLIC_HTML.read_text(encoding="utf-8")
     for marker in NOTE_MARKERS:
-        if marker in html:
+        if marker in public_page:
             PUBLIC_MD.unlink()
             PUBLIC_HTML.unlink()
             print(

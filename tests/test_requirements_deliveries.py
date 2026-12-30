@@ -1,16 +1,16 @@
-"""The requirements exchange's data: the team's sources, its two deliveries, the mapping, the answer key.
+"""The requirements exchange's data: the team's sources, its two deliveries, the import's answers, the links' sources.
 
 ``demos/requirements-exchange/`` holds a synthetic requirements team's Sphinx-Needs
 project (``team/``) whose two sources ``scripts/generate_requirements_deliveries.py``
 writes from one table, and the two ``needs.json`` deliveries ``sphinx-build -b needs``
 wrote from them with the team's pinned Sphinx-Needs, committed byte for byte. **No test
 runs Sphinx**: these tests hold the committed deliveries to the generator's table, the
-team's ``conf.py`` to SWCraft's published declarations, and the answer key to delivery
-1.0.
+team's ``conf.py`` to SWCraft's published declarations, the answer key to delivery 1.0
+and the model's elements, and the AI's saved proposals and the person's decisions on them to the key.
 
-The toolchain test imports both deliveries with the installed SWCraft on a temporary
-copy of ``swcraft.yaml`` and ``model/`` and holds the import's summary lines, which
-the walkthrough quotes. Without the pinned SWCraft on PATH it skips;
+The toolchain test imports both deliveries with the installed SWCraft on a temporary copy
+of the project, with the answers of ``import-answers.yaml``, and holds the reports' lines and
+the answers the import stores in ``swcraft.yaml``. Without the pinned SWCraft on PATH it skips;
 ``SHOWCASE_REQUIRE_SWCRAFT=1`` makes that a failure (``swcraft_on_path``).
 """
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import contextlib
 import functools
+import hashlib
 import io
 import json
 import re
@@ -38,7 +39,6 @@ from test_model_coverage import toolchain
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXCHANGE = PROJECT_ROOT / "demos" / "requirements-exchange"
 TEAM = EXCHANGE / "team"
-MAPPING = EXCHANGE / "team.needs-mapping.yaml"
 GENERATOR = PROJECT_ROOT / "scripts" / "generate_requirements_deliveries.py"
 REQUIREMENTS = PROJECT_ROOT / "model" / "requirements"
 
@@ -47,26 +47,50 @@ REGION_END = "# --- end of SWCraft's declarations ---"
 TARGET_URL = "vscode://swcraft-local.swcraft-vscode/model?path={{need.swcraft_path | urlencode}}"
 CONDITIONAL = 'if not (Path(__file__).parent / "swcraft" / "needs.json").is_file(): needs_external_needs = []'
 
-FEATURE_IDS = ("REQ_SHOWCASE_BASELINE_001", "REQ_SHOWCASE_BASELINE_002", "REQ_SHOWCASE_FEATURE_001", "REQ_BTP_SAFETY_GOAL")
+FEATURE_IDS = (
+    "REQ_SHOWCASE_BASELINE_001", "REQ_SHOWCASE_BASELINE_002", "REQ_SHOWCASE_FEATURE_001", "REQ_BTP_SAFETY_GOAL",
+    "REQ_BTP_DECOMP_MAIN", "REQ_BTP_DECOMP_MONITOR", "REQ_BTP_DIAGNOSTICS",
+)
 TEST_IDS = ("TC-BRK-001", "TC-THP-001")
 SWR_RE = re.compile(r"^SWR-(BRK|THP|DIA|DRV|GEN)-\d{3}$")
 #: The acronyms the software requirements' synthetic texts use; any other all-capital
 #: word would be a name from outside this showcase's world.
-ACRONYMS = {"ECU", "DTC"}
-KINDS = {"swc", "port", "runnable", "interface", "composition", "task", "partition", "core", "processor", "memory"}
-DISTRACTORS = {
-    "SWR-BRK-011", "SWR-THP-010", "SWR-DIA-009", "SWR-DIA-010",
-    "SWR-DRV-005", "SWR-DRV-006", "SWR-GEN-003", "SWR-GEN-004",
+ACRONYMS = {"ASIL", "RAM"}
+#: How many requirements the answer key gives no element.
+KEY_NO_ELEMENT = 2
+#: The requirements the person decides.
+DECIDED = {"SWR-BRK-009", "SWR-BRK-010", "SWR-DRV-005", "SWR-GEN-002"}
+#: The requirements the AI put in the groups of two elements each.
+IN_TWO_GROUPS = {"SWR-BRK-007", "SWR-DIA-008", "SWR-GEN-003", "SWR-GEN-004", "SWR-THP-010"}
+#: The element kinds an AI may name; any other element is the person's choice.
+PROPOSABLE_KINDS = {"swc", "port", "runnable"}
+#: An element's kind -> the model folder of its file; a port or a runnable is in its component's.
+MODEL_FOLDERS = {
+    "swc": "swc", "port": "swc", "runnable": "swc", "interface": "interfaces", "composition": "compositions",
+    "task": "tasks", "partition": "hardware", "core": "hardware", "processor": "hardware", "memory": "hardware",
+}
+#: The AI's saved run, its answers as they came and each ``token`` a plain number: file name -> SHA-256.
+PROPOSALS_SHA256 = {
+    "no-document.proposals.json": "6e96978b8a15c619901b7ba1fae68d66bda12e40c5d3e02bbef606d573101bfe",
+    "srs-brake-control-5e255eb9.proposals.json": "6977720b6b6aa41d05c7cc414f438c5c9439033aa46d02cba18b614c204e5aa2",
+    "srs-diagnostics-c6b59020.proposals.json": "5bf4f8b8a9fc1cc0247c035b7a819e2fe0123b4a1e7494712e7a0f84c6df542d",
+    "srs-driver-information-0e0de5fa.proposals.json": "e986e208382df53549bf58045da04be9b74a4c73d21765be8598a1e53f2c4257",
+    "srs-thermal-protection-c55cfeb4.proposals.json": "bf554b4c4ca56a0464435ec86dfb266f3501cd8bf4cef53157ff021f20dd5f48",
 }
 
 HEADER = "Requirements import: baseline {version} (from the file)"
-SUMMARY_1_0 = "Summary: 46 added, 0 changed, 0 removed, 0 stubs created, 4 source updates"
-SUMMARY_1_1 = "Summary: 0 added, 1 changed, 1 removed, 0 stubs created, 48 source updates"
-NOT_IMPORTED = "Not imported: 2 needs of a type the mapping ignores (test)"
+SUMMARY_1_0 = "Summary: 46 added, 0 changed, 0 removed, 0 stubs created, 7 source updates"
+SUMMARY_1_1 = "Summary: 0 added, 1 changed, 1 removed, 0 stubs created, 51 source updates"
+NOT_IMPORTED = "Not imported: 2 needs of a type answered not imported (test)"
+REMOVED_BY_STATUS = "Removed by status: none, since no status value is answered 'removes'."
+ANSWERS_STORED = "Answers: stored in swcraft.yaml under requirements_import."
 WITHDRAWN_LINE = "  SWR-BRK-011 (was v1; absent from this delivery)"
+#: The team's fields the import offers for an answer: none that only SWCraft's declarations put on the needs.
+ANSWERABLE_FIELDS = ["docname", "document", "parent", "rev", "safety", "status"]
 
 
 GENERATOR_MODULE = gate.load_script("generate_requirements_deliveries")
+PREPARED = gate.load_script("generate_requirements_prepared")
 
 
 def delivery_file(version: str) -> Path:
@@ -83,6 +107,25 @@ def delivered(version: str) -> tuple[dict, dict[str, dict]]:
 def answer_key() -> dict[str, Any]:
     """The answer key's whole document, read once."""
     return json.loads((EXCHANGE / "answer-key.json").read_text(encoding="utf-8"))
+
+
+def key_elements(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """The elements an entry of the answer key names: its targets, or the candidate of each reading."""
+    return entry["targets"] + [reading["candidate"] for reading in entry.get("readings", [])]
+
+
+def component(target: dict[str, Any] | None) -> str | None:
+    """The component of a port or a runnable, any other element itself; ``None`` is no element."""
+    return None if target is None else target["owner"] or target["name"]
+
+
+def in_the_model(target: dict[str, Any]) -> bool:
+    """Whether the model holds the element *target* addresses, an external stub included."""
+    folder = PROJECT_ROOT / "model" / MODEL_FOLDERS[target["kind"]]
+    texts = [path.read_text(encoding="utf-8") for path in folder.rglob(f"{component(target)}.yaml")]
+    if target["owner"] is None:
+        return len(texts) == 1
+    return any(gate.yaml_uuids(text, target["name"], f"{target['kind']}s") for text in texts)
 
 
 def table(version: str) -> dict[str, dict[str, str]]:
@@ -135,7 +178,7 @@ class TestGenerator(unittest.TestCase):
 
     def test_the_table_counts(self) -> None:
         first = GENERATOR_MODULE.delivery("1.0")
-        self.assertEqual(52, len(first))
+        self.assertEqual(55, len(first))
         self.assertEqual(46, sum(1 for need in first if SWR_RE.match(need["id"])))
         self.assertEqual(list(TEST_IDS), [need["id"] for need in first if need["type"] == "test"])
         self.assertEqual(["REQ_BTP_SAFETY_GOAL"], [need["id"] for need in first if need["type"] == "sgoal"])
@@ -187,7 +230,7 @@ class TestDeliveries(unittest.TestCase):
         self.assertIn("650 degC", after["content"])
         self.assertEqual({"content", "rev"}, {key for key in before if before[key] != after[key]})
 
-    def test_the_four_feature_needs_equal_the_models_requirements(self) -> None:
+    def test_the_seven_feature_needs_equal_the_models_requirements(self) -> None:
         _, needs = delivered("1.0")
         for requirement_id in FEATURE_IDS:
             with self.subTest(requirement=requirement_id):
@@ -235,23 +278,91 @@ class TestAnswerKey(unittest.TestCase):
         for need_id, entry in self.key.items():
             with self.subTest(need=need_id):
                 self.assertNotIn(".", need_id)
-                self.assertEqual({"document", "targets"}, set(entry))
+                self.assertLessEqual({"document", "targets"}, set(entry))
                 self.assertEqual(needs[need_id]["document"], entry["document"])
 
-    def test_targets_are_addresses(self) -> None:
+    def test_each_element_is_an_address_in_the_model(self) -> None:
         for need_id, entry in self.key.items():
-            for target in entry["targets"]:
+            for target in key_elements(entry):
                 with self.subTest(need=need_id, target=target):
                     self.assertEqual({"kind", "owner", "name"}, set(target))
-                    self.assertIn(target["kind"], KINDS)
+                    self.assertTrue(in_the_model(target))
                     self.assertEqual(target["kind"] in {"port", "runnable"}, target["owner"] is not None)
 
-    def test_the_eight_distractors(self) -> None:
-        self.assertEqual(DISTRACTORS, {need_id for need_id, entry in self.key.items() if not entry["targets"]})
+    def test_each_outcome_names_what_it_says(self) -> None:
+        """Targets for an element, two readings or more for a text that leaves it open, neither for no element."""
+        for need_id, entry in self.key.items():
+            with self.subTest(need=need_id):
+                targets, readings = len(entry["targets"]), len(entry.get("readings", []))
+                holds = {
+                    "element": targets > 0 and readings == 0,
+                    "several readings": targets == 0 and readings > 1,
+                    "no element": targets == readings == 0,
+                }
+                self.assertTrue(holds[entry["outcome"]])
+                self.assertTrue(entry["reason"])
+        self.assertEqual(KEY_NO_ELEMENT, sum(not key_elements(entry) for entry in self.key.values()))
 
     def test_the_description_names_the_exchange(self) -> None:
         self.assertIn("delivery 1.0", self.document["description"])
-        self.assertNotIn("prelinked", self.document["description"])
+        self.assertNotIn("trace link", self.document["description"])
+
+
+class TestProposalsAndDecisions(unittest.TestCase):
+    """The AI's saved run, as it came, and the person's decisions on it."""
+
+    def setUp(self) -> None:
+        self.files = {path.name: path for path in (EXCHANGE / "proposals").glob("*.proposals.json")}
+        documents = [json.loads(path.read_text(encoding="utf-8")) for path in self.files.values()]
+        self.proposals: dict[str, list[dict[str, Any]]] = {}
+        for proposal in (proposal for document in documents for proposal in document["proposals"]):
+            self.proposals.setdefault(proposal["requirement"], []).append(proposal)
+        self.models = {part["model"] for document in documents for part in document["parts"]}
+        self.decisions = json.loads((EXCHANGE / "decisions.json").read_text(encoding="utf-8"))["decisions"]
+
+    def test_the_saved_run_stays_byte_for_byte(self) -> None:
+        digests = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in self.files.items()}
+        self.assertEqual(PROPOSALS_SHA256, digests)
+
+    def test_each_software_requirement_is_proposed_once_or_once_per_group(self) -> None:
+        software = {need_id for need_id in delivered("1.0")[1] if SWR_RE.match(need_id)}
+        self.assertEqual(software, set(self.proposals))
+        several = {need_id: found for need_id, found in self.proposals.items() if len(found) > 1}
+        self.assertEqual(IN_TWO_GROUPS, set(several))
+        for need_id, found in several.items():
+            with self.subTest(need=need_id):
+                elements = {json.dumps(proposal["group"]["target"], sort_keys=True) for proposal in found}
+                self.assertEqual((2, 2), (len(found), len(elements)))
+
+    def test_the_ai_names_only_components_ports_and_runnables(self) -> None:
+        for need_id, found in self.proposals.items():
+            for entry in (entry for proposal in found for entry in proposal.get("unclear") or [proposal["group"]]):
+                with self.subTest(need=need_id):
+                    self.assertTrue(entry["target"] is None or entry["target"]["kind"] in PROPOSABLE_KINDS)
+
+    def test_the_readme_names_the_runs_model(self) -> None:
+        (model,) = self.models
+        self.assertIn(f"`{model}`", (EXCHANGE / "proposals" / "README.md").read_text(encoding="utf-8"))
+
+    def test_each_decision_changes_a_proposal_or_settles_an_unclear_one(self) -> None:
+        self.assertEqual(DECIDED, set(self.decisions))
+        for need_id, decision in self.decisions.items():
+            with self.subTest(need=need_id):
+                self.assertRegex(decision["reason"], r"^\S.*\.$")
+                self.assertTrue(in_the_model(decision["target"]))
+                for proposal in self.proposals[need_id]:
+                    if "group" in proposal:
+                        self.assertNotEqual(proposal["group"]["target"], decision["target"])
+                    else:
+                        self.assertGreater(len(proposal["unclear"]), 1)
+
+    def test_each_link_names_a_component_the_answer_key_names(self) -> None:
+        """A proposal approved as it stands and a decision alike; no element only where the key has none."""
+        for need_id, links in PREPARED.approved_links().items():
+            named = {component(element) for element in key_elements(answer_key()["requirements"][need_id])}
+            for link in links:
+                with self.subTest(need=need_id):
+                    self.assertIn(component(link["target"]), named or {None})
 
 
 class TestTeamProject(unittest.TestCase):
@@ -279,14 +390,6 @@ class TestTeamProject(unittest.TestCase):
         self.assertTrue(any('"parse_dynamic_functions": False' in line for line in entry), entry)
         # No ``type``: Sphinx-Needs then reads the field as a string, as SWCraft's guide declares it.
         self.assertFalse(any('"type"' in line for line in entry), entry)
-
-    def test_the_mapping_ignores_the_uuid_field(self) -> None:
-        """The team's needs carry ``uuid`` once its conf declares it; the import does not read it."""
-        lines = MAPPING.read_text(encoding="utf-8").splitlines()
-        ignore = [line for line in lines if line.startswith("ignore:")]
-        self.assertEqual(1, len(ignore), ignore)
-        keys = [key.strip() for key in ignore[0].partition(":")[2].strip().strip("[]").split(",")]
-        self.assertIn("uuid", keys)
 
     def test_the_conditional_follows_the_region(self) -> None:
         tail = self.lines[self.lines.index(REGION_END) + 1 :]
@@ -321,42 +424,36 @@ class TestTeamProject(unittest.TestCase):
 class TestTheImport(unittest.TestCase):
     """Both deliveries through the installed SWCraft's import, on a temporary copy."""
 
-    def run_import(self, root: Path, version: str, *extra: str):
-        return subprocess.run(
-            [str(toolchain().swcraft), "import", "requirements", "--source", str(delivery_file(version)),
-             "--project", str(root / "swcraft.yaml"), *extra],
-            capture_output=True, text=True, encoding="utf-8", check=False,
-        )
-
     def test_the_two_deliveries(self) -> None:
-        toolchain()
+        tools = toolchain()
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            shutil.copy2(gate.MANIFEST, root / "swcraft.yaml")
-            shutil.copytree(gate.MODEL_ROOT, root / "model")
-            mapping = ("--mapping", str(MAPPING))
+            stage = PREPARED.Stage(Path(tmp), str(tools.swcraft), PROJECT_ROOT)
+            questions = json.loads(stage.import_delivery("1.0", "--questions"))
+            self.assertEqual(ANSWERABLE_FIELDS, [field["key"] for field in questions["fields"]])
 
-            refused = self.run_import(root, "1.0", "--dry-run")
-            self.assertNotEqual(0, refused.returncode, refused.stdout)
-            self.assertIn("map it under 'types'", refused.stderr)
+            shipped = gate.read_yaml(tools, stage.manifest)
+            stage.answer()
+            dry = stage.import_delivery("1.0", "--dry-run").splitlines()
+            self.assertEqual(HEADER.format(version="1.0"), dry[0])
+            for line in (NOT_IMPORTED, REMOVED_BY_STATUS, SUMMARY_1_0):
+                self.assertIn(line, dry)
+            applied = stage.import_delivery("1.0").splitlines()
+            self.assertIn(ANSWERS_STORED, applied)
+            self.assertIn(SUMMARY_1_0, applied)
 
-            dry = self.run_import(root, "1.0", *mapping, "--dry-run")
-            self.assertEqual(0, dry.returncode, dry.stderr)
-            lines = dry.stdout.splitlines()
-            self.assertEqual(HEADER.format(version="1.0"), lines[0])
-            self.assertIn(NOT_IMPORTED, lines)
-            self.assertIn(SUMMARY_1_0, lines)
+            # The import stores the answers of import-answers.yaml and the delivery's file name, nothing else.
+            answers = gate.read_yaml(tools, EXCHANGE / "import-answers.yaml")
+            (source,) = answers["requirements_import"]["sources"].values()
+            self.assertNotIn("file", source)
+            source["file"] = "needs.json"
+            stored = gate.read_yaml(tools, stage.manifest)
+            self.assertEqual({**shipped, **answers}, stored)
 
-            applied = self.run_import(root, "1.0", *mapping)
-            self.assertEqual(0, applied.returncode, applied.stderr)
-            self.assertIn(SUMMARY_1_0, applied.stdout.splitlines())
-
-            second = self.run_import(root, "1.1", *mapping, "--dry-run")
-            self.assertEqual(0, second.returncode, second.stderr)
-            lines = second.stdout.splitlines()
-            self.assertEqual(HEADER.format(version="1.1"), lines[0])
-            self.assertIn(SUMMARY_1_1, lines)
-            self.assertIn(WITHDRAWN_LINE, lines)
+            second = stage.import_delivery("1.1").splitlines()
+            self.assertEqual(HEADER.format(version="1.1"), second[0])
+            self.assertIn(SUMMARY_1_1, second)
+            self.assertIn(WITHDRAWN_LINE, second)
+            self.assertEqual(stored, gate.read_yaml(tools, stage.manifest))
 
 
 if __name__ == "__main__":

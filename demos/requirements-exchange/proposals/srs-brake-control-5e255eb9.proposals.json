@@ -1,0 +1,266 @@
+{
+  "document": "SRS Brake Control",
+  "formatVersion": 1,
+  "kind": "requirement-link-proposals",
+  "openPart": null,
+  "parts": [
+    {
+      "client": "claude-code",
+      "model": "claude-opus-5-6",
+      "requirements": [
+        "SWR-BRK-001",
+        "SWR-BRK-002",
+        "SWR-BRK-003",
+        "SWR-BRK-004",
+        "SWR-BRK-005",
+        "SWR-BRK-006",
+        "SWR-BRK-007",
+        "SWR-BRK-008",
+        "SWR-BRK-009",
+        "SWR-BRK-010",
+        "SWR-BRK-011",
+        "SWR-BRK-012"
+      ],
+      "token": "00000000000000000000000000000002"
+    }
+  ],
+  "proposals": [
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:629590edca939a3422fd2ebb351378ade7a745086166460f8a1608f72678aa34",
+      "group": {
+        "reason": "This runnable computes and writes the brake request, and its timing event has a period of 50 ms.",
+        "target": {
+          "kind": "runnable",
+          "name": "ProcessBrakeRequest",
+          "owner": "BrakeController"
+        },
+        "topic": "Cycle of the brake request"
+      },
+      "requirement": "SWR-BRK-001",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:625fc97231cf5091849e054fc5f583522fd4cbbfc165639160cba0fce8b65b16",
+      "group": {
+        "reason": "This runnable reads the permitted brake action and writes the brake request, so it must restrict the request to protective action.",
+        "target": {
+          "kind": "runnable",
+          "name": "ProcessBrakeRequest",
+          "owner": "BrakeController"
+        },
+        "topic": "Braking under thermal protection"
+      },
+      "requirement": "SWR-BRK-002",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:dfae4e836dd2f5770f31a2ebf14abd596ba9a7b05a3f39cd3a15ea944b479ff5",
+      "group": {
+        "reason": "This port is the brake control's temperature input and is described as receiving the rear brake temperature.",
+        "target": {
+          "kind": "port",
+          "name": "rRearBrakeTemperature",
+          "owner": "BrakeController"
+        },
+        "topic": "Temperature input of the brake control"
+      },
+      "requirement": "SWR-BRK-003",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:4ca0874ef04fe1f794f21e6072e5dbbf527e648700d86bcf7f161fdbc3e597ba",
+      "group": {
+        "reason": "This runnable publishes the measured brake temperature, and its timing event has a period of 50 ms.",
+        "target": {
+          "kind": "runnable",
+          "name": "PublishBrakeTemperature",
+          "owner": "BrakeTemperatureSensor"
+        },
+        "topic": "Cycle of the temperature measurement"
+      },
+      "requirement": "SWR-BRK-004",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:9da0c96d67e91f461b3383b4687376e8dc7aab4a9e9eb0c6d914eda8b31b128e",
+      "group": {
+        "reason": "The temperature measurement outputs its values on this port; its interface carries the disc temperature and the wheel temperatures.",
+        "target": {
+          "kind": "port",
+          "name": "pBrakeTemperature",
+          "owner": "BrakeTemperatureSensor"
+        },
+        "topic": "Temperatures of the individual wheels"
+      },
+      "requirement": "SWR-BRK-005",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:6141008875df8f4dc94e3c0dc10ca88f2667777d0287e6116f3f185c04c6a349",
+      "group": {
+        "reason": "This component measures the brake temperature, so it is the software that must be usable unmodified for front and rear.",
+        "target": {
+          "kind": "swc",
+          "name": "BrakeTemperatureSensor",
+          "owner": null
+        },
+        "topic": "Reuse for front and rear brake"
+      },
+      "requirement": "SWR-BRK-006",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:02f64c9ec6af0848fcb0dde41bea46253fd8b114146c11ccd848375a74ace5aa",
+      "group": {
+        "reason": "This is the software that computes the brake request; the component declares no support for termination and restart.",
+        "target": {
+          "kind": "swc",
+          "name": "BrakeController",
+          "owner": null
+        },
+        "topic": "No termination or restart"
+      },
+      "requirement": "SWR-BRK-007",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:02f64c9ec6af0848fcb0dde41bea46253fd8b114146c11ccd848375a74ace5aa",
+      "group": {
+        "reason": "This is the software that measures the brake temperature; the component declares no support for termination and restart.",
+        "target": {
+          "kind": "swc",
+          "name": "BrakeTemperatureSensor",
+          "owner": null
+        },
+        "topic": "No termination or restart"
+      },
+      "requirement": "SWR-BRK-007",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:389dc119d863692beb8b6b07da05fd93e49df55a2ea0227c3097243539333fd0",
+      "group": {
+        "reason": "The RAM limit applies to the brake control software as a whole; the component declares a RAM budget of 3072 bytes.",
+        "target": {
+          "kind": "swc",
+          "name": "BrakeController",
+          "owner": null
+        },
+        "topic": "Memory budget"
+      },
+      "requirement": "SWR-BRK-008",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:a59ab622d6b889a67bf78014651619d967334fbfaf1ea1536c6eb3397d498ec1",
+      "requirement": "SWR-BRK-009",
+      "unclear": [
+        {
+          "reason": "It provides the disc temperature to the other components; its interface classifies that signal as ASIL B.",
+          "target": {
+            "kind": "port",
+            "name": "pBrakeTemperature",
+            "owner": "BrakeTemperatureSensor"
+          }
+        },
+        {
+          "reason": "It receives the disc temperature, and the requirement covers every exchange of the signal.",
+          "target": {
+            "kind": "port",
+            "name": "rBrakeTemperature",
+            "owner": "BrakeThermalProtection"
+          }
+        },
+        {
+          "reason": "It also receives the disc temperature, and the requirement covers every exchange of the signal.",
+          "target": {
+            "kind": "port",
+            "name": "rRearBrakeTemperature",
+            "owner": "BrakeController"
+          }
+        }
+      ],
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:76b9930b1bc29b632d8939eb7f079df93319a1e5103f0f5870d4c12b4fcf10bd",
+      "requirement": "SWR-BRK-010",
+      "unclear": [
+        {
+          "reason": "This receiver uses the temperature before a first value arrives and declares its own initial value of 25.",
+          "target": {
+            "kind": "port",
+            "name": "rBrakeTemperature",
+            "owner": "BrakeThermalProtection"
+          }
+        },
+        {
+          "reason": "It provides the brake temperature, and its interface declares an initial value of 20.",
+          "target": {
+            "kind": "port",
+            "name": "pBrakeTemperature",
+            "owner": "BrakeTemperatureSensor"
+          }
+        },
+        {
+          "reason": "It also receives the brake temperature and depends on the interface's initial value, as it declares none of its own.",
+          "target": {
+            "kind": "port",
+            "name": "rRearBrakeTemperature",
+            "owner": "BrakeController"
+          }
+        }
+      ],
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:30cd3ff1b0f454797fe51706621d774b891d86d58230b210b729d252d9494d9c",
+      "group": {
+        "reason": "No component, port or runnable in the list controls the brake lights.",
+        "target": null
+      },
+      "requirement": "SWR-BRK-011",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:9f09ad50ec4bb8df96f4515e52394b643800a779834917898c0c427ef49d13b6",
+      "group": {
+        "reason": "The brake control outputs the brake request on this port; its interface carries the request as uint16.",
+        "target": {
+          "kind": "port",
+          "name": "pBrakeRequest",
+          "owner": "BrakeController"
+        },
+        "topic": "Format of the brake request"
+      },
+      "requirement": "SWR-BRK-012",
+      "version": 1
+    }
+  ]
+}

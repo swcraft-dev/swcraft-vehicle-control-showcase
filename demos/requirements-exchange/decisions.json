@@ -1,0 +1,37 @@
+{
+  "description": "The person's four decisions on the AI's saved proposals (proposals/), with a reason each: three settle a requirement the AI left unclear, one gives an element to a requirement the AI proposed none for. Every other proposal is approved as it stands, in every group it stands in. A target is addressed as in answer-key.json ({kind, owner, name}); null would mean no element. The ready-made sites show the links of both together. Synthetic, derived from no real project.",
+  "decisions": {
+    "SWR-BRK-009": {
+      "target": {
+        "kind": "interface",
+        "owner": null,
+        "name": "IBrakeTemperature"
+      },
+      "reason": "IBrakeTemperature classifies the brake disc temperature as ASIL B, and the sender and both receivers use this interface. One link to it covers every exchange of the signal. The AI may name only components, ports and runnables, so choosing an interface is left to a person."
+    },
+    "SWR-BRK-010": {
+      "target": {
+        "kind": "port",
+        "owner": "BrakeThermalProtection",
+        "name": "rBrakeTemperature"
+      },
+      "reason": "The text does not say whose start value it means. The thermal protection is taken, because it decides from the temperature which brake action is permitted, and its port rBrakeTemperature declares a start value of its own, 25 degC."
+    },
+    "SWR-DRV-005": {
+      "target": {
+        "kind": "runnable",
+        "owner": "InstrumentCluster",
+        "name": "UpdateThermalStatus"
+      },
+      "reason": "The text limits the age of the temperature the driver sees. UpdateThermalStatus reads the thermal status for the display and runs every 100 ms, so it is the place that must keep the shown value within the limit."
+    },
+    "SWR-GEN-002": {
+      "target": {
+        "kind": "task",
+        "owner": null,
+        "name": "Task_50ms"
+      },
+      "reason": "Task_50ms runs every 50 ms and lists the runnables in exactly this order: measure, evaluate, compute the request. The order spans three components, so none of them can ensure it alone. The AI may name only components, ports and runnables, so choosing a task is left to a person."
+    }
+  }
+}

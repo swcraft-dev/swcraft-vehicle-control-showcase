@@ -283,20 +283,18 @@ class TestTheGenerator(gate.GeneratorCase, unittest.TestCase):
             (sites / state).mkdir(parents=True)
             (sites / f"{state}.needs.json").write_text("{}\n", encoding="utf-8", newline="\n")
             (sites / state / "index.html").write_text(f"<p>{state}</p>\n", encoding="utf-8", newline="\n")
-        (self.exchange / PREPARED.PREPARED_NAME).write_text("{}\n", encoding="utf-8", newline="\n")
-        self.produced = {
-            PREPARED.PREPARED_NAME: b'{"new": true}\n',
-            **{f"{PREPARED.SITES_NAME}/{state}.needs.json": b"{}\n" for state in PREPARED.STATES},
-        }
+        self.produced = {f"{PREPARED.SITES_NAME}/{state}.needs.json": b"{}\n" for state in PREPARED.STATES}
 
     def main_hooks(self) -> dict[str, Path]:
         return {"exchange_dir": self.exchange}
 
     def test_the_pinned_swcraft_writes_when_no_needs_file_changes(self) -> None:
+        """Without ``--sphinx-build`` a run writes the same needs files and leaves the sites alone."""
         fake_swcraft(self.bin, "9.8.7")
+        before = self.snapshot()
         code, stderr = self.run_main()
         self.assertEqual(0, code, stderr)
-        self.assertEqual(b'{"new": true}\n', (self.exchange / PREPARED.PREPARED_NAME).read_bytes())
+        self.assertEqual(before, self.snapshot())
 
     def test_a_changed_needs_file_without_its_site_is_refused_and_nothing_is_written(self) -> None:
         fake_swcraft(self.bin, "9.8.7")
@@ -337,8 +335,8 @@ class TestTheGenerator(gate.GeneratorCase, unittest.TestCase):
             "no staging folder is left beside the sites",
         )
         self.assertEqual(
-            sorted([PREPARED.PREPARED_NAME, PREPARED.SITES_NAME]),
-            sorted(path.name for path in self.exchange.iterdir()),
+            [PREPARED.SITES_NAME],
+            [path.name for path in self.exchange.iterdir()],
             "no staging folder is left beside the outputs",
         )
 
@@ -413,7 +411,6 @@ class TestTheGenerator(gate.GeneratorCase, unittest.TestCase):
     def test_operating_system_litter_in_a_site_is_no_difference(self) -> None:
         fake_swcraft(self.bin, "9.8.7")
         sphinx = fake_swcraft(self.root, "0")
-        self.produced = {**self.produced, PREPARED.PREPARED_NAME: b"{}\n"}
         for state in PREPARED.STATES:
             self.produced[f"{PREPARED.SITES_NAME}/{state}/index.html"] = f"<p>{state}</p>\n".encode()
         for name in PREPARED.IGNORED_NAMES:
@@ -429,7 +426,6 @@ class TestTheGenerator(gate.GeneratorCase, unittest.TestCase):
         """``--check`` with the sites, every file equal but 1.0's ``index.html``."""
         fake_swcraft(self.bin, "9.8.7")
         sphinx = fake_swcraft(self.root, "0")
-        self.produced = {**self.produced, PREPARED.PREPARED_NAME: b"{}\n"}
         for state in PREPARED.STATES:
             self.produced[f"{PREPARED.SITES_NAME}/{state}/index.html"] = f"<p>{state}</p>\n".encode()
         self.produced[f"{PREPARED.SITES_NAME}/1.0/index.html"] = produced_page
@@ -470,46 +466,146 @@ class TestTheGeneratorsSteps(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(gate.PINNED.ToolchainError, "could not be started"):
             gate.PINNED.run_command([str(Path(tmp) / "missing")], "the missing command")
 
-    def test_a_malformed_answer_key_is_an_error(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            key = Path(tmp) / "demos" / "requirements-exchange" / "answer-key.json"
-            key.parent.mkdir(parents=True)
-            key.write_text("{not json", encoding="utf-8", newline="\n")
-            with self.assertRaisesRegex(PREPARED.PrepareError, "the answer key could not be read"):
-                PREPARED.answer_key(Path(tmp))
-            key.write_text('{"requirements": []}', encoding="utf-8", newline="\n")
-            with self.assertRaisesRegex(PREPARED.PrepareError, "not shaped as expected"):
-                PREPARED.answer_key(Path(tmp))
-
     def test_a_manifest_without_one_pin_is_an_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "swcraft.yaml").write_text("name: x\n", encoding="utf-8", newline="\n")
             with self.assertRaisesRegex(gate.PINNED.ToolchainError, "declares no toolchain_version"):
                 gate.PINNED.pinned_version(Path(tmp) / "swcraft.yaml")
 
-    def hand_proposals(self) -> dict:
-        """A search with one row for each requirement step 2 decides by hand."""
-        row = {"target": {"kind": "swc", "name": "X"}, "band": "strong", "score": {"n": 1}, "place": 0}
-        requirements = [
-            {"id": need_id, "linked": [], "chosen": [], "candidates": [dict(row)]}
-            for need_id in (*PREPARED.HAND_LINKS, PREPARED.HAND_REJECT)
-        ]
-        return {"requirements": requirements}
+    VIEW = {
+        "documents": [{"document": "SRS A", "stem": "srs-a-01"}, {"document": None, "stem": "no-document"}],
+        "requirements": [
+            {"id": "A-1", "document": "SRS A", "version": 2, "fingerprint": "sha256:a1"},
+            {"id": "A-2", "document": "SRS A", "version": 1, "fingerprint": "sha256:a2"},
+            {"id": "N-1", "version": 1, "fingerprint": "sha256:n1"},
+        ],
+    }
+    PUMP = {"kind": "swc", "owner": None, "name": "Pump"}
+    TANK = {"kind": "swc", "owner": None, "name": "Tank"}
+    VALVE = {"kind": "swc", "owner": None, "name": "Valve"}
+    PROPOSED = (
+        {"requirement": "A-1", "group": {"target": PUMP, "reason": "r"}},
+        {"requirement": "A-2", "group": {"target": None, "reason": "r"}},
+        {"requirement": "N-1", "unclear": [{"target": PUMP, "reason": "r"}, {"target": TANK, "reason": "r"}]},
+    )
+    #: A requirement in two groups, as the store holds it: a proposal per group.
+    IN_TWO_GROUPS = (
+        {"requirement": "A-1", "group": {"target": PUMP, "reason": "r"}},
+        {"requirement": "A-1", "group": {"target": TANK, "reason": "r"}},
+    )
 
-    def test_the_hand_decisions_name_a_requirement_the_search_or_the_key_lacks(self) -> None:
-        key = {need_id: [{"kind": "swc", "name": "X"}] for need_id in PREPARED.HAND_LINKS}
-        proposals = self.hand_proposals()
-        PREPARED.decide_by_hand(proposals, key)
-        proposals = self.hand_proposals()
-        proposals["requirements"] = [entry for entry in proposals["requirements"] if entry["id"] != PREPARED.HAND_LINKS[0]]
-        with self.assertRaisesRegex(PREPARED.PrepareError, f"lists no {PREPARED.HAND_LINKS[0]}"):
-            PREPARED.decide_by_hand(proposals, key)
-        with self.assertRaisesRegex(PREPARED.PrepareError, f"links {PREPARED.HAND_LINKS[1]}, which step 2"):
-            PREPARED.decide_by_hand(self.hand_proposals(), {**key, PREPARED.HAND_LINKS[1]: []})
-        proposals = self.hand_proposals()
-        proposals["requirements"][-1]["candidates"] = []
-        with self.assertRaisesRegex(PREPARED.PrepareError, f"no candidate for {PREPARED.HAND_REJECT}"):
-            PREPARED.decide_by_hand(proposals, key)
+    def links_of(self, decisions: str, proposed: tuple[dict, ...] = PROPOSED) -> dict[str, list[dict]]:
+        """The approved links of a project holding the proposals *proposed* and the *decisions* file's text."""
+        with tempfile.TemporaryDirectory() as tmp:
+            proposals = Path(tmp) / PREPARED.PROPOSALS
+            proposals.mkdir(parents=True)
+            document = json.dumps({"proposals": proposed})
+            (proposals / "srs-a-01.proposals.json").write_text(document, encoding="utf-8", newline="\n")
+            (Path(tmp) / PREPARED.DECISIONS).write_text(decisions, encoding="utf-8", newline="\n")
+            return PREPARED.approved_links(Path(tmp))
+
+    @staticmethod
+    def decisions(targets: dict[str, dict | None]) -> str:
+        """A decisions file's text for *targets*: requirement id -> element."""
+        return json.dumps({"decisions": {name: {"target": target, "reason": "r"} for name, target in targets.items()}})
+
+    def test_the_links_are_the_proposals_with_the_decisions_in_their_place(self) -> None:
+        """An element the AI named counts as its proposal, any other as the person's."""
+        cases = (
+            ({"N-1": self.TANK}, {"A-1": (self.PUMP, "ai"), "A-2": (None, "ai"), "N-1": (self.TANK, "ai")}),
+            (
+                {"N-1": None, "A-1": None, "A-2": self.TANK},
+                {"A-1": (None, "person"), "A-2": (self.TANK, "person"), "N-1": (None, "person")},
+            ),
+        )
+        for decided, expected in cases:
+            with self.subTest(decided=sorted(decided)):
+                links = self.links_of(self.decisions(decided))
+                self.assertEqual({name: [link] for name, link in expected.items()}, self.named(links))
+
+    @staticmethod
+    def named(links: dict[str, list[dict]]) -> dict[str, list[tuple[dict | None, str]]]:
+        """*links* with each link as its target and who proposed it."""
+        return {name: [(link["target"], link["proposedBy"]) for link in of_one] for name, of_one in links.items()}
+
+    def test_a_requirement_in_two_groups_gets_the_link_of_each(self) -> None:
+        links = self.links_of(self.decisions({}), self.IN_TWO_GROUPS)
+        self.assertEqual({"A-1": [(self.PUMP, "ai"), (self.TANK, "ai")]}, self.named(links))
+        with tempfile.TemporaryDirectory() as tmp:
+            PREPARED.write_approvals(Path(tmp), self.VIEW, links, links)
+            self.assertEqual(
+                [("A-1", 2, "sha256:a1", self.PUMP), ("A-1", 2, "sha256:a1", self.TANK)],
+                self.approvals(Path(tmp), "srs-a-01"),
+            )
+
+    def test_a_decision_replaces_every_proposal_of_its_requirement(self) -> None:
+        for target, by in ((self.VALVE, "person"), (self.TANK, "ai"), (None, "person")):
+            with self.subTest(target=target):
+                links = self.links_of(self.decisions({"A-1": target}), self.IN_TWO_GROUPS)
+                self.assertEqual({"A-1": [(target, by)]}, self.named(links))
+
+    def test_an_unclear_proposal_without_a_decision_is_refused(self) -> None:
+        with self.assertRaisesRegex(PREPARED.PrepareError, "^the AI left N-1 unclear, and the decisions do not settle it$"):
+            self.links_of(self.decisions({"A-1": self.TANK}))
+
+    def test_a_decision_for_a_requirement_no_proposal_names_is_refused(self) -> None:
+        with self.assertRaisesRegex(PREPARED.PrepareError, "^the decisions name GONE-1, which no saved proposal names$"):
+            self.links_of(self.decisions({"N-1": self.TANK, "GONE-1": self.PUMP}))
+
+    def test_a_malformed_decisions_file_is_an_error(self) -> None:
+        for text, message in (("{not json", "the decisions could not be read"), ('{"decisions": []}', "not shaped as")):
+            with self.subTest(text=text), self.assertRaisesRegex(PREPARED.PrepareError, message):
+                self.links_of(text)
+
+    def approvals(self, root: Path, stem: str) -> list[tuple[str, int, str, dict | None]]:
+        """Requirement, version, fingerprint and target of each approval in the store's file *stem*."""
+        document = json.loads((root / PREPARED.LINKS_STORE / f"{stem}.approvals.json").read_text(encoding="utf-8"))
+        return [
+            (entry["requirement"], entry["version"], entry["fingerprint"], entry["target"])
+            for entry in document["approvals"]
+        ]
+
+    @staticmethod
+    def links(targets: dict[str, dict | None]) -> dict[str, list[dict]]:
+        """*targets*, requirement id -> its one element, as links the AI proposed."""
+        return {name: [{"target": target, "proposedBy": "ai"}] for name, target in targets.items()}
+
+    def test_the_approvals_are_the_links_at_the_version_the_view_shows(self) -> None:
+        """One approval per link, of no element too, each in its document's file."""
+        links = self.links({"A-1": self.PUMP, "A-2": None, "N-1": self.TANK})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            PREPARED.write_approvals(root, self.VIEW, links, links)
+            self.assertEqual(
+                [("A-1", 2, "sha256:a1", self.PUMP), ("A-2", 1, "sha256:a2", None)],
+                self.approvals(root, "srs-a-01"),
+            )
+            self.assertEqual([("N-1", 1, "sha256:n1", self.TANK)], self.approvals(root, "no-document"))
+
+    def test_a_new_approval_replaces_the_requirements_own_and_no_other(self) -> None:
+        """Both approvals of a requirement in two groups go, the other requirement's stays."""
+        both = {**self.links({"A-2": None}), **self.links_of(self.decisions({}), self.IN_TWO_GROUPS)}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            PREPARED.write_approvals(root, self.VIEW, both, both)
+            self.assertEqual(3, len(self.approvals(root, "srs-a-01")))
+            PREPARED.write_approvals(root, self.VIEW, self.links({"A-1": self.TANK}), ["A-1"])
+            self.assertEqual(
+                [("A-2", 1, "sha256:a2", None), ("A-1", 2, "sha256:a1", self.TANK)], self.approvals(root, "srs-a-01")
+            )
+
+    def test_a_requirement_the_view_or_the_links_lack_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for need_id, links in (("GONE", self.links({"GONE": None})), ("A-1", {})):
+                with self.subTest(need_id=need_id), self.assertRaisesRegex(PREPARED.PrepareError, f"^{need_id} cannot"):
+                    PREPARED.write_approvals(Path(tmp), self.VIEW, links, [need_id])
+
+    def test_an_apply_that_leaves_an_approval_out_is_refused(self) -> None:
+        counts = {"written": 3, "confirmed": 0, "stale": 0, "notWritten": 0, "alreadyDone": 5}
+        PREPARED.expect_links(counts, written=3)
+        for left_out in ({"written": 2}, {"stale": 1}, {"notWritten": 1}, {"confirmed": 1}):
+            with self.subTest(left_out=left_out), self.assertRaisesRegex(PREPARED.PrepareError, "links apply reported"):
+                PREPARED.expect_links({**counts, **left_out}, written=3)
 
 
 if __name__ == "__main__":

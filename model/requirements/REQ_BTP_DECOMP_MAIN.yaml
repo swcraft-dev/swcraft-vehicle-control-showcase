@@ -1,9 +1,15 @@
 id: REQ_BTP_DECOMP_MAIN
 title: Main channel measures the temperature and applies the brake request
-description: 'B(D) decomposition of REQ_BTP_SAFETY_GOAL, main channel: the sensor measures the brake temperature and the controller applies only the permitted brake action.'
-req_type: spec
+description: The main channel shall measure the brake temperature and shall apply only the permitted brake action.
+req_type: req
 version: 1
-source: architecture
+source: external
+baseline: "0.9"
+revision: "2"
 derived_from:
 - REQ_BTP_SAFETY_GOAL@1
 asil: B(D)
+delivered:
+  status: approved
+  type: swreq
+import_source: Vehicle control software requirements (synthetic)

@@ -1,7 +1,7 @@
-"""Write the requirements team's sources for deliveries 1.0 and 1.1 from one table.
+"""Write the requirements' authors' sources for deliveries 1.0 and 1.1 from one table.
 
 The showcase's requirements exchange (``demos/requirements-exchange.md``) starts from
-a synthetic requirements team: a Sphinx-Needs project under
+synthetic requirements' authors: a Sphinx-Needs project under
 ``demos/requirements-exchange/team/`` that writes in its own vocabulary (the need
 types ``swreq``, ``sgoal`` and ``test``, the fields ``safety``, ``rev`` and
 ``document``, the link ``parent``) and delivers its requirements as the
@@ -10,8 +10,8 @@ types ``swreq``, ``sgoal`` and ``test``, the fields ``safety``, ``rev`` and
 under ``demos/requirements-exchange/deliveries/`` are what ``sphinx-build -b needs``
 wrote from them, committed byte for byte (the walkthrough says how).
 
-Delivery 1.0 holds 50 requirements -- 46 software requirements, 42 of them in four
-documents and 4 without one, and the brake thermal protection feature's four
+Delivery 1.0 holds 53 requirements -- 46 software requirements, 42 of them in four
+documents and 4 without one, and the brake thermal protection feature's seven
 external requirements as the model holds them -- and two test cases. Delivery 1.1
 is 1.0 with ``SWR-THP-003``'s derating threshold raised (revision 2) and
 ``SWR-BRK-011`` withdrawn. Everything is synthetic, derived from no real project,
@@ -42,66 +42,127 @@ VERSIONS = ("1.0", "1.1")
 #: numbered from 001 in this order.
 DOCUMENTS = {
     "SRS Brake Control": ("BRK", [
-        ("Brake request processing", "The brake controller shall process every brake request within one control cycle."),
-        ("Brake request input", "The brake controller shall receive the brake request from the pedal interface."),
-        ("Permitted brake action applied", "The brake controller shall apply only the permitted brake action."),
-        ("Rear brake temperature use", "The brake controller shall read the rear brake temperature before each brake request is processed."),
-        ("Brake request rejection", "A brake request that exceeds the permitted brake action shall be limited, not rejected."),
-        ("Brake request timing", "Processing of a brake request shall complete within 10 ms."),
-        ("Brake request plausibility", "The brake request shall be checked for plausibility against the operating state."),
-        ("Brake pressure ramp", "The brake pressure shall ramp up at no more than 200 bar/s."),
-        ("Brake controller start", "The brake controller shall be ready to process a brake request 50 ms after start."),
-        ("Brake controller degraded mode", "In degraded mode the brake controller shall keep the last permitted brake action."),
-        ("Pedal feel", "The pedal feel shall remain constant over the full temperature range."),
-        ("Brake request logging", "Each rejected brake request shall be reported to diagnostics."),
+        ("Cycle of the brake request", "The brake request shall be computed and output every 50 ms."),
+        ("Braking in the protective state",
+         "While the thermal protection permits protective action only, the brake control shall not request any "
+         "other brake action."),
+        ("Temperature input of the brake control",
+         "The brake control shall use the temperature measured at the rear brake as its temperature input."),
+        ("Cycle of the temperature measurement",
+         "The current temperature of the front brake and of the rear brake shall be made available every 50 ms."),
+        ("Temperatures of the individual wheels",
+         "In addition to the brake disc temperature, the temperature measurement shall output a separate brake "
+         "temperature for each of the four wheels."),
+        ("Same measurement software for front and rear",
+         "The software that measures the brake temperature shall be usable without modification for both the front "
+         "and the rear brake."),
+        ("No termination of measurement and control",
+         "The software for measuring the brake temperature and the software for computing the brake request shall "
+         "not be terminated or restarted while the control unit is in operation."),
+        ("Working memory of the brake control", "The brake control software shall not use more than 3072 bytes of RAM."),
+        ("Safety classification of the disc temperature",
+         "Wherever the brake disc temperature is exchanged between software components, the signal shall be "
+         "classified as ASIL B."),
+        ("Start value of the brake temperature",
+         "Until the first measured value is available, a defined start value shall be used for the brake "
+         "temperature."),
+        ("Activation of the brake lights",
+         "The brake lights shall be switched on no later than 100 ms after the start of a braking action."),
+        ("Format of the brake request", "The brake control shall output the brake request as an unsigned 16-bit value."),
     ]),
     "SRS Thermal Protection": ("THP", [
-        ("Thermal protection evaluation", "Thermal protection shall be evaluated every 50 ms from the brake temperature."),
-        ("Thermal protection initialisation", "Thermal protection shall be initialised at start with a cold brake assumption."),
-        ("Permitted action under fade", "When the brake temperature exceeds 600 degC the permitted brake action shall be reduced."),
-        ("Thermal protection status", "The thermal protection status shall be published to the instrument cluster."),
-        ("Thermal protection event", "A thermal protection event shall be raised when the permitted brake action is reduced."),
-        ("Brake temperature publication", "The brake temperature sensor shall publish the brake temperature every 50 ms."),
-        ("Brake temperature range", "The brake temperature shall be carried from -40 degC to 1000 degC."),
-        ("Operating state use", "Thermal protection shall take the vehicle operating state into account."),
-        ("Temperature sensor fault", "A brake temperature sensor fault shall set the thermal protection status to unknown."),
-        ("Cooling estimate", "The cooling of the brake disc shall be estimated from vehicle speed."),
-        ("Fade warning threshold", "The fade warning threshold shall be calibratable."),
-        ("Thermal protection recovery", "Thermal protection shall restore the full permitted brake action below 400 degC."),
+        ("Cycle of the thermal evaluation", "The thermal protection shall evaluate the brake temperature every 50 ms."),
+        ("Permitted brake action at start-up",
+         "At start-up, the permitted brake action shall be set to a defined value before the first cyclic "
+         "evaluation."),
+        ("Reduction of the permitted brake action",
+         "When the brake temperature exceeds 600 degC, the thermal protection shall reduce the permitted brake "
+         "action."),
+        ("Missing brake temperature",
+         "If no new brake temperature has been received for more than 150 ms, the thermal protection shall use a "
+         "substitute value instead of the last value received."),
+        ("Brake temperature outside the valid range",
+         "A received brake temperature outside the valid range shall be limited to the nearest limit of that "
+         "range."),
+        ("Protected reception of the brake temperature",
+         "The thermal protection shall receive the brake disc temperature with end-to-end protection."),
+        ("Safety level of the thermal protection", "The software of the thermal protection shall be developed in accordance with ASIL B."),
+        ("Execution time of the evaluation",
+         "One evaluation of the thermal protection shall take no longer than 3.5 ms in the worst case."),
+        ("Plausibility of the vehicle operating state",
+         "The thermal protection shall check the received vehicle operating state for plausibility against the "
+         "brake request."),
+        ("Consistency of the derating state",
+         "The initialization and the cyclic evaluation of the thermal protection shall never access the shared "
+         "derating state at the same time."),
+        ("Content of the thermal status",
+         "The thermal status shall report the thermal protection state together with the brake temperature on "
+         "which that state was decided."),
+        ("Filtering of the brake temperature",
+         "The brake temperature shall be filtered before it is compared with the derating thresholds."),
     ]),
     "SRS Diagnostics": ("DIA", [
-        ("Diagnostic event processing", "The diagnostic manager shall process every thermal protection event."),
-        ("Snapshot storage", "On a thermal protection event the diagnostic manager shall store a snapshot in non-volatile storage."),
-        ("Snapshot read service", "The diagnostic manager shall serve a read snapshot request from the tester."),
-        ("Brake diagnostics publication", "Brake diagnostics shall be published to the instrument cluster."),
-        ("ECU mode dependency", "Diagnostic events shall not be stored while the ECU mode is shutdown."),
-        ("NvM write retry", "A failed non-volatile storage write shall be retried once."),
-        ("Snapshot content", "A snapshot shall hold the brake temperature and the permitted brake action."),
-        ("Event debouncing", "A diagnostic event shall be debounced over three evaluation cycles."),
-        ("DTC clearing", "Stored trouble codes shall be cleared only by a tester request."),
-        ("Diagnostic session", "The extended diagnostic session shall time out after 5 s without a request."),
+        ("Buffering of thermal protection events",
+         "The diagnostics shall be able to buffer at least four received thermal protection events until they are "
+         "processed."),
+        ("Processing on reception of an event",
+         "The reception of a thermal protection event shall trigger its processing in the diagnostics."),
+        ("No event processing in sleep mode", "Thermal protection events shall not be processed while the control unit is in sleep mode."),
+        ("Storing without waiting",
+         "After starting to store a snapshot in non-volatile memory, the event processing shall continue without "
+         "waiting for the write operation to finish."),
+        ("Result of storing a snapshot",
+         "When the write operation for a snapshot has ended, it shall be recorded whether the snapshot was stored."),
+        ("Content of a diagnostic snapshot",
+         "A snapshot returned by the diagnostic service shall contain the number of samples, the brake "
+         "temperatures of the four wheels and the counter value at the time it was taken."),
+        ("Simultaneous snapshot requests", "A request for a snapshot shall be served even if an earlier request is still being processed."),
+        ("Common thermal states",
+         "The thermal protection and the diagnostics shall both distinguish exactly the thermal states normal, "
+         "derated and protective."),
+        ("Termination of the diagnostics",
+         "It shall be possible to terminate the diagnostic software while the rest of the software continues to "
+         "run."),
+        ("Recorded state before the first event",
+         "As long as no thermal protection event has occurred since start-up, the diagnostics shall hold normal as "
+         "the last thermal state."),
     ]),
     "SRS Driver Information": ("DRV", [
-        ("Thermal status display", "The instrument cluster shall display the thermal protection status."),
-        ("Thermal status update", "The instrument cluster shall update the thermal status within 100 ms."),
-        ("Brake diagnostics display", "The instrument cluster shall show brake diagnostics to the driver."),
-        ("Odometer display", "The instrument cluster shall display the odometer."),
-        ("Warning lamp", "A brake fade warning lamp shall be lit while thermal protection is active."),
-        ("Display brightness", "Display brightness shall follow the ambient light sensor."),
-        ("Operating state publication", "The vehicle state manager shall publish the operating state every 100 ms."),
-        ("Operating state start", "The operating state shall be valid 100 ms after ignition on."),
+        ("Cycle of the vehicle state", "The vehicle operating state and the vehicle speed shall be updated every 100 ms."),
+        ("Range and resolution of the vehicle speed",
+         "The vehicle speed shall be output in the range from 0 to 300 km/h with a resolution of 0.01 km/h."),
+        ("Vehicle operating states",
+         "The software shall distinguish whether the vehicle is switched off, powered and stationary, or being "
+         "driven."),
+        ("Refresh of the thermal display", "The thermal status shown to the driver shall be refreshed every 100 ms."),
+        ("Age of the displayed brake temperature", "The brake temperature shown to the driver shall not be older than 200 ms."),
+        ("Source of the distance travelled",
+         "The instrument cluster shall take the distance travelled from the odometer signal of the platform."),
+        ("Thermal status before the first reception",
+         "Until it has received a thermal status for the first time, the instrument cluster shall assume the "
+         "normal state and a brake temperature of 20 degC."),
+        ("Snapshot at each display update",
+         "At each update of the thermal display, the latest brake temperature snapshot shall be requested from the "
+         "diagnostics."),
     ]),
 }
 
 #: The software requirements in no document, numbered SWR-GEN-001 on.
 WITHOUT_DOCUMENT = [
-    ("Brake temperature resolution", "The brake temperature shall have a resolution of 0.1 degC."),
-    ("Core load limit", "The core load shall stay below 70 percent."),
-    ("Service brake availability", "The service brake shall remain available after a single fault."),
-    ("Software update", "The software shall be updatable over the diagnostic interface."),
+    ("Authenticity of software updates",
+     "A software update shall be installed only if its digital signature has been verified successfully."),
+    ("Order within the brake cycle",
+     "In every 50 ms cycle, the brake temperatures shall be measured first, then the thermal protection shall "
+     "be evaluated, and then the brake request shall be computed."),
+    ("Restart of vehicle state and display",
+     "The vehicle state software and the instrument cluster software shall each support being terminated and "
+     "restarted while the control unit is in operation."),
+    ("Working memory of diagnostics and display",
+     "The diagnostic software and the instrument cluster software shall each use no more than 1536 bytes of "
+     "RAM."),
 ]
 
-#: The brake thermal protection feature's four external requirements, exactly as
+#: The brake thermal protection feature's seven external requirements, exactly as
 #: the model holds them (title, description, document, revision, ASIL, parent);
 #: the team delivered them before, at 0.9.
 FEATURE = [
@@ -135,9 +196,30 @@ FEATURE = [
         ),
         "rev": "4", "safety": "D", "parent": "HAZ_BTP_BRAKE_FADE",
     },
+    {
+        "id": "REQ_BTP_DECOMP_MAIN", "type": "swreq",
+        "title": "Main channel measures the temperature and applies the brake request",
+        "content": "The main channel shall measure the brake temperature and shall apply only the permitted brake action.",
+        "rev": "2", "safety": "B(D)", "parent": "REQ_BTP_SAFETY_GOAL",
+    },
+    {
+        "id": "REQ_BTP_DECOMP_MONITOR", "type": "swreq",
+        "title": "Monitor channel limits the permitted brake action",
+        "content": "The monitor channel shall reduce the permitted brake action when the brake temperature rises.",
+        "rev": "2", "safety": "B(D)", "parent": "REQ_BTP_SAFETY_GOAL",
+    },
+    {
+        "id": "REQ_BTP_DIAGNOSTICS", "type": "swreq",
+        "title": "Record thermal protection events",
+        "content": (
+            "The diagnostics shall record every thermal protection event and shall store a snapshot in "
+            "non-volatile memory."
+        ),
+        "rev": "1", "safety": "A",
+    },
 ]
 
-#: The team's own test cases: a need type the architect's mapping ignores.
+#: The team's own test cases: a need type the architect answers *not imported*.
 TESTS = [
     {
         "id": "TC-BRK-001", "type": "test", "title": "Brake request processing test",
@@ -156,7 +238,7 @@ CHANGES: dict[str, tuple[dict[str, dict[str, str]], tuple[str, ...]]] = {
     "1.1": (
         {
             "SWR-THP-003": {
-                "content": "When the brake temperature exceeds 650 degC the permitted brake action shall be reduced.",
+                "content": "When the brake temperature exceeds 650 degC, the thermal protection shall reduce the permitted brake action.",
                 "rev": "2",
             },
         },
@@ -217,7 +299,7 @@ def source(version: str) -> str:
         ".. Written by scripts/generate_requirements_deliveries.py; edit the table there, not this file.",
         "",
         *heading(f"Vehicle control software requirements, delivery {version}", "="),
-        "The requirements team's software requirements for the vehicle control architecture.",
+        "The software requirements for the vehicle control architecture.",
         "Synthetic, derived from no real project.",
         "",
     ]

@@ -1,9 +1,15 @@
 id: REQ_BTP_DECOMP_MONITOR
 title: Monitor channel limits the permitted brake action
-description: 'B(D) decomposition of REQ_BTP_SAFETY_GOAL, monitor channel: the thermal protection derates the permitted brake action when the brake temperature rises. The independence a decomposition assumes is not modelled: both channels run in Task_50ms on Core1, and the monitor reads the main channel''s brake temperature.'
-req_type: spec
+description: The monitor channel shall reduce the permitted brake action when the brake temperature rises.
+req_type: req
 version: 1
-source: architecture
+source: external
+baseline: "0.9"
+revision: "2"
 derived_from:
 - REQ_BTP_SAFETY_GOAL@1
 asil: B(D)
+delivered:
+  status: approved
+  type: swreq
+import_source: Vehicle control software requirements (synthetic)

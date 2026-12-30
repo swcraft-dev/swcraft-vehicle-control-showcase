@@ -14,6 +14,9 @@ scanned, nor are the kit's three legal files (``LEGAL_FILES``: verbatim licence 
 (``demos/requirements-exchange/sites/<state>/`` and ``sites/1.0-original/``), which are Sphinx's generated output. What the scan does **not** reach: a plan or phase named in other words
 than the three patterns (``the plan`` alone, a roadmap item by title), and any file
 outside the scope.
+
+The same files name nothing the pinned SWCraft removed (:data:`REMOVED`): a command, a setting, a
+file or a tab a reader would look for in vain. A row of a history table keeps the names of its time.
 """
 
 from __future__ import annotations
@@ -39,6 +42,24 @@ PATTERNS = (
     re.compile(r"docs/(?:plans|checklists)/"),
     re.compile(r"\b(?:implementation|project|execution|live-demo|showcase|release)\s+plans?\b", re.IGNORECASE),
 )
+
+#: What SWCraft 0.27.0 no longer has: the trace link search with its files, view and report tab, and
+#: the requirements import's mapping file and dry-run report tab.
+REMOVED = (
+    re.compile(r"\btrace[\s#]+link[\s#]+search\b", re.IGNORECASE),
+    re.compile(r"\bswcraft\s+experiment\s+trace\b"),
+    re.compile(r"\bTrace\s+Links\b"),
+    re.compile(r"\bTrace\s+Apply\s+Report\b"),
+    re.compile(r"\bRequirements\s+Import\s+Report\b"),
+    re.compile(r"\btrace-decisions\.yaml\b"),
+    re.compile(r"\bexperiments/trace\b"),
+    re.compile(r"\bneeds-mapping\.yaml\b"),
+    re.compile(r"\bprepared-links\.json\b"),
+    re.compile(r"(?<![\w-])--mapping\b"),
+    re.compile(r"\bswcraft\.(?:experiments\.trace|requirementsImport)\b"),
+)
+#: A history-table row: ``| <revision> | <date> | ...``.
+HISTORY_ROW = re.compile(r"^\|\s*\d+\.\d+\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|")
 
 SCOPE_FILES = (
     "README.md",
@@ -96,6 +117,16 @@ def hits_in(text: str) -> list[tuple[int, str]]:
     return [(text.count("\n", 0, match.start()) + 1, match.group()) for match in matches]
 
 
+def removed_in(text: str) -> list[tuple[int, str]]:
+    """``(line, matched text)`` for every removed name in *text* outside a history row, in text order."""
+    found = []
+    for pattern in REMOVED:
+        for match in pattern.finditer(text):
+            if not HISTORY_ROW.match(text[text.rfind("\n", 0, match.start()) + 1 :]):
+                found.append((match.start(), match.group()))
+    return [(text.count("\n", 0, start) + 1, matched) for start, matched in sorted(found)]
+
+
 def scan(root: Path) -> list[str]:
     """One ``path:line: 'match'`` line per hit across the scope."""
     report = []
@@ -135,6 +166,28 @@ class TestPatterns(unittest.TestCase):
         ):
             with self.subTest(text=text):
                 self.assertEqual([], hits_in(text), text)
+
+    def test_a_removed_name_is_caught_outside_a_history_row(self) -> None:
+        for text in (
+            "the trace link\nsearch proposes",
+            "swcraft experiment trace --project swcraft.yaml",
+            "*Experiments → Trace Links*",
+            "the tab *Trace Apply Report*",
+            "the tab *Requirements Import Report*",
+            "`trace-decisions.yaml`",
+            "experiments/trace.yaml",
+            "team.needs-mapping.yaml",
+            "dist/prepared-links.json",
+            "needs.json --mapping x.yaml",
+            '"swcraft.experiments.trace.config": ""',
+            '"swcraft.requirementsImport.mapping": ""',
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(1, len(removed_in(text)), text)
+                self.assertEqual([], removed_in(f"| 0.1 | 2026-01-01 | {text.replace(chr(10), ' ')} |\n"))
+        for text in ("the feature's trace links", "the data mapping", "swcraft generate trace"):
+            with self.subTest(text=text):
+                self.assertEqual([], removed_in(text))
 
     def test_the_scope_skips_litter_and_reads_every_other_file(self) -> None:
         with tempfile.TemporaryDirectory() as name:
@@ -189,6 +242,11 @@ class TestThisRepository(unittest.TestCase):
     def test_no_user_facing_file_names_a_phase_a_plan_or_a_checklist(self) -> None:
         report = scan(PROJECT_ROOT)
         self.assertEqual([], report, "\n".join(report))
+
+    def test_no_user_facing_file_names_what_swcraft_removed(self) -> None:
+        for path in scope_files(PROJECT_ROOT):
+            with self.subTest(file=path.relative_to(PROJECT_ROOT).as_posix()):
+                self.assertEqual([], removed_in(path.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

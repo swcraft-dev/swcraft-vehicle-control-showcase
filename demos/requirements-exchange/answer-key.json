@@ -1,427 +1,601 @@
 {
-  "description": "The requirements exchange's answer key, the presenter's script for step 2: for each software requirement of the requirements team's delivery 1.0, the elements its text was written against, as SWCraft's trace link proposals address them ({kind, owner, name}); an empty list is a distractor the architecture does not realise. Synthetic, derived from no real project.",
+  "description": "The requirements exchange's answer key: for each software requirement of delivery 1.0, the element obliged to fulfil it. The requirements' author wrote it together with the texts, from the model, and an independent reader who saw only the texts and the model checked it before any AI proposed a link. It is the reference to look things up in, not the walkthrough's script: the walkthrough's links come from proposals/ and decisions.json. The outcome is one of three. 'element': the targets are obliged, several of them together. 'several readings': the text leaves the obliged element open, so there is no target, and each reading names a candidate and what it takes the text to say. 'no element': nothing in the model is obliged. An element is addressed as SWCraft's requirement links address it ({kind, owner, name}; the owner is the component of a port or a runnable, null for every other kind). Synthetic, derived from no real project.",
   "requirements": {
     "SWR-BRK-001": {
       "document": "SRS Brake Control",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "BrakeController",
           "name": "ProcessBrakeRequest"
         }
-      ]
+      ],
+      "reason": "swc/application/BrakeController.yaml: ProcessBrakeRequest has a timing event with period 0.05 and writes the element request of pBrakeRequest."
     },
     "SWR-BRK-002": {
       "document": "SRS Brake Control",
+      "outcome": "element",
       "targets": [
         {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
+          "kind": "runnable",
+          "owner": "BrakeController",
+          "name": "ProcessBrakeRequest"
         }
-      ]
+      ],
+      "reason": "swc/application/BrakeController.yaml: ProcessBrakeRequest reads permittedAction from rPermittedBrakeAction and writes the request. data_types/application/ThermalProtectionState.yaml: PROTECTIVE means that only protective action is permitted. The thermal protection only publishes the state; the one that must keep to it is the runnable that forms the request."
     },
     "SWR-BRK-003": {
       "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "BrakeController",
-          "name": "rPermittedBrakeAction"
-        }
-      ]
-    },
-    "SWR-BRK-004": {
-      "document": "SRS Brake Control",
+      "outcome": "element",
       "targets": [
         {
           "kind": "port",
           "owner": "BrakeController",
           "name": "rRearBrakeTemperature"
         }
-      ]
+      ],
+      "reason": "swc/application/BrakeController.yaml: the port rRearBrakeTemperature is described as the rear brake temperature from the second occurrence of the sensor type. connectors/RearSensorToController.yaml: the rear sensor feeds this port. The requirement is about which input is used, so the port is named."
     },
-    "SWR-BRK-005": {
+    "SWR-BRK-004": {
       "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
-        }
-      ]
-    },
-    "SWR-BRK-006": {
-      "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "task",
-          "owner": null,
-          "name": "Task_50ms"
-        }
-      ]
-    },
-    "SWR-BRK-007": {
-      "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
-        }
-      ]
-    },
-    "SWR-BRK-008": {
-      "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
-        }
-      ]
-    },
-    "SWR-BRK-009": {
-      "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
-        }
-      ]
-    },
-    "SWR-BRK-010": {
-      "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
-        }
-      ]
-    },
-    "SWR-BRK-011": {
-      "document": "SRS Brake Control",
-      "targets": []
-    },
-    "SWR-BRK-012": {
-      "document": "SRS Brake Control",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeController"
-        },
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "DiagnosticManager"
-        }
-      ]
-    },
-    "SWR-THP-001": {
-      "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "runnable",
-          "owner": "BrakeThermalProtection",
-          "name": "EvaluateThermalProtection"
-        }
-      ]
-    },
-    "SWR-THP-002": {
-      "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "runnable",
-          "owner": "BrakeThermalProtection",
-          "name": "InitThermalProtection"
-        }
-      ]
-    },
-    "SWR-THP-003": {
-      "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "BrakeThermalProtection",
-          "name": "pPermittedBrakeAction"
-        }
-      ]
-    },
-    "SWR-THP-004": {
-      "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "BrakeThermalProtection",
-          "name": "pThermalProtectionStatus"
-        }
-      ]
-    },
-    "SWR-THP-005": {
-      "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "BrakeThermalProtection",
-          "name": "pThermalProtectionEvent"
-        }
-      ]
-    },
-    "SWR-THP-006": {
-      "document": "SRS Thermal Protection",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "BrakeTemperatureSensor",
           "name": "PublishBrakeTemperature"
         }
-      ]
+      ],
+      "reason": "swc/application/BrakeTemperatureSensor.yaml: PublishBrakeTemperature has a timing event with period 0.05 and writes temperature. compositions/BrakeSubsystem.yaml and compositions/Chassis.yaml: the component occurs once as front and once as rear sensor; both occurrences run this runnable."
     },
-    "SWR-THP-007": {
-      "document": "SRS Thermal Protection",
+    "SWR-BRK-005": {
+      "document": "SRS Brake Control",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "BrakeTemperatureSensor",
+          "name": "pBrakeTemperature"
+        }
+      ],
+      "reason": "swc/application/BrakeTemperatureSensor.yaml: pBrakeTemperature provides the brake temperature interface. interfaces/IBrakeTemperature.yaml: it carries temperature and wheelTemperatures. data_types/application/WheelTemperatures.yaml: an array of length 4. The requirement is about what is output, so the providing port is named."
+    },
+    "SWR-BRK-006": {
+      "document": "SRS Brake Control",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeTemperatureSensor"
+        }
+      ],
+      "reason": "compositions/BrakeSubsystem.yaml: FrontBrakeSensor is of type BrakeTemperatureSensor. compositions/Chassis.yaml: RearBrakeSensor is of the same type. The property belongs to the component as a whole."
+    },
+    "SWR-BRK-007": {
+      "document": "SRS Brake Control",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeTemperatureSensor"
+        },
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeController"
+        }
+      ],
+      "reason": "swc/application/BrakeTemperatureSensor.yaml and swc/application/BrakeController.yaml: both state handle_termination_and_restart: no_support. The thermal protection states the same, but the text names only the measurement and the computation of the request."
+    },
+    "SWR-BRK-008": {
+      "document": "SRS Brake Control",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeController"
+        }
+      ],
+      "reason": "swc/application/BrakeController.yaml: memory RAM: 3072. The budget is declared for the component."
+    },
+    "SWR-BRK-009": {
+      "document": "SRS Brake Control",
+      "outcome": "element",
       "targets": [
         {
           "kind": "interface",
           "owner": null,
           "name": "IBrakeTemperature"
         }
-      ]
+      ],
+      "reason": "interfaces/IBrakeTemperature.yaml: the data element temperature has asil: B. The classification is a property of the exchanged signal; the sender and the receivers (BrakeTemperatureSensor, BrakeThermalProtection, BrakeController) all take it from the interface, and none of their files states it."
     },
-    "SWR-THP-008": {
-      "document": "SRS Thermal Protection",
+    "SWR-BRK-010": {
+      "document": "SRS Brake Control",
+      "outcome": "several readings",
+      "targets": [],
+      "readings": [
+        {
+          "candidate": {
+            "kind": "interface",
+            "owner": null,
+            "name": "IBrakeTemperature"
+          },
+          "reading": "The exchanged signal must carry a defined start value (20 degC), the same for everyone who uses it."
+        },
+        {
+          "candidate": {
+            "kind": "port",
+            "owner": "BrakeTemperatureSensor",
+            "name": "pBrakeTemperature"
+          },
+          "reading": "The measurement must output a start value until it has measured for the first time."
+        },
+        {
+          "candidate": {
+            "kind": "port",
+            "owner": "BrakeThermalProtection",
+            "name": "rBrakeTemperature"
+          },
+          "reading": "The thermal protection must use a start value of its own (25 degC) until it has received a first measurement."
+        },
+        {
+          "candidate": {
+            "kind": "runnable",
+            "owner": "BrakeThermalProtection",
+            "name": "InitThermalProtection"
+          },
+          "reading": "The initialization of the thermal protection must set the filtered brake temperature to a start value."
+        },
+        {
+          "candidate": {
+            "kind": "port",
+            "owner": "BrakeController",
+            "name": "rRearBrakeTemperature"
+          },
+          "reading": "The brake control must use a start value for the rear brake temperature until it has received a first measurement."
+        }
+      ],
+      "reason": "The model holds start values at several places, and the text does not say which is meant. interfaces/IBrakeTemperature.yaml: init: 20 for temperature; it applies to the sender swc/application/BrakeTemperatureSensor.yaml (pBrakeTemperature) and to the receiver swc/application/BrakeController.yaml (rRearBrakeTemperature), neither of which states a value of its own. swc/application/BrakeThermalProtection.yaml: rBrakeTemperature has its own init: 25; the variable FilteredBrakeTemperature has init: 25 and is written by InitThermalProtection at start-up."
+    },
+    "SWR-BRK-011": {
+      "document": "SRS Brake Control",
+      "outcome": "no element",
+      "targets": [],
+      "reason": "No component, port or interface in the model drives a lamp or carries a light signal. The brake request goes only from BrakeController to the thermal protection (connectors/ControllerToSubsystem.yaml), and the instrument cluster has only required ports, for thermal status, snapshot and odometer."
+    },
+    "SWR-BRK-012": {
+      "document": "SRS Brake Control",
+      "outcome": "element",
       "targets": [
         {
           "kind": "port",
-          "owner": "BrakeThermalProtection",
-          "name": "rOperatingState"
+          "owner": "BrakeController",
+          "name": "pBrakeRequest"
         }
-      ]
+      ],
+      "reason": "swc/application/BrakeController.yaml: pBrakeRequest is the only providing port of the brake request. interfaces/IBrakeRequest.yaml: the element request has the type uint16; data_types/base/uint16_base.yaml: 16 bit, unsigned. The brake control outputs it, so its port is obliged."
     },
-    "SWR-THP-009": {
+    "SWR-THP-001": {
       "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "BrakeThermalProtection",
-          "name": "rBrakeTemperature"
-        }
-      ]
-    },
-    "SWR-THP-010": {
-      "document": "SRS Thermal Protection",
-      "targets": []
-    },
-    "SWR-THP-011": {
-      "document": "SRS Thermal Protection",
-      "targets": [
-        {
-          "kind": "swc",
-          "owner": null,
-          "name": "BrakeThermalProtection"
-        }
-      ]
-    },
-    "SWR-THP-012": {
-      "document": "SRS Thermal Protection",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "BrakeThermalProtection",
           "name": "EvaluateThermalProtection"
         }
-      ]
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: EvaluateThermalProtection has the timing event TMT_Evaluate50ms with period 0.05."
+    },
+    "SWR-THP-002": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "BrakeThermalProtection",
+          "name": "InitThermalProtection"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: InitThermalProtection is started by an init event and writes permittedAction of pPermittedBrakeAction."
+    },
+    "SWR-THP-003": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "BrakeThermalProtection",
+          "name": "EvaluateThermalProtection"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: EvaluateThermalProtection is described as comparing the brake temperature against the derating thresholds and publishing the permitted action. data_types/application/ThermalProtectionState.yaml: DERATED means the permitted brake action is reduced. The value of the threshold is not in the model; it is the requirement's own."
+    },
+    "SWR-THP-004": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "BrakeThermalProtection",
+          "name": "rBrakeTemperature"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: rBrakeTemperature has alive_timeout: 0.15 and handle_timeout_type: replace for temperature."
+    },
+    "SWR-THP-005": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "BrakeThermalProtection",
+          "name": "rBrakeTemperature"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: rBrakeTemperature has handle_out_of_range: saturate for temperature. No other receiver of the brake temperature declares such a handling."
+    },
+    "SWR-THP-006": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "BrakeThermalProtection",
+          "name": "rBrakeTemperature"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: rBrakeTemperature has uses_end_to_end_protection: true for temperature."
+    },
+    "SWR-THP-007": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeThermalProtection"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: asil: B on the component."
+    },
+    "SWR-THP-008": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "BrakeThermalProtection",
+          "name": "EvaluateThermalProtection"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: EvaluateThermalProtection has wcet: 3500us."
+    },
+    "SWR-THP-009": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "BrakeThermalProtection",
+          "name": "rOperatingState"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: rOperatingState states for state the measure 'Plausibility check against the brake request', because it is a QM signal read by an ASIL B component. The measure is declared at the port. EvaluateThermalProtection reads both signals."
+    },
+    "SWR-THP-010": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeThermalProtection"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: the exclusive area ThermalState guards the derating state that start-up and 50 ms evaluation share; InitThermalProtection can enter it and EvaluateThermalProtection runs inside it. The requirement is about neither runnable alone: it demands a relation between the two, and neither can guarantee by itself that the other stays out. What fulfils it, the exclusive area, is declared by the component and belongs to it, so the component is obliged."
+    },
+    "SWR-THP-011": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "BrakeThermalProtection",
+          "name": "pThermalProtectionStatus"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: pThermalProtectionStatus provides the status. data_types/application/BrakeThermalStatus.yaml: a record of the state and the brake temperature the state was decided on."
+    },
+    "SWR-THP-012": {
+      "document": "SRS Thermal Protection",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "BrakeThermalProtection",
+          "name": "EvaluateThermalProtection"
+        }
+      ],
+      "reason": "swc/application/BrakeThermalProtection.yaml: the variable FilteredBrakeTemperature is the brake temperature after filtering, which the 50 ms evaluation compares against the derating thresholds; EvaluateThermalProtection reads and writes it."
     },
     "SWR-DIA-001": {
       "document": "SRS Diagnostics",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "DiagnosticManager",
+          "name": "rThermalProtectionEvent"
+        }
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: rThermalProtectionEvent has queue_length: 4 for event. interfaces/IThermalProtectionEvent.yaml: event is queued."
+    },
+    "SWR-DIA-002": {
+      "document": "SRS Diagnostics",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "DiagnosticManager",
           "name": "ProcessDiagnosticEvent"
         }
-      ]
-    },
-    "SWR-DIA-002": {
-      "document": "SRS Diagnostics",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "DiagnosticManager",
-          "name": "rNvStorage"
-        }
-      ]
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: ProcessDiagnosticEvent has the data event DRT_ThermalProtectionEvent on rThermalProtectionEvent, besides its 100 ms timing event."
     },
     "SWR-DIA-003": {
       "document": "SRS Diagnostics",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "DiagnosticManager",
-          "name": "ServeSnapshot"
+          "name": "ProcessDiagnosticEvent"
         }
-      ]
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: both events of ProcessDiagnosticEvent, timing and data, are disabled in the mode SLEEP of rEcuMode."
     },
     "SWR-DIA-004": {
       "document": "SRS Diagnostics",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "DiagnosticManager",
+          "name": "ProcessDiagnosticEvent"
+        }
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: ProcessDiagnosticEvent calls WriteBlock of rNvStorage with asynchronous: true. sequences/thermal_status_display.yaml: it starts storing the snapshot without waiting."
+    },
+    "SWR-DIA-005": {
+      "document": "SRS Diagnostics",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "DiagnosticManager",
+          "name": "ConfirmSnapshotStored"
+        }
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: ConfirmSnapshotStored is started when WriteBlock returns and records whether the non-volatile storage stored the snapshot."
+    },
+    "SWR-DIA-006": {
+      "document": "SRS Diagnostics",
+      "outcome": "element",
       "targets": [
         {
           "kind": "port",
           "owner": "DiagnosticManager",
           "name": "pBrakeDiagnostics"
         }
-      ]
-    },
-    "SWR-DIA-005": {
-      "document": "SRS Diagnostics",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "DiagnosticManager",
-          "name": "rEcuMode"
-        }
-      ]
-    },
-    "SWR-DIA-006": {
-      "document": "SRS Diagnostics",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "DiagnosticManager",
-          "name": "rNvStorage"
-        }
-      ]
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: pBrakeDiagnostics provides the diagnostic service. interfaces/IBrakeDiagnostics.yaml: ReadSnapshot returns a DiagSnapshot_T. data_types/implementation/DiagSnapshot_T.yaml: sampleCount, temperatures of the four wheels, counter. The provider of the service must deliver this content."
     },
     "SWR-DIA-007": {
       "document": "SRS Diagnostics",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "DiagnosticManager",
-          "name": "ProcessDiagnosticEvent"
+          "name": "ServeSnapshot"
         }
-      ]
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: ServeSnapshot is started by the operation ReadSnapshot and has concurrent: true."
     },
     "SWR-DIA-008": {
       "document": "SRS Diagnostics",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "BrakeThermalProtection"
+        },
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "DiagnosticManager"
+        }
+      ],
+      "reason": "data_types/application/ThermalProtectionState.yaml: NORMAL, DERATED, PROTECTIVE. swc/application/BrakeThermalProtection.yaml: its action, status and event outputs use this type. swc/application/DiagnosticManager.yaml: it receives the event in this type and keeps it in LastThermalEvent. The text obliges both components by their function."
+    },
+    "SWR-DIA-009": {
+      "document": "SRS Diagnostics",
+      "outcome": "element",
       "targets": [
         {
           "kind": "swc",
           "owner": null,
           "name": "DiagnosticManager"
         }
-      ]
-    },
-    "SWR-DIA-009": {
-      "document": "SRS Diagnostics",
-      "targets": []
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: handle_termination_and_restart: can_be_terminated. It is the only component with this value; a restart is not claimed."
     },
     "SWR-DIA-010": {
       "document": "SRS Diagnostics",
-      "targets": []
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "DiagnosticManager"
+        }
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml: the variable LastThermalEvent has init: NORMAL. The start value belongs to the component; no runnable sets it."
     },
     "SWR-DRV-001": {
       "document": "SRS Driver Information",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "InstrumentCluster",
-          "name": "rThermalProtectionStatus"
-        }
-      ]
-    },
-    "SWR-DRV-002": {
-      "document": "SRS Driver Information",
-      "targets": [
-        {
-          "kind": "runnable",
-          "owner": "InstrumentCluster",
-          "name": "UpdateThermalStatus"
-        }
-      ]
-    },
-    "SWR-DRV-003": {
-      "document": "SRS Driver Information",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "InstrumentCluster",
-          "name": "rBrakeDiagnostics"
-        }
-      ]
-    },
-    "SWR-DRV-004": {
-      "document": "SRS Driver Information",
-      "targets": [
-        {
-          "kind": "port",
-          "owner": "InstrumentCluster",
-          "name": "rOdometer"
-        }
-      ]
-    },
-    "SWR-DRV-005": {
-      "document": "SRS Driver Information",
-      "targets": []
-    },
-    "SWR-DRV-006": {
-      "document": "SRS Driver Information",
-      "targets": []
-    },
-    "SWR-DRV-007": {
-      "document": "SRS Driver Information",
+      "outcome": "element",
       "targets": [
         {
           "kind": "runnable",
           "owner": "VehicleStateManager",
           "name": "PublishOperatingState"
         }
-      ]
+      ],
+      "reason": "swc/application/VehicleStateManager.yaml: PublishOperatingState has a timing event with period 0.1 and writes state and vehicleSpeed."
     },
-    "SWR-DRV-008": {
+    "SWR-DRV-002": {
       "document": "SRS Driver Information",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "VehicleStateManager",
+          "name": "pOperatingState"
+        }
+      ],
+      "reason": "swc/application/VehicleStateManager.yaml: pOperatingState is the only port that provides the vehicle speed. data_types/constraints/VehicleSpeed_Constr.yaml: 0 to 300. data_types/compu_methods/VehicleSpeed_Linear.yaml: factor 0.01, unit km/h. The one who outputs the speed is obliged, not the interface that describes it."
+    },
+    "SWR-DRV-003": {
+      "document": "SRS Driver Information",
+      "outcome": "element",
       "targets": [
         {
           "kind": "swc",
           "owner": null,
           "name": "VehicleStateManager"
         }
-      ]
+      ],
+      "reason": "data_types/compu_methods/VehicleOperatingState_Values.yaml: OFF (switched off), STANDBY (powered and stationary), DRIVING (being driven). swc/application/VehicleStateManager.yaml: the only component that provides the operating state, so it must make the distinction; the thermal protection only reads it."
+    },
+    "SWR-DRV-004": {
+      "document": "SRS Driver Information",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "InstrumentCluster",
+          "name": "UpdateThermalStatus"
+        }
+      ],
+      "reason": "swc/application/InstrumentCluster.yaml: UpdateThermalStatus has a timing event with period 0.1 and reads status. sequences/thermal_status_display.yaml: it shows the thermal status."
+    },
+    "SWR-DRV-005": {
+      "document": "SRS Driver Information",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "InstrumentCluster",
+          "name": "UpdateThermalStatus"
+        }
+      ],
+      "reason": "swc/application/InstrumentCluster.yaml: UpdateThermalStatus shows the temperature that comes with the thermal status and refreshes it every 100 ms; the update of the display must keep what it shows within the age limit. The measurement and the evaluation run every 50 ms in tasks/Task_50ms.yaml, so a shown value is replaced after at most 150 ms and the execution times, and 200 ms is a reasonable bound."
+    },
+    "SWR-DRV-006": {
+      "document": "SRS Driver Information",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "InstrumentCluster",
+          "name": "rOdometer"
+        }
+      ],
+      "reason": "swc/application/InstrumentCluster.yaml: rOdometer requires the odometer interface. interfaces/IOdometer.yaml: the platform's odometer signal with the element distance. The requirement is about this input."
+    },
+    "SWR-DRV-007": {
+      "document": "SRS Driver Information",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "port",
+          "owner": "InstrumentCluster",
+          "name": "rThermalProtectionStatus"
+        }
+      ],
+      "reason": "swc/application/InstrumentCluster.yaml: rThermalProtectionStatus receives the thermal status. interfaces/IThermalProtectionStatus.yaml: status has the init temperature 20 and state NORMAL. The text is about what the receiver assumes, so its port is named."
+    },
+    "SWR-DRV-008": {
+      "document": "SRS Driver Information",
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "runnable",
+          "owner": "InstrumentCluster",
+          "name": "UpdateThermalStatus"
+        }
+      ],
+      "reason": "swc/application/InstrumentCluster.yaml: UpdateThermalStatus calls ReadSnapshot of rBrakeDiagnostics. interfaces/IBrakeDiagnostics.yaml: the operation returns the latest snapshot. The diagnostics answer; the one that must ask is this runnable."
     },
     "SWR-GEN-001": {
       "document": null,
-      "targets": [
-        {
-          "kind": "interface",
-          "owner": null,
-          "name": "IBrakeTemperature"
-        }
-      ]
+      "outcome": "no element",
+      "targets": [],
+      "reason": "No component, port, interface or service in the model receives, checks or installs software. The platform parts declared in it are non-volatile storage, ECU mode and odometer; the storage service offers only WriteBlock and GetErrorStatus."
     },
     "SWR-GEN-002": {
       "document": null,
+      "outcome": "element",
       "targets": [
         {
-          "kind": "core",
+          "kind": "task",
           "owner": null,
-          "name": "Core0"
-        },
-        {
-          "kind": "core",
-          "owner": null,
-          "name": "Core1"
+          "name": "Task_50ms"
         }
-      ]
+      ],
+      "reason": "tasks/Task_50ms.yaml: period 0.05, with the runnables in the order PublishBrakeTemperature (front, rear), EvaluateThermalProtection, ProcessBrakeRequest. sequences/brake_thermal_cycle.yaml: the same order in this task. No single component can guarantee the order across three components; the task does."
     },
     "SWR-GEN-003": {
       "document": null,
-      "targets": []
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "VehicleStateManager"
+        },
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "InstrumentCluster"
+        }
+      ],
+      "reason": "swc/application/VehicleStateManager.yaml and swc/application/InstrumentCluster.yaml: both state handle_termination_and_restart: can_be_terminated_and_restarted. No other component has this value."
     },
     "SWR-GEN-004": {
       "document": null,
-      "targets": []
+      "outcome": "element",
+      "targets": [
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "DiagnosticManager"
+        },
+        {
+          "kind": "swc",
+          "owner": null,
+          "name": "InstrumentCluster"
+        }
+      ],
+      "reason": "swc/application/DiagnosticManager.yaml and swc/application/InstrumentCluster.yaml: both state memory RAM: 1536. The budget is declared for each component, so both are obliged; the memory itself only provides the space."
     }
   }
 }

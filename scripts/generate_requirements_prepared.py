@@ -1,60 +1,26 @@
-"""Write the requirements exchange's prepared files: the prepared links and the team's sites.
+"""Write the requirements exchange's ready-made sites and the needs files they are built from.
 
-The showcase's requirements exchange (``demos/requirements-exchange.md``) links delivery
-1.0 in two parts on stage: two links and one rejection by hand, then the rest of the
-answer key in one Apply of a prepared proposals file. Its step 4 shows the requirements
-team's Sphinx site, which the kit carries ready-made. This script writes both, from the
-installed SWCraft (``swcraft`` on ``PATH``) and the committed project, on a temporary
-copy:
+On a temporary copy of the committed project, with the ``swcraft`` on ``PATH``, this script follows
+``demos/requirements-exchange.md``: it imports delivery 1.0 with ``import-answers.yaml``, copies the
+AI's saved proposals (``proposals/``) into the link store, approves them with the person's decisions
+(``decisions.json``) in place of the proposals they settle or change, applies the links, imports
+delivery 1.1 and confirms the one link that changed. Under ``demos/requirements-exchange/sites/`` it
+writes:
 
-* ``demos/requirements-exchange/prepared-links.json`` -- after importing delivery 1.0, a
-  Review search of every requirement (``--labelling '[]'``) with each answer-key target
-  accepted (its row, or a ``chosen`` entry where the search lists none) and every row of
-  the eight distractors rejected; nothing else decided;
-* ``demos/requirements-exchange/sites/<state>.needs.json`` -- the architecture's
-  ``dist/needs.json`` at the page's three states, reached by the page's own steps: the hand
-  links of step 2 (:data:`HAND_LINKS`, :data:`HAND_REJECT`), the prepared links applied
-  from a copy in ``dist/``, the build (``1.0``); delivery 1.1 imported (``1.1-unconfirmed``);
-  the link to ``SWR-THP-003`` confirmed (``1.1-confirmed``);
-* with ``--sphinx-build``, ``demos/requirements-exchange/sites/<state>/`` -- the team's
-  site built from that state's needs file with the team's ``conf.py`` unchanged
-  (``-W``, ``SOURCE_DATE_EPOCH`` fixed, the doctrees outside the site) -- and
-  ``sites/1.0-original/`` (:data:`ORIGINAL`), delivery 1.0's site as the team built it, with
-  no needs file handed over and so none beside it: the "before" of the three states. Sphinx's
-  bookkeeping files that a reader does not open (``scripts/repository_rules.py``'s
-  ``SITE_REFUSED_NAMES``, which the kit refuses in a site folder) are left out.
-  Sphinx-Needs 9.2.0 gives each need's container a random id (``SNCB-`` and eight hex
-  digits, ``uuid.uuid4()`` in its ``layout.py``, unconditionally: no configuration value
-  reaches it), so two builds of one site differ in those ids and nowhere else: the
-  committed pages are Sphinx's output as written, and ``--check`` compares them with those
-  ids masked (:data:`RANDOM_ID_RE`).
+* ``<state>.needs.json``: the architecture's ``dist/needs.json`` at each of :data:`STATES`;
+* ``<state>/``, with ``--sphinx-build``: the team's site built from that needs file;
+* ``1.0-original/``, with ``--sphinx-build``: the team's site of delivery 1.0 before any handover.
 
-A site is built from its needs file, so the two change together: without
-``--sphinx-build`` the script **refuses** to write when a needs file would change, naming
-it, and writes nothing (:func:`refuse_unbuilt_sites`); with it, each site folder is
-written beside the old one first and then put in its place. Operating-system litter in a site
-folder (``scripts/repository_rules.py``'s ``IGNORED_NAMES``) is no part of a site and never counts as a
-difference.
+A site is built from its needs file, so a needs file that would change is refused without
+``--sphinx-build``. ``--check`` writes nothing and exits 1 when a committed file differs; the sites
+are compared only with ``--sphinx-build``, with Sphinx-Needs' random container ids masked. Any
+failure is one ``Error:`` line and exit 2.
 
-Before anything runs, the ``swcraft`` on ``PATH`` must answer the release
-``swcraft.yaml`` pins (``toolchain_version``), and the ``--sphinx-build`` given must be
-an executable: the outputs depend on the toolchain, and a wrong one would be found only
-after minutes of work, or not at all (``scripts/pinned_swcraft.py``, which the test
-annotations' generator shares). Every command runs with a timeout (``COMMAND_TIMEOUT``);
-a failure of any step, a file that cannot be read or written among them, is one
-``Error:`` line and exit 2.
-
-``--check`` writes nothing and exits 1 when a committed file differs, byte for byte, from
-what this script would write (the sites only with ``--sphinx-build``). It needs SWCraft,
-and Sphinx for the sites: maintainer tooling, run on the maintainer's machine, not a kit
-member. The walk test (``tests/test_requirements_exchange.py``) holds the committed needs
-files to the page's steps and the committed links file to the answer key, and runs
-``--check`` without Sphinx; ``tests/test_requirements_sites.py`` holds each committed site
-to its needs file without Sphinx, by need id.
+It needs the SWCraft release ``swcraft.yaml`` pins and, for the sites, the Sphinx of
+``team/requirements.txt``. Maintainer tooling, not a kit member.
 
 Usage::
 
-    python scripts/generate_requirements_prepared.py            # the links and the needs files
     python scripts/generate_requirements_prepared.py --check
     python scripts/generate_requirements_prepared.py --sphinx-build <venv>/bin/sphinx-build [--check]
 """
@@ -66,9 +32,10 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
@@ -79,15 +46,19 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 #: The scenario's folder, relative to a project root: every path of the exchange is derived from it.
 EXCHANGE = Path("demos") / "requirements-exchange"
 EXCHANGE_DIR = PROJECT_ROOT / EXCHANGE
-PREPARED_NAME = "prepared-links.json"
 SITES_NAME = "sites"
-#: What a temporary copy of the project holds: the project as a colleague has it.
-COPIED = ("swcraft.yaml", "model", "experiments", "demos")
-MAPPING = (EXCHANGE / "team.needs-mapping.yaml").as_posix()
-#: Step 2 by hand, in the Labelling of everything: the requirements linked to their key
-#: targets, and the one requirement whose first row (in the panel's order) is rejected.
-HAND_LINKS = ("SWR-THP-003", "SWR-BRK-008")
-HAND_REJECT = "SWR-BRK-011"
+#: What a temporary copy of the project holds.
+COPIED = ("swcraft.yaml", "model", "demos")
+#: The block a command-line reader puts at the end of ``swcraft.yaml`` before the first import.
+ANSWERS = EXCHANGE / "import-answers.yaml"
+#: The AI's saved proposals, one file per document, named as SWCraft's store names them.
+PROPOSALS = EXCHANGE / "proposals"
+PROPOSALS_GLOB = "*.proposals.json"
+#: The person's decisions on them: requirement id -> the target and the reason.
+DECISIONS = EXCHANGE / "decisions.json"
+#: SWCraft's store of proposals and approvals, beside ``swcraft.yaml``.
+LINKS_STORE = "requirement-links"
+#: The linked requirement delivery 1.1 changes.
 CHANGED = "SWR-THP-003"
 #: The three states: name -> the delivery its site shows.
 STATES = {"1.0": "1.0", "1.1-unconfirmed": "1.1", "1.1-confirmed": "1.1"}
@@ -97,11 +68,12 @@ ORIGINAL = "1.0-original"
 ORIGINAL_DELIVERY = "1.0"
 #: Every site folder this script writes: the three states' and the original.
 SITES = (*STATES, ORIGINAL)
-BANDS = ("strong", "medium", "weak")
 #: One fixed build date for the sites (2026-01-01T00:00:00Z), as the kit's zip has one.
 SOURCE_DATE_EPOCH = "1767225600"
 #: The one part of a site page that differs between two builds of the same input.
 RANDOM_ID_RE = re.compile(rb"SNCB-[0-9a-f]{8}")
+#: Requirement id -> its approved links, each a ``target`` and a ``proposedBy``.
+Links = dict[str, list[dict[str, Any]]]
 
 
 class PrepareError(ToolchainError):
@@ -124,146 +96,170 @@ def require_sphinx_build(sphinx_build: str) -> str:
     return found
 
 
-def answer_key(project_root: Path = PROJECT_ROOT) -> dict[str, list[dict[str, Any]]]:
-    """Requirement id -> the elements the answer key links it to (empty: a distractor)."""
-    document = read_json(project_root / EXCHANGE / "answer-key.json", "the answer key")
+def approved_links(project_root: Path = PROJECT_ROOT) -> Links:
+    """Requirement id -> its links, each an approval's ``target`` (``None``: no element) and ``proposedBy``.
+
+    A requirement has one link per group the AI's saved proposals put it in, as *Link Requirements*
+    approves them. The person's decision, where ``decisions.json`` holds one, is the requirement's one
+    link in place of all its proposals. ``proposedBy`` is the AI for an element it named.
+
+    Raises:
+        PrepareError: An unclear proposal has no decision, a decision names a requirement without a
+            proposal, or a file cannot be read.
+    """
+    paths = sorted((project_root / PROPOSALS).glob(PROPOSALS_GLOB), key=lambda path: path.name)
+    documents = [read_json(path, f"the proposals {path.name}") for path in paths]
+    decisions = read_json(project_root / DECISIONS, "the decisions")
+    named: dict[str, list[dict[str, Any] | None]] = {}
+    unclear = set()
     try:
-        return {need_id: entry["targets"] for need_id, entry in document["requirements"].items()}
+        decided = {need_id: decision["target"] for need_id, decision in decisions["decisions"].items()}
+        for document in documents:
+            for proposal in document["proposals"]:
+                need_id = proposal["requirement"]
+                if "unclear" in proposal:
+                    unclear.add(need_id)
+                entries = proposal["unclear"] if "unclear" in proposal else [proposal["group"]]
+                named.setdefault(need_id, []).extend(entry["target"] for entry in entries)
     except (KeyError, TypeError, AttributeError) as error:
-        raise PrepareError(f"the answer key is not shaped as expected: {error!r}") from None
+        raise PrepareError(f"the proposals or the decisions are not shaped as expected: {error!r}") from None
+    if unnamed := sorted(set(decided) - set(named)):
+        raise PrepareError(f"the decisions name {', '.join(unnamed)}, which no saved proposal names")
+    if undecided := sorted(unclear - set(decided)):
+        raise PrepareError(f"the AI left {', '.join(undecided)} unclear, and the decisions do not settle it")
+    return {
+        need_id: [
+            {"target": target, "proposedBy": "ai" if target in proposed else "person"}
+            for target in ([decided[need_id]] if need_id in decided else proposed)
+        ]
+        for need_id, proposed in named.items()
+    }
 
 
-def rows_by_strength(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The panel's row order (``traceCore.ts`` ``rowsByStrength``): band, then score, then place."""
-    indexed = list(enumerate(rows))
-    indexed.sort(
-        key=lambda pair: (BANDS.index(pair[1]["band"]), -pair[1]["score"]["n"], pair[1]["place"], pair[0])
-    )
-    return [row for _, row in indexed]
+def write_approvals(root: Path, view: dict[str, Any], links: Links, need_ids: Iterable[str]) -> None:
+    """Approve the *links* of *need_ids* in the link store of the project at *root*.
 
+    Each link gets one approval, at the version and fingerprint *view* shows for its requirement. A
+    requirement's approvals replace its earlier ones; every other approval stays.
 
-def accept_key(entry: dict[str, Any], targets: list[dict[str, Any]]) -> None:
-    """Accept each target not yet linked: its row when it is one, a ``chosen`` entry otherwise."""
-    linked = [link["target"] for link in entry["linked"]]
-    for target in targets:
-        if target in linked:
-            continue
-        rows = [row for row in entry["candidates"] if row["target"] == target]
-        if rows:
-            rows[0]["decision"] = "accept"
-        elif {"target": target} not in entry["chosen"]:
-            entry["chosen"].append({"target": target})
+    Args:
+        root: The project's folder.
+        view: The document ``swcraft links view --format json`` prints for that project.
+        links: The links, as :func:`approved_links` returns them.
+        need_ids: The requirements to approve.
 
-
-def decide_prepared(proposals: dict[str, Any], key: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    """The whole key accepted, every distractor's rows rejected, nothing else decided."""
-    for entry in proposals["requirements"]:
-        if entry["id"] not in key:
-            continue
-        if key[entry["id"]]:
-            accept_key(entry, key[entry["id"]])
-        else:
-            for row in entry["candidates"]:
-                row["decision"] = "reject"
-    return proposals
-
-
-def decide_by_hand(proposals: dict[str, Any], key: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    """Step 2's hand part: the key on :data:`HAND_LINKS`, one ✕ on :data:`HAND_REJECT`'s first row."""
-    entries = {entry["id"]: entry for entry in proposals["requirements"]}
-    for need_id in (*HAND_LINKS, HAND_REJECT):
-        if need_id not in entries:
-            raise PrepareError(f"the search after delivery 1.0 lists no {need_id}, which step 2 decides by hand")
-    for need_id in HAND_LINKS:
-        if not key.get(need_id):
-            raise PrepareError(f"the answer key links {need_id}, which step 2 links by hand, to nothing")
-        accept_key(entries[need_id], key[need_id])
-    rows = rows_by_strength(entries[HAND_REJECT]["candidates"])
-    if not rows:
-        raise PrepareError(f"the search lists no candidate for {HAND_REJECT}, whose first row step 2 rejects")
-    rows[0]["decision"] = "reject"
-    return proposals
-
-
-def dumps(document: dict[str, Any]) -> str:
-    return json.dumps(document, indent=2) + "\n"
+    Raises:
+        PrepareError: *view* or *links* lacks one of *need_ids*.
+    """
+    shown = {requirement["id"]: requirement for requirement in view["requirements"]}
+    approved: dict[str | None, dict[str, list[dict[str, Any]]]] = {}
+    for need_id in need_ids:
+        if need_id not in shown or need_id not in links:
+            raise PrepareError(f"{need_id} cannot be approved: the link view or the approved links do not hold it")
+        requirement = shown[need_id]
+        approved.setdefault(requirement.get("document"), {})[need_id] = [
+            {
+                "requirement": need_id,
+                "version": requirement["version"],
+                "fingerprint": requirement["fingerprint"],
+                **link,
+            }
+            for link in links[need_id]
+        ]
+    stems = {entry["document"]: entry["stem"] for entry in view["documents"]}
+    store = root / LINKS_STORE
+    store.mkdir(exist_ok=True)
+    for document, approvals in approved.items():
+        path = store / f"{stems[document]}.approvals.json"
+        earlier = read_json(path, "the approvals")["approvals"] if path.is_file() else []
+        kept = [approval for approval in earlier if approval["requirement"] not in approvals]
+        content = {
+            "kind": "requirement-link-approvals",
+            "formatVersion": 1,
+            "document": document,
+            "approvals": [*kept, *(approval for of_one in approvals.values() for approval in of_one)],
+        }
+        path.write_text(json.dumps(content, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 class Stage:
-    """A temporary copy of the project and the commands the page runs on it."""
+    """A temporary copy of the project and the walkthrough's steps on it."""
 
     def __init__(self, root: Path, swcraft: str, project_root: Path) -> None:
         self.root = root
         self.swcraft_path = swcraft
+        self.manifest = root / "swcraft.yaml"
+        self.needs_path = root / "dist" / "needs.json"
         copy_project(project_root, root, COPIED, ignore=shutil.ignore_patterns("swcraft", SITES_NAME))
-        self.proposals_path = root / "dist" / "experiments" / "trace" / "proposals.json"
 
-    def swcraft(self, *args: str) -> str:
-        completed = run_command(
-            [self.swcraft_path, *args, "--project", "swcraft.yaml"], f"swcraft {' '.join(args)}", cwd=self.root
-        )
-        output = completed.stdout + completed.stderr
-        if completed.returncode != 0:
-            raise PrepareError(f"swcraft {' '.join(args)} exited {completed.returncode}:\n{output}")
-        return output
+    def run(self, *args: str, expect: int = 0) -> subprocess.CompletedProcess[str]:
+        """Run ``swcraft`` with *args* on the copy; an exit code other than *expect* is a :class:`PrepareError`."""
+        what = f"swcraft {' '.join(args)}"
+        completed = run_command([self.swcraft_path, *args, "--project", "swcraft.yaml"], what, cwd=self.root)
+        if completed.returncode != expect:
+            raise PrepareError(f"{what} exited {completed.returncode}:\n{completed.stdout}{completed.stderr}")
+        return completed
 
-    def import_delivery(self, version: str) -> str:
+    def answer(self) -> None:
+        """Put the import's answers at the end of ``swcraft.yaml``."""
+        with self.manifest.open("a", encoding="utf-8", newline="\n") as manifest:
+            manifest.write((self.root / ANSWERS).read_text(encoding="utf-8"))
+
+    def import_delivery(self, version: str, *extra: str, expect: int = 0) -> str:
+        """Import delivery *version*; the report."""
         source = (EXCHANGE / "deliveries" / version / "needs.json").as_posix()
-        return self.swcraft("import", "requirements", "--source", source, "--mapping", MAPPING)
+        return self.run("import", "requirements", "--source", source, *extra, expect=expect).stdout
 
-    def search(self, labelling: str) -> dict[str, Any]:
-        self.swcraft("experiment", "trace", "--config", "experiments/trace.yaml", "--labelling", labelling)
-        return read_json(self.proposals_path, "the trace search's proposals")
+    def propose(self) -> None:
+        """Copy the AI's saved proposals into the link store."""
+        store = self.root / LINKS_STORE
+        store.mkdir(exist_ok=True)
+        for path in (self.root / PROPOSALS).glob(PROPOSALS_GLOB):
+            shutil.copyfile(path, store / path.name)
 
-    def save(self, proposals: dict[str, Any]) -> Path:
-        """*proposals* written to the search's own file, as the panel saves its decisions."""
-        self.proposals_path.write_text(dumps(proposals), encoding="utf-8", newline="\n")
-        return self.proposals_path
+    def approve(self, links: Links, need_ids: Iterable[str]) -> None:
+        """Approve the *links* of *need_ids*, as the requirements stand in the model now."""
+        view = json.loads(self.run("links", "view", "--format", "json").stdout)
+        write_approvals(self.root, view, links, need_ids)
 
-    def apply(self, path: Path) -> str:
-        """Apply the proposals file at *path*."""
-        return self.swcraft("experiment", "trace", "--apply", str(path))
+    def apply(self) -> dict[str, int]:
+        """Write the approved links into the model; the counts of the report's summary."""
+        report = json.loads(self.run("links", "apply", "--format", "json").stdout)
+        return report["summary"]
 
     def generate_needs(self) -> bytes:
-        self.swcraft("generate", "needs")
+        """Generate ``dist/needs.json``; its bytes."""
+        self.run("generate", "needs")
         try:
-            return (self.root / "dist" / "needs.json").read_bytes()
+            return self.needs_path.read_bytes()
         except OSError as error:
             raise PrepareError(f"generate needs wrote no dist/needs.json: {error}") from None
 
 
-def prepared_links(swcraft: str, key: dict[str, list[dict[str, Any]]], project_root: Path) -> str:
-    """The prepared proposals file's text: a Review search after delivery 1.0, decided by the key."""
-    with tempfile.TemporaryDirectory() as tmp:
-        stage = Stage(Path(tmp), swcraft, project_root)
-        stage.import_delivery("1.0")
-        return dumps(decide_prepared(stage.search("[]"), key))
+def expect_links(counts: dict[str, int], **expected: int) -> None:
+    """Refuse an Apply whose counts *written*, *confirmed*, *stale* or *notWritten* are not *expected* (0 if unnamed)."""
+    names = ("written", "confirmed", "stale", "notWritten")
+    got = {name: counts[name] for name in names}
+    if got != {name: expected.get(name, 0) for name in names}:
+        raise PrepareError(f"links apply reported {got}, expected {expected} and nothing else")
 
 
-def handover_needs(
-    swcraft: str, key: dict[str, list[dict[str, Any]]], prepared: str, project_root: Path
-) -> dict[str, bytes]:
-    """State name -> the ``dist/needs.json`` the page's steps produce at it."""
+def handover_needs(swcraft: str, links: Links, project_root: Path) -> dict[str, bytes]:
+    """State name -> the ``dist/needs.json`` the walkthrough's steps produce at it."""
     states = {}
     with tempfile.TemporaryDirectory() as tmp:
         stage = Stage(Path(tmp), swcraft, project_root)
+        stage.answer()
         stage.import_delivery("1.0")
-        stage.apply(stage.save(decide_by_hand(stage.search('"all"'), key)))
-        copy = stage.root / "dist" / PREPARED_NAME
-        copy.write_text(prepared, encoding="utf-8", newline="\n")
-        stage.apply(copy)
+        stage.propose()
+        stage.approve(links, links)
+        with_element = [link for of_one in links.values() for link in of_one if link["target"] is not None]
+        expect_links(stage.apply(), written=len(with_element))
         states["1.0"] = stage.generate_needs()
         stage.import_delivery("1.1")
         states["1.1-unconfirmed"] = stage.generate_needs()
-        proposals = stage.search("[]")
-        entry = next((entry for entry in proposals["requirements"] if entry["id"] == CHANGED), None)
-        if entry is None:
-            raise PrepareError(f"the Review search after delivery 1.1 lists no {CHANGED}")
-        pending = [link for link in entry["linked"] if not link["confirmed"]]
-        if len(pending) != 1:
-            raise PrepareError(f"{CHANGED} has {len(pending)} links awaiting confirmation, not 1")
-        pending[0]["decision"] = "confirm"
-        stage.apply(stage.save(proposals))
+        stage.approve(links, [CHANGED])
+        expect_links(stage.apply(), confirmed=len(links[CHANGED]))
         states["1.1-confirmed"] = stage.generate_needs()
     return states
 
@@ -294,10 +290,9 @@ def build_site(sphinx_build: str, version: str, needs: bytes | None, project_roo
 
 def outputs(swcraft: str, sphinx_build: str | None, project_root: Path = PROJECT_ROOT) -> dict[str, bytes]:
     """Each output's path, relative to the scenario's folder, and its bytes: *project_root*'s exchange."""
-    key = answer_key(project_root)
-    prepared = prepared_links(swcraft, key, project_root)
-    files = {PREPARED_NAME: prepared.encode("utf-8")}
-    for state, needs in handover_needs(swcraft, key, prepared, project_root).items():
+    links = approved_links(project_root)
+    files = {}
+    for state, needs in handover_needs(swcraft, links, project_root).items():
         files[f"{SITES_NAME}/{state}.needs.json"] = needs
         if sphinx_build:
             for relative, data in build_site(sphinx_build, STATES[state], needs, project_root).items():
@@ -309,10 +304,8 @@ def outputs(swcraft: str, sphinx_build: str | None, project_root: Path = PROJECT
 
 
 def committed(exchange_dir: Path, with_sites: bool) -> dict[str, bytes]:
-    """The committed outputs this script owns: the links, the needs files and, *with_sites*, the sites."""
+    """The committed outputs this script owns: the needs files and, *with_sites*, the sites."""
     files = {}
-    if (exchange_dir / PREPARED_NAME).is_file():
-        files[PREPARED_NAME] = (exchange_dir / PREPARED_NAME).read_bytes()
     for state in STATES:
         needs = exchange_dir / SITES_NAME / f"{state}.needs.json"
         if needs.is_file():
@@ -376,7 +369,7 @@ def write_outputs(produced: dict[str, bytes], exchange_dir: Path, with_sites: bo
     """Write *produced* under *exchange_dir* as one set: every output replaced, or none.
 
     Every output is first written into a staging folder beside them. Only then is each
-    output this run owns -- the links, the needs files and, *with_sites*, each site folder
+    output this run owns -- the needs files and, *with_sites*, each site folder
     whole -- moved aside into the staging folder and its new copy moved into its place. A
     failure while staging leaves every committed output as it was; a failure while moving
     puts the outputs already moved back, so new sites are never left beside old needs files.

@@ -8,7 +8,8 @@ and any generic Copilot Chat session alike.
 
 This project's architecture model is a set of YAML files under the `model_root`
 declared in `swcraft.yaml` (by default `model/`). The model is the source of
-truth for generated artifacts (ARXML, diagrams, the Sphinx-Needs `needs.json`), so changes
+truth for generated artifacts (ARXML, diagrams, the Sphinx-Needs `needs.json`, the
+traceability page `trace.html`), so changes
 to it must be validated, auditable, and reviewable.
 
 **AI-assisted changes to the architecture model must go through the `swcraft` MCP
@@ -215,7 +216,8 @@ never report one as another.
   - `<model_root>/data_types/constraints/<name>.yaml` — scaffolded when the project is created
   <!-- END GENERATED: model layers -->
 - Generated, gitignored artifacts: `<dist_root>/model.arxml`, the Sphinx-Needs
-  `<dist_root>/needs.json` the requirements team loads, and the diagrams under
+  `<dist_root>/needs.json` the requirements team loads, the traceability page
+  `<dist_root>/trace.html`, and the diagrams under
   `<views_root>/` (an SVG and an HTML page per view, `index.html` and `report.txt`).
 - `<dist_root>/audit.jsonl` — the append-only audit log of every MCP write. It is
   history, not a build artifact, and the build's clean step deliberately
@@ -223,10 +225,10 @@ never report one as another.
 
 ## Building
 
-This copy of the project carries no build graph: it is the demonstration kit,
-and `swcraft` itself is the whole local contract. `swcraft validate --project
-swcraft.yaml` is the gate — it re-checks the model, regenerates the ARXML and
-validates it; `swcraft generate diagrams` and `swcraft generate needs` write the
-other two artifacts. In VS Code the panel's *Build* runs all of that in one press,
+This copy of the project carries no build graph: it is the demonstration kit, and
+`swcraft` itself is the whole local contract. `swcraft validate --project swcraft.yaml`
+is the gate — it re-checks the model, regenerates the ARXML and validates it;
+`swcraft generate diagrams`, `swcraft generate needs` and `swcraft generate trace` write
+the other three artifacts. In VS Code the panel's *Build* runs all of that in one press,
 *Check Model* is the fast check and *Diagrams* opens the views in a tab of the editor.
 Never hand-edit anything under `<dist_root>`/`<views_root>`.

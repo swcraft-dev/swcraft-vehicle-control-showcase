@@ -6,3 +6,7 @@ version: 1
 source: external
 baseline: "0.9"
 revision: "5"
+delivered:
+  status: approved
+  type: swreq
+import_source: Vehicle control software requirements (synthetic)

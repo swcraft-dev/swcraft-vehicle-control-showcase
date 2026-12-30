@@ -1,425 +1,446 @@
 # The requirements exchange
 
-This walkthrough follows requirements from the team that writes them into the architecture and back
-again. A synthetic **requirements team** keeps its software requirements in a Sphinx-Needs project
-and hands the architect a delivery, a `needs.json` file. The architect imports it, links the new
-requirements to the elements of the model that realise them, and builds the model: the build writes
-the architecture as a `needs.json` of its own, which the team's Sphinx site shows beside its
-requirements. Then the team changes one linked requirement and drops another, and both sides see the
-link turn unconfirmed until the architect confirms it again.
+This walkthrough follows requirements from their authors into the architecture and back again. The
+requirements' authors keep their software requirements in a Sphinx-Needs project and hand the
+architect a delivery, a `needs.json` file. The architect imports it. An AI assistant proposes which
+element of the model each requirement belongs to, and the architect decides. Only approved links are
+written into the model. The build writes the architecture as a `needs.json` of its own, which the
+authors' Sphinx site shows beside the requirements. Then the authors change one linked requirement
+and drop another, and the link stays unconfirmed on both sides until the architect confirms it.
 
-Everything here runs on this project as it is committed, in VS Code and on the command line. The data
-is synthetic: the team, its requirements and their texts are written against this showcase's own
-element names and derived from no real project.
+Everything here runs with SWCraft 0.27.0 on this project as it is committed. The steps are given for
+VS Code first and then for the command line. The data is synthetic: the authors, the requirements and
+their texts were written for this model and come from no real project.
 
-## What the project holds
-
-The committed model is the state **before** the team's delivery 1.0. It carries eleven requirements:
-the brake thermal protection feature's six architecture requirements, its four external requirements
-from the team's earlier delivery `0.9` (`baseline: "0.9"`), and the stub `HAZ_BTP_BRAKE_FADE`, the
-safety goal's parent from the hazard analysis. No software requirement of the team is in the model
-yet, and nothing links to one.
-
-`swcraft check-model --project swcraft.yaml` prints **4 warnings** by design: the stub's, and three
-for the feature's one stale case (`REQ_BTP_TEMPERATURE_RANGE` at version 2, its three interfaces
-still at `@1`), which this walkthrough leaves alone.
-
-The scenario's files are under `demos/requirements-exchange/`:
-
-| File | What it is |
-|---|---|
-| `deliveries/1.0/needs.json`, `deliveries/1.1/needs.json` | the team's two deliveries, as its Sphinx-Needs build wrote them |
-| `team.needs-mapping.yaml` | the architect's mapping of the team's vocabulary onto SWCraft's |
-| `answer-key.json` | the presenter's script for step 2: for each software requirement, the element its text was written against, or none for a distractor |
-| `prepared-links.json` | step 2's prepared links: the whole answer key accepted and every distractor's row rejected, as a proposals file |
-| `sites/1.0/`, `sites/1.1-unconfirmed/`, `sites/1.1-confirmed/` | the requirements team's site, ready-made, for steps 4 and 5; beside each, the architecture's `needs.json` it was built from (`sites/1.0.needs.json`, …) |
-| `sites/1.0-original/` | the team's site of delivery 1.0 as the team built it, before any architecture was handed over: the requirements without a link to SWCraft, the "before" of step 4 |
-| `team/` | the requirements team's Sphinx project: `conf.py`, `requirements.txt` and the sources of both deliveries |
-
-The same exchange, told to an audience in ten slides (*Enrich, never change*), is
+The same exchange, told to an audience in twelve slides (*Links added,
+requirements never changed*), is
 [`requirements-exchange-presentation-public.html`](requirements-exchange-presentation-public.html)
 beside this page: open it in a browser.
 
-The team writes in its own words: a software requirement is a `swreq`, a safety goal an `sgoal`, the
-ASIL is `safety`, the revision `rev`, and a requirement names its parent with `parent`. Each delivery
-also holds two of the team's test cases (`test`), which the architecture does not import. The mapping
-says all of that once, and it also names the requirement's text: Sphinx-Needs writes a directive's body
-as `content`, which the mapping states as the source of `description` instead of leaving it to
-SWCraft's default. Its comments say, block by block, which side is SWCraft's and which the team's: a
-key under `types` is a value of the team's `type` field, a key under `fields` is SWCraft's field and
-its value the team's key. `.vscode/settings.json` names it in `swcraft.requirementsImport.mapping`, so
-the editor offers it.
+## What the project holds
 
-Delivery 1.0 holds 50 requirements: the 46 software requirements, 42 of them in four documents
-(*SRS Brake Control*, *SRS Thermal Protection*, *SRS Diagnostics*, *SRS Driver Information*) and four
-with none, and the feature's four external requirements, now at `1.0`. Eight of the 46 are
-**distractors**: texts the architecture does not realise (*Pedal feel*, *Cooling estimate*, *Warning
-lamp*, …), which should end up rejected or left alone, never linked.
+The committed model is the state **before** delivery 1.0. It holds eleven requirements:
 
-`answer-key.json` is this walkthrough's script, not a claim about the search. `prepared-links.json` and
-the sites were prepared from it in the repository (`scripts/generate_requirements_prepared.py`).
+- seven requirements from the authors' earlier delivery `0.9` (`baseline: "0.9"`). That state was
+  written into the model; it is not imported in this walkthrough;
+- three design constraints the architect states (`source: architecture`): the load budget of each
+  core, the safety level of the context both channels run in, and the range of the brake temperature;
+- the stub `HAZ_BTP_BRAKE_FADE`, the safety goal's parent from the hazard analysis.
+
+It holds no software requirement and no link to one, and `swcraft.yaml` holds no answers of an import
+yet.
+
+`swcraft check-model --project swcraft.yaml` prints **4 warnings** by design: one for the stub, and
+three for `REQ_BTP_TEMPERATURE_RANGE`, which moved to version 2 while three interfaces are still
+linked to version 1. This walkthrough leaves them alone.
+
+The files are under `demos/requirements-exchange/`:
+
+| File | What it is |
+|---|---|
+| `deliveries/1.0/needs.json`, `deliveries/1.1/needs.json` | the authors' two deliveries, as their Sphinx-Needs build wrote them |
+| `import-answers.yaml` | the answers to the import's questions, for the command line |
+| `proposals/` | an AI assistant's saved proposals, for a presenter without an assistant |
+| `decisions.json` | the four decisions a person takes in step 2, with a reason each |
+| `answer-key.json` | for each software requirement, the element obliged to fulfil it, written together with the texts: a reference to look things up in, not this walkthrough's script |
+| `sites/1.0/`, `sites/1.1-unconfirmed/`, `sites/1.1-confirmed/` | the authors' site, ready-made, for steps 4 and 5; beside each, the architecture's `needs.json` it was built from |
+| `sites/1.0-original/` | the authors' site before any architecture was handed over |
+| `team/` | the authors' Sphinx project: `conf.py`, `requirements.txt` and the sources of both deliveries |
+
+Delivery 1.0 holds 53 requirements and two test cases. 46 of the requirements are new software
+requirements: 42 in four documents (*SRS Brake Control*, *SRS Diagnostics*, *SRS Driver Information*,
+*SRS Thermal Protection*) and four in none. The other seven are the authors' requirements the model
+already holds.
 
 ## 0. Setup
 
-**From the kit:** unpack the zip into a **new, empty** folder and open that folder in VS Code. In the
-SWCraft panel press *Model → Build*: green, with the **4 warnings** in the **Problems** panel. The kit
-carries no build graph; on the command line the same is the four commands below, the first of which
-empties the generated outputs, as the panel's Build does first:
+**From the kit:** unpack the zip into a **new, empty** folder and open that folder in VS Code.
+**From the repository:** open a clean checkout.
+
+**In VS Code:** in the SWCraft panel press *Model → Build*. It ends green, with the **4 warnings** in
+the **Problems** panel.
+
+**On the command line:** five commands do the same. The first empties the generated outputs, as the
+panel's Build does first:
 
 ```text
 swcraft clean-outputs --project swcraft.yaml
 swcraft validate --project swcraft.yaml
 swcraft generate diagrams --project swcraft.yaml
 swcraft generate needs --project swcraft.yaml
+swcraft generate trace --project swcraft.yaml
 ```
 
-**From the repository**, at a clean checkout: `moon run :build`.
+In the repository, `moon run :build` does it too; the kit carries no build graph.
 
-`swcraft generate needs` writes `dist/needs.json`, the architecture as the team's Sphinx-Needs build
-reads it. Before delivery 1.0 it names the team's delivery `0.9`.
+Two outputs matter here: `dist/needs.json`, the architecture as the authors' Sphinx-Needs build reads
+it, and `dist/trace.html`, the traceability page.
 
 ## 1. Import delivery 1.0
 
-**In VS Code:** in the SWCraft panel, *Model → Import Requirements*.
+**In VS Code:**
 
-1. The file dialog opens at the project folder: choose
+1. Press *Model → Import Requirements* and choose
    `demos/requirements-exchange/deliveries/1.0/needs.json`.
-2. The list asks how the team's needs map to SWCraft's: choose
-   `demos/requirements-exchange/team.needs-mapping.yaml`, marked *last used* (the committed setting).
-3. The version box comes filled with `1.0`, the version the delivery names: press Enter.
-4. The dry run's report opens in the tab *Requirements Import Report*. Its first lines say what was
-   read:
+2. The tab *Import Requirements* opens: *First import of needs.json*, *SWCraft asks this once. The
+   next files are read the same way.* The authors use their own words for types and fields, so
+   SWCraft asks what they mean. Answer from top to bottom:
 
-   ```text
-   Requirements import: baseline 1.0 (from the file)
-   Mapping: demos/requirements-exchange/team.needs-mapping.yaml
-   Not imported: 2 needs of a type the mapping ignores (test)
-   Dry run: nothing was written.
-   Summary: 46 added, 0 changed, 0 removed, 0 stubs created, 4 source updates
-   ```
+   | Question | Answer |
+   |---|---|
+   | *Which values of type are requirements?* | tick `swreq` (52) and `sgoal` (1); leave `test` (2) |
+   | *Which field holds the ASIL?* | `safety` |
+   | *Which field holds the parent requirements?* | `parent` |
+   | *Which field holds the document?* | `document`, already filled in |
+   | *Which field holds the status?* | `status`, already filled in |
+   | *Which of its values mean: leave out?* | nothing |
+   | *Which other fields should be kept?* | `rev`, the authors' revision counter |
 
-   The *Mapping* line names the mapping file relative to the project folder, in VS Code and on the
-   command line alike.
-
-   The 46 software requirements are added at version 1; the four external requirements the model
-   already holds stay as they are, and only their `baseline` moves from `0.9` to `1.0` — the four
-   *source updates*. The team's two test cases are left out because the mapping ignores their type.
-5. Press **Write**. The import runs again, for real, and its report replaces the dry run's in the tab;
-   the tab then offers **Check Model**.
-
-A delivery is the complete set: a requirement an earlier delivery held and this one does not would be
-in the report's *Removed* list. Delivery 1.0 removes nothing.
+3. Press **Show summary**. It says *46 new, 0 changed, 0 removed* and *Delivery: 1.0, from the file*.
+   Nothing is written yet.
+4. Press **Import**. The tab says *53 requirements imported* and *Left out: 2 Test case.* Seven of the
+   53 were in the model already; only the delivery they come from moves on.
+5. Open `swcraft.yaml`. At its end, under `requirements_import`, stand the answers. They are part of
+   the project, and the next delivery is read with them.
 
 **On the command line:**
 
-```text
-swcraft import requirements --source demos/requirements-exchange/deliveries/1.0/needs.json --mapping demos/requirements-exchange/team.needs-mapping.yaml --project swcraft.yaml --dry-run
-swcraft import requirements --source demos/requirements-exchange/deliveries/1.0/needs.json --mapping demos/requirements-exchange/team.needs-mapping.yaml --project swcraft.yaml
-```
+1. Run the import:
 
-Without `--mapping` the import is refused: the team's types are not SWCraft's, and the error names the
-first one it meets and says to map it under `types`.
+   ```text
+   swcraft import requirements --source demos/requirements-exchange/deliveries/1.0/needs.json --project swcraft.yaml
+   ```
+
+   It stops with exit code 3 and writes nothing, because the questions are open. The report prints the
+   lines to add to `swcraft.yaml`. `--questions` lists the same questions as JSON:
+
+   ```text
+   swcraft import requirements --source demos/requirements-exchange/deliveries/1.0/needs.json --project swcraft.yaml --questions
+   ```
+
+2. The answered lines are ready in `demos/requirements-exchange/import-answers.yaml`. Copy the whole
+   file to the end of `swcraft.yaml` in the editor and save.
+3. Look first, then import exactly what you saw:
+
+   ```text
+   swcraft import requirements --source demos/requirements-exchange/deliveries/1.0/needs.json --project swcraft.yaml --dry-run
+   swcraft import requirements --source demos/requirements-exchange/deliveries/1.0/needs.json --project swcraft.yaml --expect-plan sha256:…
+   ```
+
+   The dry run prints a `Plan:` line. Put its value after `--expect-plan`: if anything changed in
+   between, the import refuses. The report of the import begins:
+
+   ```text
+   Requirements import: baseline 1.0 (from the file)
+   Not imported: 2 needs of a type answered not imported (test)
+   Removed by status: none, since no status value is answered 'removes'.
+   Answers: stored in swcraft.yaml under requirements_import.
+   Summary: 46 added, 0 changed, 0 removed, 0 stubs created, 7 source updates
+   ```
 
 `swcraft check-model --project swcraft.yaml` now prints **50 warnings**: the 4 by design and one for
-each of the 46 new requirements, which nothing satisfies yet.
+each new requirement, which no element satisfies yet.
 
 ## 2. Link
 
-The trace link search proposes, the architect decides, and **Apply** writes the links that were
-accepted. On stage the architect links a few requirements by hand, in **Labelling** — linking by
-hand, with the requirements that teach the search the most listed first — and then loads the rest of
-the answer key in one step, from a proposals file prepared beforehand. `experiments/trace.yaml` is
-not changed: each search names its mode.
+The AI proposes, a person decides, and only then is anything written into the model.
 
-### By hand: Labelling of every requirement
+### Get the proposals
 
-**In VS Code:** in the SWCraft panel, *Experiments → Trace Links → Labelling*. The list shows every
-document: tick all five (the four SRS documents and `BL-SHOWCASE-001`) and *No document*, and press
-Enter. Requirements with no document can be labelled only together with every document, which is why
-all are ticked. The search runs, and the **Trace Links** view shows *Labelling · …*: each document
-lists first the few requirements that teach the search the most, each saying why; nothing is ticked
-for you and no band is shown.
+**With an AI assistant:** press *Model → Link Requirements*. Every document is listed with its next
+step. Press **Propose links** beside a document and choose your assistant from the list. SWCraft puts
+the prompt into the assistant's chat and does not send it: press Enter there. With Codex the prompt is
+on the clipboard: paste it first. The proposals appear in the tab as they are saved. Do the same for
+each document.
 
-Link two requirements and reject one row:
-
-- `SWR-THP-003`, the derating threshold: tick its third row, the port
-  `BrakeThermalProtection.pPermittedBrakeAction`. That is the link step 5 turns unconfirmed.
-- `SWR-BRK-008`, the brake pressure ramp: its element is not among the first three rows; open
-  **More candidates** and tick its first row, the component `BrakeController`.
-- `SWR-BRK-011`, *Pedal feel*, a distractor: ✕ on its first row, the runnable
-  `BrakeTemperatureSensor.PublishBrakeTemperature`. A rejection records that the element does not
-  belong there; it links nothing.
-
-A requirement whose element the search does not list at all, such as `SWR-DIA-007` (the snapshot
-content, realised by the runnable `DiagnosticManager.ProcessDiagnosticEvent`), is linked through
-**Any element of the model…**; on stage it is left to the prepared links below.
-
-Then **Apply…** (the row at the top of the **Trace Links** view): the dry run's report opens in the
-tab *Trace Apply Report*, the same tab as the import's report — the report on top, **Write** and
-**Cancel** under it, no question in a dialog. It says what Write would do: the two links, into
-two files, and the one rejection to record. Press **Write**: it writes exactly what the report
-showed, and its own report replaces the dry run's in the same tab. **Cancel**, or closing the tab,
-writes nothing. The summary:
+**Without one:** open a terminal in the project folder (*Terminal → New Terminal*) and copy the saved
+proposals:
 
 ```text
-Summary: 2 written, 0 confirmed, 1 rejected, 0 already done, 0 stale, 0 not written, 553 undecided; 2 files
+mkdir requirement-links
+cp demos/requirements-exchange/proposals/*.proposals.json requirement-links/
 ```
 
-`swcraft check-model --project swcraft.yaml` prints **48 warnings**.
+Both lines work in PowerShell too. If the folder is there already, leave out the first line. Then
+press *Model → Link Requirements*.
 
-**On the command line:** search, decide in the proposals file, look, write:
+The saved proposals are one real run: Claude Code 2.1.358 with the model `claude-opus-5-6`, on
+2026-12-30, its answers kept as they came. A live run gives somewhat different ones. The numbers and names below are
+those of the saved run.
+
+### Approve, group by group
+
+1. The tab opens on all documents: *56 requirements in 6 documents*, *9 approved*, *43 ready to
+   approve*, *4 need your decision*. The nine are links the model already has.
+2. Press **Review 12** beside *SRS Thermal Protection*. On the left stands one entry per element, with
+   the number of requirements proposed for it. On the right stand the texts.
+3. The first group reads *Link these 6 requirements to BrakeThermalProtection.EvaluateThermalProtection*.
+   Read the texts and press **Approve 6 links**. `SWR-THP-003` is among them, the requirement step 5
+   follows.
+4. Approve the other groups in the same way. At the end the tab says *All 12 requirements are
+   approved* and *Nothing is in the model yet.*
+5. Press **All documents** and go through the other documents.
+
+**Short of time?** Approve *SRS Thermal Protection* and take the two decisions in bold below. The rest
+of the walkthrough runs the same, with other numbers than the ones given here.
+
+A requirement that obliges two elements stands in the group of each, and gets both links. Five do:
+`SWR-BRK-007`, `SWR-DIA-008`, `SWR-GEN-003`, `SWR-GEN-004` and `SWR-THP-010`.
+
+**Not here** beside a requirement moves it to another element; no proposal of the saved run needs it.
+
+The group *No element* holds what nothing in this model has to fulfil. Confirm it for `SWR-BRK-011`,
+the brake lights, and for `SWR-GEN-001`, the signature of software updates. In *No document*, first
+move `SWR-GEN-002` out of that group, as the table below says.
+
+### Decide what the AI left open
+
+This is what the person is there for. The AI leaves a requirement open when its text does not settle
+which element is meant. And it may name only components, ports and runnables, so where an interface or
+a task is the right place, a person chooses it.
+
+Press *Unclear requirements* under *Needs your decision*. The tab shows one requirement at a time, with
+the AI's candidates and a reason for each. Click a candidate, or press **Another element…** and type a
+name.
+
+| Requirement | What the AI left open | The person chooses | Why |
+|---|---|---|---|
+| **`SWR-BRK-009`** (*SRS Brake Control*): "Wherever the brake disc temperature is exchanged between software components, the signal shall be classified as ASIL B." | three ports that send or receive the signal | **Another element…**, the interface `IBrakeTemperature` | The interface carries the classification, and all three ports use it. One link covers every exchange. |
+| `SWR-BRK-010` (*SRS Brake Control*): "Until the first measured value is available, a defined start value shall be used for the brake temperature." | three ports; the text does not say whose start value it means | candidate 1, the port `BrakeThermalProtection.rBrakeTemperature` | The thermal protection decides from this temperature, and the port has a start value of its own, 25 °C. |
+| **`SWR-DRV-005`** (*SRS Driver Information*): "The brake temperature shown to the driver shall not be older than 200 ms." | the display, the thermal protection or the sensor | candidate 1, the runnable `InstrumentCluster.UpdateThermalStatus` | All three add to the age. The display is where the limit must hold. |
+| `SWR-GEN-002` (*No document*): "In every 50 ms cycle, the brake temperatures shall be measured first, then the thermal protection shall be evaluated, and then the brake request shall be computed." | no element; its reason names the task, which it may not propose | in the group *No element*: **Choose element**, **Another element…**, the task `Task_50ms` | The task sets the order. No single component can. |
+
+On stage, show the two in bold: `SWR-BRK-009`, where the right place is one the AI may not name, and
+`SWR-DRV-005`, where three elements share one time limit and a person says which of them answers for it.
+
+At the end *No document* still says **Decide 1**. That is `REQ_BTP_TEMPERATURE_RANGE`, whose links wait
+for confirmation by design: leave it.
+
+### Write
+
+1. The tab now counts *55 approved* and *1 needs your decision*. Press **Write 49 approved to the
+   model…**.
+2. The preview opens in the tab *Write links to the model*: *49 links for 27 elements*, *Nothing is
+   written until you press Write.* Unfold an element to see its links.
+3. Press **Write**. The tab says *49 links written for 27 elements*.
+
+44 requirements are linked now, five of them to two elements. `swcraft check-model --project
+swcraft.yaml` prints **6 warnings**: the 4 by design, and one each for `SWR-BRK-011` and `SWR-GEN-001`,
+which have no element.
+
+**On the command line:** proposing and approving have no command; a person approves in the tab. What
+is proposed and approved, and the writing, do:
 
 ```text
-swcraft experiment trace --project swcraft.yaml --config experiments/trace.yaml --labelling '"all"'
+swcraft links view --project swcraft.yaml
+swcraft links apply --project swcraft.yaml --dry-run
+swcraft links apply --project swcraft.yaml --expect-plan sha256:…
 ```
 
-In `dist/experiments/trace/proposals.json`, set a row's `"decision"` to `"accept"` or `"reject"`, or
-add `{"target": {"kind": "runnable", "owner": "DiagnosticManager", "name": "ProcessDiagnosticEvent"}}`
-to a requirement's `"chosen"` list for an element that is not a row. Then
+`links view` prints one line per document and then the problems, here `Problems: none`. The dry run
+lists every link and prints a `Plan:` line; with its value after `--expect-plan`, the second command
+writes exactly those links:
 
 ```text
-swcraft experiment trace --project swcraft.yaml --apply dist/experiments/trace/proposals.json --dry-run
-swcraft experiment trace --project swcraft.yaml --apply dist/experiments/trace/proposals.json --expect-plan sha256:…
+Summary: 49 written, 0 confirmed, 0 rejected, 0 already done, 0 stale, 0 not written, 0 undecided; 8 files
 ```
 
-The dry run prints what would be written and a `Plan:` line; passing that value to `--expect-plan`
-writes exactly that, or refuses if anything changed in between. Adding `--report
-dist/trace-apply.md` to either run also writes its report as a Markdown document with the tables the
-tab shows; a path not ending in `.md` gets the text the run printed.
-
-### The prepared links: the rest in one step
-
-The rest of the answer key was prepared beforehand: `demos/requirements-exchange/prepared-links.json`
-is the proposals file of a Review search of every requirement, made after importing delivery 1.0,
-with every link of the answer key accepted — a row, or a `chosen` entry where the search does not
-list the element — and every row of the eight distractors rejected. Apply marks what it did in the
-file it applies, so the prepared file is applied from a copy in `dist/` and stays as it is.
-
-In VS Code, open a terminal in the project folder (*Terminal → New Terminal*) and paste both lines at
-once:
-
-```text
-cp demos/requirements-exchange/prepared-links.json dist/prepared-links.json
-swcraft experiment trace --project swcraft.yaml --apply dist/prepared-links.json
-```
-
-VS Code's terminal on Windows is PowerShell, where `cp` works as written. In a Command Prompt, the
-first line is `copy demos\requirements-exchange\prepared-links.json dist\prepared-links.json`.
-
-Run them here, before any Build: a Build's first step empties `dist/`, the copy with it. The Apply
-prints, first,
-
-```text
-Trace apply: proposals of the search 'trace' (the model has changed since the search)
-Summary: 38 written, 0 confirmed, 73 rejected, 3 already done, 0 stale, 0 not written, 449 undecided; 10 files
-```
-
-and below it each link written and each rejection recorded. *(the model has changed since the
-search)* is expected: the file was prepared before the two links and the one rejection made by
-hand, and Apply checks every decision against the model as it is now, so those three count as
-*already done*. Adding `--dry-run` to the second line shows the same without writing anything;
-running the second line again writes nothing — *0 written, … 114 already done … No change.*
-
-Now the 38 requirements the answer key links are linked, and `swcraft check-model` prints **12
-warnings**: the 4 by design and the 8 distractors — a rejection records the decision, it does not
-satisfy the requirement. A link made by hand to another element than the key's stays beside the
-key's: remove it from the element's file, or start over (step 6).
+Proposals and approvals are kept in `requirement-links/`, which git ignores. The links are in the
+model's files, as `satisfies` lines of the elements.
 
 ## 3. Build
 
-**In VS Code:** *Model → Build*: green, the 12 warnings in the **Problems** panel. Its first step
-empties `dist/`, the last search's proposals file and the copy of the prepared links with it; the
-applied decisions stay in `trace-decisions.yaml`.
+**In VS Code:** press *Model → Build*. It ends green, with the 6 warnings in the **Problems** panel.
+Then press *Model → Traceability*:
 
-**On the command line:** in the kit, the setup's four commands — `clean-outputs` first, which empties
-`dist/` as the panel's Build does — or `swcraft generate needs --project swcraft.yaml` alone for the
-needs file, which leaves the rest of `dist/` as it is; in the repository, `moon run :build`.
+- The page says *54 of 56 requirements are linked to the architecture*: *53 Linked*, *1 Confirm
+  again*, *2 Not linked*.
+- *Where the requirements go* shows the documents on the left and the components on the right. *A wider
+  band means more links.*
+- Click *2 Not linked*: the list shows `SWR-BRK-011` and `SWR-GEN-001`.
+- Click a requirement in the list to see its chain down to the port or runnable. A click on a name in
+  the chain opens its file.
 
-`dist/needs.json` now names `current_version` `1.0` and holds 52 needs: the six architecture
-requirements and the 46 elements linked to a requirement, each with `swcraft_path`, its file
-relative to `model/`. The port `BrakeThermalProtection.pPermittedBrakeAction`, for one, is the need
-`PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b`, has `swcraft_path`
-`swc/application/BrakeThermalProtection.yaml` and lists `REQ_SHOWCASE_FEATURE_001` and `SWR-THP-003`
-under `satisfies`; the stale case's three interfaces list `REQ_BTP_TEMPERATURE_RANGE` under
-`satisfies_unconfirmed`. An element that holds a UUID, the `uuid` line of its YAML, is the need of
-its kind's prefix and that UUID, so the team's links to it still hold after the element is renamed;
-hardware and the interface and type stubs hold no UUID, and a task holds one that its need does not
-publish: all keep their name-form ids, such as `TASK-Task_50ms`, while the platform's `NvM` stub
-holds a UUID like any component. The team's requirements are not in it: the file holds the
-architecture and its links.
+**On the command line:** run the five commands of step 0 again, or `moon run :build` in the repository,
+and open `dist/trace.html` in a browser.
 
-## 4. The team's site
+`dist/needs.json` now names delivery `1.0` and holds 43 needs: the architect's three requirements and every
+linked element. The runnable `EvaluateThermalProtection`, for one, is the need
+`RUN-efdf02c5-4362-423f-84dc-9c5bfe221655` and lists `SWR-THP-003` under `satisfies`. The id is made
+from the UUID in the model, so it stays the same when the element is renamed.
 
-The requirements team builds its site with its own tool, Sphinx-Needs, from its sources and the
-architecture's `needs.json`. The project carries that site **ready-made**: open
-`demos/requirements-exchange/sites/1.0/index.html` in a browser (in VS Code's Explorer, *Reveal in
-File Explorer* or *Reveal in Finder* on the file, then open it).
+## 4. The authors' site
 
-To show what SWCraft added, open `demos/requirements-exchange/sites/1.0-original/index.html` beside
-it: the same delivery as the team built it before the handover, with the same requirements and no
-*satisfied by* and no section *Architecture requirements (SWCraft)*: the team's `conf.py` shows that
-section only once the architecture's `needs.json` is there.
+The authors build their site with their own tool, Sphinx-Needs, from their sources and the
+architecture's `needs.json`. The project carries the site **ready-made**.
 
-It was prepared from the state the steps above reach — exactly the `dist/needs.json` of step 3,
-which lies beside it as `demos/requirements-exchange/sites/1.0.needs.json` — not from the
-presenter's copy: if the presenter's links differ from the answer key, the ready-made site does not
-show them.
+1. Open `demos/requirements-exchange/sites/1.0-original/index.html` in a browser (in VS Code's
+   Explorer, *Reveal in File Explorer* or *Reveal in Finder*, then open the file). This is the site
+   before the handover: the requirements and nothing of the architecture.
+2. Open `demos/requirements-exchange/sites/1.0/index.html` beside it. The same requirements now list
+   the elements that satisfy them under *satisfied by*. `SWR-THP-003` lists
+   `RUN-efdf02c5-4362-423f-84dc-9c5bfe221655`, the runnable `EvaluateThermalProtection`.
+3. Scroll to *Architecture requirements (SWCraft)*: the architect's own three requirements, each with
+   what it derives from and the elements that satisfy it.
+4. Click an element under *satisfied by*. The browser asks to open VS Code, VS Code asks once more,
+   and the element's file opens in the project that is open there.
 
-- each of the team's requirements lists the elements that satisfy it under *satisfied by* —
-  `SWR-THP-003` lists `PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b`, the port `pPermittedBrakeAction`;
-- the section *Architecture requirements (SWCraft)* lists the architect's own requirements, the six
-  decisions no requirement of the team's asks for (the decomposition of the safety goal, the
-  execution context, the temperature range, …), each with what it derives from and the elements
-  that satisfy it — the ones that satisfy no requirement of the team's are listed only here;
-- a click on an element under *satisfied by* opens its YAML file in VS Code, in the project open there — the unpacked
-  kit, or the repository. The link is a `vscode://` address that SWCraft's extension answers: the
-  browser asks to open VS Code, and VS Code asks once before handing the link to the extension. It
-  needs VS Code with SWCraft's extension installed, and no network.
+The ready-made sites show exactly the links of this walkthrough: the saved proposals and the four
+decisions of step 2. If you decided otherwise, your own build of the site shows your links.
 
 ### To build it yourself
 
-Optional: this runs the requirements team's tool, not the project's. It needs **Python 3.11 or
-later** and **`pip` access to PyPI** on the presenter's machine; the project itself still installs
-nothing. Once, in a folder outside the project:
+Optional. This runs the authors' tool, not the project's. It needs **Python 3.11 or later** and
+**`pip` access to PyPI**; the project itself installs nothing. Once, with `<venv>` a folder outside
+the project:
 
 ```text
 python3.11 -m venv <venv>
 <venv>/bin/pip install -r demos/requirements-exchange/team/requirements.txt
 ```
 
-(On Windows, `py -3.11 -m venv <venv>`, and `<venv>\Scripts\pip`, `<venv>\Scripts\sphinx-build`.)
+(On Windows, `py -3.11 -m venv <venv>`, then `<venv>\Scripts\pip` and `<venv>\Scripts\sphinx-build`.)
 
-**The handover.** Copy `dist/needs.json` to `demos/requirements-exchange/team/swcraft/needs.json` — in
-the Explorer, or in a terminal:
+Hand the architecture over, then build the site of delivery 1.0 into a folder `<out>` outside the
+project:
 
 ```text
 mkdir -p demos/requirements-exchange/team/swcraft
 cp dist/needs.json demos/requirements-exchange/team/swcraft/needs.json
-```
-
-(In a Command Prompt: `mkdir demos\requirements-exchange\team\swcraft` and `copy dist\needs.json
-demos\requirements-exchange\team\swcraft\needs.json`.)
-
-How the file travels to a real team is the architect's choice; the folder is git-ignored. Then build
-the team's site of delivery 1.0 into a folder `<out>` outside the project:
-
-```text
 <venv>/bin/sphinx-build -W -c demos/requirements-exchange/team -D version=1.0 -b html demos/requirements-exchange/team/delivery-1.0 <out>
 ```
 
-It prints no warning (`-W` would turn one into a failure). `<out>/index.html` shows the presenter's
-own links. Without `demos/requirements-exchange/team/swcraft/needs.json` the team's `conf.py` leaves
-the architecture out: that is how the team built its deliveries.
+(In PowerShell, `mkdir` without `-p`.)
+
+Open `<out>/index.html`. The folder `team/swcraft/` is ignored by git. How the file travels to real
+authors is the architect's choice.
 
 ## 5. Delivery 1.1
 
-The team raises `SWR-THP-003`'s derating threshold from 600 to 650 °C (`rev` 2) and drops
-`SWR-BRK-011`, *Pedal feel*, one of the distractors.
+The authors raise the threshold of `SWR-THP-003` from 600 to 650 °C, and they drop `SWR-BRK-011`, the
+brake lights.
 
-**In VS Code:** *Model → Import Requirements* again; choose
-`demos/requirements-exchange/deliveries/1.1/needs.json`, the mapping
-`demos/requirements-exchange/team.needs-mapping.yaml` marked *last used*, and keep `1.1` in the
-version box. The report:
+### Import it
 
-```text
-Requirements import: baseline 1.1 (from the file)
-Mapping: demos/requirements-exchange/team.needs-mapping.yaml
-Not imported: 2 needs of a type the mapping ignores (test)
-Dry run: nothing was written.
-Summary: 0 added, 1 changed, 1 removed, 0 stubs created, 48 source updates
-```
+**In VS Code:**
 
-and under it the sections *Changed* (`SWR-THP-003 v1 → v2 (description, baseline, revision)`, with
-`text: numbers 600 → 650`), *Removed* (`SWR-BRK-011 (was v1; absent from this delivery)`), *Source
-information updated* (the 48 requirements whose `baseline` moves to `1.1`) and *Links now needing
-confirmation*:
+1. Press *Model → Import Requirements* and choose
+   `demos/requirements-exchange/deliveries/1.1/needs.json`. This time SWCraft asks nothing. The tab
+   says *0 new, 1 changed, 1 removed*.
+2. Press **Show changes**. The report names both requirements and the link that must be confirmed:
 
-```text
-SWC 'BrakeThermalProtection' (port 'pPermittedBrakeAction') satisfies 'SWR-THP-003@1'
-```
+   ```text
+   Changed:
+     SWR-THP-003 v1 → v2 (description, baseline, delivered.rev)
+       text: numbers 600 → 650
 
-Press **Write**.
+   Removed:
+     SWR-BRK-011 (was v1; absent from this delivery)
+   ```
+
+   ```text
+   Links now needing confirmation:
+     SWC 'BrakeThermalProtection' (runnable 'EvaluateThermalProtection') satisfies 'SWR-THP-003@1'
+   ```
+
+3. Press **Import**. The tab says *52 requirements imported*.
 
 **On the command line:**
 
 ```text
-swcraft import requirements --source demos/requirements-exchange/deliveries/1.1/needs.json --mapping demos/requirements-exchange/team.needs-mapping.yaml --project swcraft.yaml --dry-run
-swcraft import requirements --source demos/requirements-exchange/deliveries/1.1/needs.json --mapping demos/requirements-exchange/team.needs-mapping.yaml --project swcraft.yaml
+swcraft import requirements --source demos/requirements-exchange/deliveries/1.1/needs.json --project swcraft.yaml --dry-run
+swcraft import requirements --source demos/requirements-exchange/deliveries/1.1/needs.json --project swcraft.yaml
 ```
-
-`swcraft check-model` prints **12 warnings**: one distractor fewer, and one link to confirm more —
 
 ```text
-WARNING: SWC 'BrakeThermalProtection' (port 'pPermittedBrakeAction') satisfies 'SWR-THP-003@1', but requirement 'SWR-THP-003' is at version 2: confirm the link against version 2 and write 'SWR-THP-003@2'.
+Summary: 0 added, 1 changed, 1 removed, 0 stubs created, 51 source updates
 ```
 
-Then **Model → Build** (step 3), so that `dist/needs.json` names delivery `1.1`: the team's site is
-built from that file, and one built before this Build shows the state before the import.
+`swcraft check-model --project swcraft.yaml` prints **6 warnings** again: the one for `SWR-BRK-011` is
+gone, and a new one asks to confirm the changed link:
 
-**The team's site of delivery 1.1:** open `demos/requirements-exchange/sites/1.1-unconfirmed/index.html`,
-prepared from the needs file beside it, `demos/requirements-exchange/sites/1.1-unconfirmed.needs.json`. `SWR-THP-003` now lists
-the port under *satisfied by (unconfirmed)*: the architecture's `dist/needs.json` puts the link under
-`satisfies_unconfirmed` and names `current_version` `1.1`. `SWR-BRK-011` is in neither file. To build
-it yourself, copy the new `dist/needs.json` over the team's (step 4) and run
+```text
+WARNING: SWC 'BrakeThermalProtection' (runnable 'EvaluateThermalProtection') satisfies 'SWR-THP-003@1', but requirement 'SWR-THP-003' is at version 2: confirm the link against version 2 and write 'SWR-THP-003@2'.
+```
+
+The authors see the same. Open `demos/requirements-exchange/sites/1.1-unconfirmed/index.html`:
+`SWR-THP-003` lists the runnable under *satisfied by (unconfirmed)*, and `SWR-BRK-011` is gone.
+
+### Confirm the link
+
+**In VS Code:**
+
+1. Press *Model → Link Requirements*. The tab says *55 requirements in 6 documents*, *53 approved*, *2
+   need your decision*. One of the two is `REQ_BTP_TEMPERATURE_RANGE` again.
+2. Press **Decide 1** beside *SRS Thermal Protection*. The tab shows `SWR-THP-003` with its new text and
+   *Changed since it was linked to BrakeThermalProtection.EvaluateThermalProtection.*
+3. The runnable is still the right one: click candidate 1, *Linked at version 1; approving it again
+   moves the link to version 2.*
+4. Press **Write 1 approved to the model…**. The preview says *1 link for 1 element* and *Already in the
+   model: 48*. Press **Write**.
+
+**On the command line:** once the link is approved in the tab, `swcraft links apply` writes it as in
+step 2:
+
+```text
+Summary: 0 written, 1 confirmed, 0 rejected, 48 already done, 0 stale, 0 not written, 0 undecided; 1 files
+```
+
+`swcraft check-model --project swcraft.yaml` prints **5 warnings**: the 4 by design and the one for
+`SWR-GEN-001`.
+
+`swcraft links view --project swcraft.yaml` now ends with three problems. They are expected: the saved
+files still speak of a requirement that was dropped or changed since.
+
+```text
+Problems: 3
+- requirement-links/srs-brake-control-5e255eb9.approvals.json: 'SWR-BRK-011' is not a requirement of this document any more
+- requirement-links/srs-brake-control-5e255eb9.proposals.json: 'SWR-BRK-011' is not a requirement of this document any more
+- requirement-links/srs-thermal-protection-c55cfeb4.proposals.json: 'SWR-THP-003' changed since it was proposed
+```
+
+### Build and look again
+
+Press *Model → Build* and open `demos/requirements-exchange/sites/1.1-confirmed/index.html`.
+`SWR-THP-003` lists the runnable under *satisfied by* again: confirmed on both sides.
+
+To build this site yourself, copy the new `dist/needs.json` over the authors' copy, as in step 4, and
+run:
 
 ```text
 <venv>/bin/sphinx-build -W -c demos/requirements-exchange/team -D version=1.1 -b html demos/requirements-exchange/team/delivery-1.1 <out>
 ```
 
-**Confirm the link.**
-
-- **In VS Code:** the **Problems** panel's quick fix on the warning, *Confirm link to SWR-THP-003
-  (version 2)*, writes `SWR-THP-003@2` in the file. Or, through the search: *Experiments → Trace
-  Links → Review*, every document and *No document* ticked, Enter. The Build removed the proposals
-  file, so this searches again (or **New Search…**). Under `SWR-THP-003` the link awaiting
-  confirmation has a checkbox: read the new text, tick it, then **Apply…** → **Write**. Leave the
-  stale case's three links to `REQ_BTP_TEMPERATURE_RANGE`, which await confirmation too, unticked:
-  they are part of the 4 warnings by design.
-- **On the command line:** the search with `--labelling '[]'`; in the proposals file, under
-  `SWR-THP-003`'s `"linked"`, set the entry with `"confirmed": false` to `"decision": "confirm"`; the
-  dry run and the applied run — *0 written, 1 confirmed* in 1 file.
-
-`swcraft check-model` prints **11 warnings**: the 4 by design and the 7 distractors left. **Model →
-Build** again; the site `demos/requirements-exchange/sites/1.1-confirmed/index.html` (from
-`demos/requirements-exchange/sites/1.1-confirmed.needs.json`) shows `SWR-THP-003` with the port under *satisfied by*, confirmed
-on both sides. To build it yourself: copy and build the site of delivery 1.1 again, as above.
-
 ## 6. Start over
-
-**From git**, in the repository:
-
-```text
-git restore --source=HEAD --staged --worktree -- model .vscode/settings.json
-git clean -f -- model/requirements trace-decisions.yaml
-rm -rf demos/requirements-exchange/team/swcraft
-swcraft clean-outputs --project swcraft.yaml
-```
-
-The import rewrites `swcraft.requirementsImport.mapping` in the tracked `.vscode/settings.json`, so
-the first line restores it too. `demos/requirements-exchange/team/swcraft/` is git-ignored, so `git clean -f` leaves it; the
-third line removes it. `clean-outputs` empties the generated outputs, the copy of the prepared links
-with them; `prepared-links.json` and the ready-made sites are never changed by the walkthrough. The
-virtual environment and `<out>` are outside the project; delete them when you no longer need them.
 
 **From the kit:** unpack the zip into a new, empty folder.
 
+**From git**, in the repository, in a POSIX shell (on Windows, Git Bash):
+
+```text
+git restore --source=HEAD --staged --worktree -- model swcraft.yaml
+git clean -f -- model/requirements
+rm -rf requirement-links demos/requirements-exchange/team/swcraft
+swcraft clean-outputs --project swcraft.yaml
+```
+
+The first two lines discard every change under `model/` and in `swcraft.yaml`. The third removes the
+two folders git ignores: with old approvals in `requirement-links/`, the next walk would not start
+from the beginning. `<venv>` and `<out>` are outside the project; delete them when you no longer need
+them.
+
 ## What this does not show
 
-- The bands are not probabilities. A *strong* element has strong evidence; it is not likely to be
-  right because of its colour.
-- The data is synthetic: the team, its requirements and their texts. The answer key is this
-  walkthrough's script, not a measure of the search, and the prepared links are that script.
-- The ready-made sites show the answer key's links, not the presenter's: they were prepared from the
-  state the steps reach when they follow the key.
-- The team's site is measured with Sphinx-Needs 9.2.0 and Sphinx 9.0.4 only, the versions
-  `demos/requirements-exchange/team/requirements.txt` pins.
-- The link on the team's site opens the element's file in the project open in VS Code, so it shows
-  the presenter's copy, while the ready-made site shows the answer key's links. With VS Code open on
-  another folder, the link goes to what is open there. In a window with no SWCraft project it opens
-  nothing and shows one notification, *SWCraft: a model link was not opened — no SWCraft project is
-  open in this window.* In another SWCraft project it opens that project's file of the same name, if
-  the project has one — the link names a file of the model, not a project — and otherwise opens
-  nothing and leaves one line in the **SWCraft** output channel. Without VS Code and SWCraft's
-  extension it opens nothing at all.
-- Building the team's site yourself needs Python 3.11 or later and `pip` access to PyPI; without
-  them, the ready-made sites still open, and every other step runs.
+- **How good an AI's proposals are on your requirements.** These texts were written for this model. SWCraft
+  cannot tell whether a proposal is right: read each one before you approve it.
+- **Whether your requirements may be sent to an AI.** With a live assistant, the texts of the
+  requirements and the names and descriptions of the elements go to the provider of its model. Here
+  they are synthetic; for your own, your company decides.
+- **Other versions of the authors' tools.** The site is built with Sphinx-Needs 9.2.0 and Sphinx 9.0.4,
+  the versions `demos/requirements-exchange/team/requirements.txt` pins.
+- **Your copy, when a link on the site is clicked elsewhere.** The link names a file of the model, not
+  a project, and VS Code opens it in the project that is open there. In a window with no SWCraft
+  project it opens nothing and shows one notification, *SWCraft: a model link was not opened — no
+  SWCraft project is open in this window.* In another SWCraft project it opens that project's file of
+  the same name, if the project has one, and otherwise opens nothing and leaves one line in the
+  **SWCraft** output channel. Without VS Code and SWCraft's extension it opens nothing at all.

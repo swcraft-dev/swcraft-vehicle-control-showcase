@@ -1,7 +1,13 @@
 id: REQ_BTP_DIAGNOSTICS
 title: Record thermal protection events
-description: The diagnostics record every thermal protection event and store a snapshot in non-volatile memory.
-req_type: spec
+description: The diagnostics shall record every thermal protection event and shall store a snapshot in non-volatile memory.
+req_type: req
 version: 1
-source: architecture
+source: external
+baseline: "0.9"
+revision: "1"
 asil: A
+delivered:
+  status: approved
+  type: swreq
+import_source: Vehicle control software requirements (synthetic)

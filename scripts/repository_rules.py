@@ -1,7 +1,7 @@
 """What the kit builder and the two generators agree on: the pin's parser and the names no output holds.
 
 A leaf: stdlib only, and it imports none of the repository's scripts. The kit builder
-(``scripts/build_colleague_kit.py``, which the CI runner runs with no SWCraft and which
+(``scripts/build_colleague_kit.py``, which needs no SWCraft and which
 re-exports :func:`parse_toolchain_version` for the verify workflow), the shared pin check
 (``scripts/pinned_swcraft.py``) and the two generators import it, so none of them depends on
 another's job. Maintainer tooling, not a kit member.

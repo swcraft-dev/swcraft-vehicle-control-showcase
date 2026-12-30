@@ -2,7 +2,7 @@
 marp: true
 title: "Architecture as Code in the Sphinx-Needs world"
 author: "Konstantin Tarandevich"
-description: "How SWCraft reads Sphinx-Needs requirements, enriches them with architectural decisions and links to model elements without changing them, and carries them into AUTOSAR and to testing"
+description: "How SWCraft reads Sphinx-Needs requirements, links them to model elements without changing them, and carries them into AUTOSAR and to testing"
 paginate: true
 theme: default
 ---
@@ -29,36 +29,49 @@ section.compact {
 section.compact h1 {
   font-size: 1.5em;
 }
+
+section.tall {
+  padding: 34px 70px 36px;
+}
+
+section img.shot {
+  display: block;
+  box-sizing: border-box;
+  margin: 6px auto 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
 </style>
 
 <!-- _class: vcenter -->
 
 # Architecture as Code in the Sphinx-Needs world
 
-## Enrich, never change
+## Links added, requirements never changed
 
-Konstantin Tarandevich · November 2026
+Konstantin Tarandevich · December 2026
 
 ---
 
 # Requirements are code — the chain stops there
 
 ```rst
-.. swreq:: Permitted action under fade
+.. swreq:: Reduction of the permitted brake action
    :id: SWR-THP-003
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   When the brake temperature exceeds 600 degC the permitted brake action shall be reduced.
+   When the brake temperature exceeds 600 degC, the thermal
+   protection shall reduce the permitted brake action.
 ```
 
 - Sphinx-Needs: requirements as text in Git, reviewed like code
-- The build turns them into a site and a `needs.json`
-- What the requirements site cannot show: **where and how** each requirement is realised
-- The architecture lives elsewhere, and the link is kept by hand, if at all
+- Sphinx builds them into a site and a `needs.json`
+- The site alone cannot show **which part of the software** fulfils them
 
-**Requirements as code already exist; the architecture is the missing link.**
+**Requirements reach the software through the architecture.
+Without that link, the trace stops here.**
 
 ---
 
@@ -66,7 +79,7 @@ Konstantin Tarandevich · November 2026
 
 # SWCraft bridges requirements to AUTOSAR
 
-<svg viewBox="0 0 1140 290" width="1140" height="290" role="img" style="display:block;margin:6px auto 4px;font-family:inherit" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 -2 1140 302" width="1140" height="302" role="img" style="display:block;margin:6px auto 4px;font-family:inherit" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="rx-arrow-bridge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker></defs>
 <rect x="100" y="0" width="320" height="180" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="260" y="32" font-size="19" text-anchor="middle" font-weight="bold" fill="#1f2328">Sphinx-Needs project</text>
@@ -80,7 +93,7 @@ Konstantin Tarandevich · November 2026
 <text x="644" y="80" font-size="17" text-anchor="start" font-weight="normal" fill="#1f2328">components · ports · runnables</text>
 <text x="644" y="106" font-size="17" text-anchor="start" font-weight="normal" fill="#1f2328">tasks · interfaces</text>
 <text x="644" y="134" font-size="15" text-anchor="start" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">satisfies: [SWR-THP-003@1]</text>
-<text x="644" y="162" font-size="15" text-anchor="start" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">check-model · validate · build</text>
+<text x="644" y="162" font-size="15" text-anchor="start" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">check-model · validate · generate</text>
 <path d="M422,94 H616" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-bridge)"/>
 <text x="520" y="84" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">needs.json</text>
 <path d="M618,140 H424" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-bridge)"/>
@@ -97,121 +110,135 @@ Konstantin Tarandevich · November 2026
 </svg>
 
 - **In:** a delivery's `needs.json`, imported into the model as versioned requirements
-- **Out to AUTOSAR:** the same model generates ARXML, schema-checked
-- **Out to testing:** test tables (components with their runnables, tasks with their entries) as CSV files testers review
-- **Back to the requirements:** the architecture and its links, as a `needs.json` the site loads
+- **Out to AUTOSAR:** the same model generates ARXML; `swcraft validate` checks it
+- **Out to testing:** test tables of components and tasks, as CSV files testers review
+- **Back to the requirements:** the elements and their links, as a `needs.json` the site loads
 
 **SWCraft is the bridge from software requirements to AUTOSAR in the V-model.**
 
 ---
 
-<!-- _class: compact -->
+<!-- _class: compact tall -->
 
-# One block in your conf.py
-
-```python
-# --- SWCraft's architecture: the need types, fields and link types its needs.json uses ---
-needs_types = [ ..., {"directive": "arch_element", "title": "Architecture element", ...} ]
-needs_links = {
-    "satisfies": {"outgoing": "satisfies", "incoming": "satisfied by", ...},
-    "satisfies_unconfirmed": {"incoming": "satisfied by (unconfirmed)", ...},
-    ...
-}
-needs_external_needs = [{"json_path": "swcraft/needs.json", "target_url": ".../{{need.swcraft_path}}", ...}]
-# --- end of SWCraft's declarations ---
-```
-
-- SWCraft **reads** your `needs.json`; a mapping file translates your vocabulary once
-- SWCraft **writes** its own `needs.json`; your Sphinx-Needs build loads it as external needs
-- No tool changes: Sphinx, Sphinx-Needs and Git stay; nothing is installed in your pipeline
-
-**SWCraft joins your chain as it is.**
-
----
-
-<!-- _class: compact -->
-
-# Requirements stay as written
+# Sphinx-Needs lets each project choose its own names
 
 ```yaml
-id: SWR-THP-003
-title: Permitted action under fade
-description: When the brake temperature exceeds 600 degC the permitted brake action
-  shall be reduced.
-version: 1
-source: external        # the authors': a re-import overwrites it
-document: SRS Thermal Protection
-baseline: '1.0'         # the delivery
-revision: '1'           # the authors' revision
+# swcraft.yaml: your answers, saved by the import
+types:
+  sgoal: requirement
+  swreq: requirement
+  test: not imported
+asil:
+  safety: {}            # the field that holds the ASIL
+parent: [parent]
+document: [document]
+status:
+  status:
+    approved: kept
+context: [rev]          # kept with each requirement
 ```
 
-- Requirements arrive **as delivered**, each with its delivery and its revision
-- Texts, statuses and versions stay the authors': the next delivery overwrites them
-- The architect's work lives beside them: architecture requirements, and the elements' links
+- Each project can define its own types and fields; in SWCraft the names are fixed
+- So the first import asks once, in a **form**: `swreq` is a requirement, `safety` holds the ASIL
+- The answers stay in `swcraft.yaml`; the next delivery asks only about what is new
 
-**The architect never changes a requirement, only enriches it.**
+**You keep your names; SWCraft learns them once.**
 
 ---
 
 <!-- _class: compact -->
 
-# Enrichment 1: architectural decisions
-
-```text
-Safety goal: Prevent brake fade from thermal overload   REQ_BTP_SAFETY_GOAL
-status: approved   safety: D   rev: 4
-satisfied by: COMP-c4e31d04-65a5-4d23-b670-b1c01c2c299e
-derives:      REQ_BTP_DECOMP_MAIN, REQ_BTP_DECOMP_MONITOR
-```
-
-- The safety goal is a requirement of the Sphinx-Needs project, ASIL D
-- The architect decomposes it into two architecture requirements, each ASIL B(D)
-- In the model: `source: architecture`, `derived_from: [REQ_BTP_SAFETY_GOAL@1]`
-- On the requirements site: "derives" under the goal, "satisfied by" the composition `Chassis`
-
-**The architect's decisions appear where the requirements are read.**
-
----
-
-<!-- _class: compact -->
-
-# Enrichment 2: links to model elements
+# The architect never changes a requirement, only adds links
 
 ```yaml
-- name: pPermittedBrakeAction
+# requirements/SWR-THP-003.yaml: from the authors
+description: When the brake temperature exceeds 600 degC, the thermal
+  protection shall reduce the permitted brake action.
+version: 1  # goes up when the text changes
+
+# swc/application/BrakeThermalProtection.yaml: from the architect
+- name: EvaluateThermalProtection
   satisfies:
-  - REQ_SHOWCASE_FEATURE_001@1
   - SWR-THP-003@1
-  uuid: ac1bf963-3af8-4e4a-88e1-b343f9f09c0b
-  direction: provide
-  interface: IPermittedBrakeAction
 ```
 
-- In the model, the port lists the requirement, at its version, under `satisfies`
-- The trace link search proposes candidates; the architect decides
-- The build writes each linked element into `needs.json`, with its YAML file
-- On the requirements site: "satisfied by: PORT-ac1bf963-3af8-4e4a-88e1-b343f9f09c0b"
+- The requirement stays as its authors wrote it
+- The architect writes the link into the component, never into the requirement
+- If a requirement has to change, its authors change it in the next delivery
 
-**Every requirement shows the element that realises it, one click from its file.**
+**Requirements keep one source of truth: their authors.**
+
+---
+
+<!-- _class: compact tall -->
+
+# The AI proposes links, for a whole document
+
+<img class="shot" src="requirements-exchange-presentation/propose.png" width="1060" alt="VS Code with the Link Requirements tab, document SRS Thermal Protection: six requirements the AI proposes for the runnable EvaluateThermalProtection, the first two in view, and the button Approve 6 links">
+
+- You ask once per document; the AI answers for **every requirement** in it
+
+**The AI proposes; nothing is in the model yet.**
+
+---
+
+<!-- _class: compact tall -->
+
+# The person decides
+
+<img class="shot" src="requirements-exchange-presentation/decide.png" width="800" alt="VS Code with the Link Requirements tab, document SRS Driver Information: the unclear requirement SWR-DRV-005 with its text and the three runnables the AI offers, a reason under each">
+
+- Here three components add to the delay; the person picks the display, where the limit must hold
+
+**The AI leaves open what a text does not settle; the person decides.**
 
 ---
 
 <!-- _class: compact -->
 
-# Links stay live
+# Only approved links are written into the model
 
-```text
-Summary: 0 added, 1 changed, 1 removed, 0 stubs created, 48 source updates
-Links now needing confirmation:
-SWC 'BrakeThermalProtection' (port 'pPermittedBrakeAction') satisfies 'SWR-THP-003@1'
+```yaml
+- name: EvaluateThermalProtection
+  # ...
+  satisfies:
+  # ...
+  - SWR-THP-001@1
+  - SWR-THP-003@1
+  # ...
 ```
 
-- Delivery 1.1 raises SWR-THP-003's threshold from 600 to 650 °C
-- The requirements site shows "satisfied by (unconfirmed)" until the architect has looked
-- The architect reads the new text and confirms: `SWR-THP-003@2`, confirmed on both sides
-- `swcraft check-model` names every link to confirm and every requirement nothing satisfies
+- First a preview lists every link; nothing is written until you press **Write**
+- Then each element gets its `satisfies` lines, and nothing else changes
+- `SWR-THP-003@1` names the requirement **at the version** the person approved
+- On the requirements site, the requirement then says what satisfies it
 
-**A changed requirement never keeps a silent link.**
+**An AI proposal becomes a link only after a person approves it.**
+
+---
+
+<!-- _class: compact tall -->
+
+# A requirement changes: SWCraft asks to check its links
+
+<img class="shot" src="requirements-exchange-presentation/changed.png" width="798" alt="VS Code with the Link Requirements tab, document SRS Thermal Protection: SWR-THP-003 with its new text, 650 degC, changed since it was linked to BrakeThermalProtection.EvaluateThermalProtection, and that runnable as candidate 1">
+
+- The authors raise the threshold from 600 to 650 degC; the component may still be built for 600
+- The architect checks it and confirms the link, or corrects it in the model
+
+**When a requirement's text changes, SWCraft asks about every link to it.**
+
+---
+
+<!-- _class: compact tall -->
+
+# One page shows where the chain breaks
+
+<img class="shot" src="requirements-exchange-presentation/traceability.png" width="693" alt="VS Code with the Traceability tab, Not linked pressed: 54 of 56 requirements are linked to the architecture; 53 linked, 1 to confirm again, 2 not linked; below, the bands from the documents to the components, an unlinked one in red">
+
+- One click shows the requirements that are not linked yet
+
+**What is not linked yet is in plain sight.**
 
 ---
 
@@ -219,31 +246,35 @@ SWC 'BrakeThermalProtection' (port 'pPermittedBrakeAction') satisfies 'SWR-THP-0
 
 # One chain, three roles
 
-<svg viewBox="0 0 1140 190" width="1140" height="190" role="img" style="display:block;margin:6px auto 4px;font-family:inherit" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1140 440" width="1140" height="440" role="img" style="display:block;margin:10px auto 10px;font-family:inherit" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="rx-arrow-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker></defs>
-<rect x="20" y="10" width="240" height="56" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="140.0" y="45" font-size="19" text-anchor="middle" font-weight="bold" fill="#1f2328">requirement authors</text>
-<rect x="450" y="10" width="200" height="56" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="550.0" y="45" font-size="19" text-anchor="middle" font-weight="bold" fill="#1f2328">architects</text>
-<rect x="880" y="10" width="240" height="56" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="1000.0" y="45" font-size="19" text-anchor="middle" font-weight="bold" fill="#1f2328">AUTOSAR tools</text>
-<rect x="880" y="100" width="240" height="56" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="1000.0" y="135" font-size="19" text-anchor="middle" font-weight="bold" fill="#1f2328">testers</text>
-<path d="M260,38 H446" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
-<text x="353" y="28" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">needs.json</text>
-<path d="M650,38 H876" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
-<text x="763" y="28" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">ARXML</text>
-<path d="M600,66 V128 H876" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
-<text x="740" y="118" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2328">test tables</text>
-<path d="M500,66 V178 H140 V70" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
-<text x="320" y="168" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">needs.json: coverage</text>
+<rect x="5" y="115" width="272" height="210" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="141" y="195.5" font-size="22" text-anchor="middle" font-weight="bold" fill="#1f2328">requirement authors</text>
+<text x="141" y="229.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">see on their own site</text>
+<text x="141" y="254.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">which requirements are linked</text>
+<rect x="461" y="25" width="300" height="390" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="611" y="195.5" font-size="22" text-anchor="middle" font-weight="bold" fill="#1f2328">architects</text>
+<text x="611" y="229.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">link requirements to components,</text>
+<text x="611" y="254.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">see what is not linked yet</text>
+<rect x="861" y="25" width="274" height="170" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="998" y="85.5" font-size="22" text-anchor="middle" font-weight="bold" fill="#1f2328">AUTOSAR tools</text>
+<text x="998" y="119.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">read the architecture</text>
+<text x="998" y="144.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">as ARXML</text>
+<rect x="861" y="245" width="274" height="170" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="998" y="305.5" font-size="22" text-anchor="middle" font-weight="bold" fill="#1f2328">testers</text>
+<text x="998" y="339.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">get tables of what runs where,</text>
+<text x="998" y="364.5" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2328">and how often</text>
+<path d="M277,185 H457" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
+<text x="369" y="173" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">needs.json</text>
+<path d="M461,267 H281" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
+<text x="369" y="255" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">needs.json: links</text>
+<path d="M761,110 H857" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
+<text x="811" y="98" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2328" font-family="SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace">ARXML</text>
+<path d="M761,330 H857" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-chain)"/>
+<text x="811" y="318" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2328">test tables</text>
 </svg>
 
-- **Requirement authors:** coverage and the links awaiting confirmation, on their site
-- **Architects:** the requirements, versioned, in the model; every change and every open link named
-- **Testers:** what runs where and how often; a reviewed row turns `stale` on change
-
-**One docs-as-code chain: requirements, architecture and tests, linked and kept live.**
+**One chain, from the requirements to AUTOSAR and to the testers.**
 
 ---
 
@@ -253,32 +284,35 @@ SWC 'BrakeThermalProtection' (port 'pPermittedBrakeAction') satisfies 'SWR-THP-0
 
 <svg viewBox="0 0 1140 52" width="1140" height="52" role="img" style="display:block;margin:10px auto 18px;font-family:inherit" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="rx-arrow-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker></defs>
-<rect x="34" y="4" width="124" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="96" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">import 1.0</text>
-<path d="M162,26 H188" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
-<rect x="192" y="4" width="218" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="300" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">2 links by hand, 1 ✕</text>
-<path d="M414,26 H440" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
-<rect x="444" y="4" width="162" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="524" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">prepared links</text>
-<path d="M610,26 H636" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
-<rect x="640" y="4" width="77" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="678" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">build</text>
-<path d="M720,26 H746" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
-<rect x="750" y="4" width="68" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="784" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">site</text>
-<path d="M822,26 H848" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
-<rect x="852" y="4" width="124" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="914" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">import 1.1</text>
-<path d="M980,26 H1006" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
-<rect x="1010" y="4" width="96" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-<text x="1058" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">confirm</text>
+<rect x="55" y="4" width="124" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="117" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">import 1.0</text>
+<path d="M183,26 H209" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="213" y="4" width="128" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="277" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">AI proposes</text>
+<path d="M345,26 H371" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="375" y="4" width="98" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="424" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">approve</text>
+<path d="M477,26 H503" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="507" y="4" width="76" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="545" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">write</text>
+<path d="M587,26 H613" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="617" y="4" width="77" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="655" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">build</text>
+<path d="M698,26 H724" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="728" y="4" width="68" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="762" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">site</text>
+<path d="M800,26 H826" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="830" y="4" width="124" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="892" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">import 1.1</text>
+<path d="M958,26 H984" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#rx-arrow-flow)"/>
+<rect x="988" y="4" width="96" height="44" rx="22" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="1036" y="32" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2328">confirm</text>
 </svg>
 
 - **The Vehicle Control showcase**: a synthetic model and requirements
-- **Delivery 1.0:** 50 requirements, 46 of them software requirements, 8 of those distractors
-- **After linking:** 38 linked, 12 warnings: 4 by design, 8 distractors
-- Runs in VS Code and on the command line; the requirements sites come ready-made
+- The AI's proposals come **saved**: you can walk it without an AI assistant
+- The requirements sites come ready-made, before and after the links
+- On GitHub: `swcraft-dev/swcraft-vehicle-control-showcase`
 
-**One page is the script; the kit carries everything it needs.**
+**The walkthrough page leads you through it, step by step.**
 

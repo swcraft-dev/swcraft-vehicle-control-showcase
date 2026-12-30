@@ -1,6 +1,4 @@
 {
-  "swcraft.experiments.trace.config": "experiments/trace.yaml",
-  "swcraft.requirementsImport.mapping": "demos/requirements-exchange/team.needs-mapping.yaml",
   "swcraft.testTables.annotations": "demos/test-tables/annotations",
   "xml.validation.filters": [
     {
@@ -17,7 +15,6 @@
     "views/**",
     "demos/requirements-exchange/deliveries/**",
     "demos/requirements-exchange/team/delivery-*/**",
-    "demos/requirements-exchange/prepared-links.json",
     "demos/requirements-exchange/sites/**",
     "demos/test-tables/annotations/**"
   ],

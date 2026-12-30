@@ -1,12 +1,17 @@
 """The work repository's gate ``.gitea/workflows/verify.yml``, pinned.
 
 It asserts what the guarantee *a green run means the suite and the kit build pass, in the checkout
-and in the public tree, and nothing left the runner* rests on: the triggers, the single job
-``linux`` (the name SWCraft's publish step looks for, with the file name), the suite before the
-build, the pinned SWCraft version read from ``swcraft.yaml`` rather than written here, ``--tagged``
-only on a tag ref, the public-tree step reading ``public-paths.txt`` and running the suite there in
-a repository whose one commit carries an explicit identity, and the absence of anything that
-publishes: no secret, no ``sftp``/``ssh``, no address, no upload or release step.
+and in the public tree, with the pinned SWCraft, and nothing left the runner* rests on: the
+triggers, the single job ``linux`` (the name SWCraft's publish step looks for, with the file name),
+the pinned SWCraft version read from ``swcraft.yaml`` rather than written here and installed before
+the suite into the one root its ``bin`` output names, both suite runs under
+``SHOWCASE_REQUIRE_SWCRAFT=1`` with the SWCraft directory appended to ``PATH`` (so the bare
+``python`` stays the runner's) and with ``--no-skips`` (the public tree's allowing this file's own
+skips alone), the suite before the build, ``--tagged`` only on a tag ref, the public-tree step reading
+``public-paths.txt`` and running the suite there in a repository whose one commit carries an
+explicit identity, and the absence of anything that publishes: no secret, no ``sftp``/``ssh``, no
+address, no upload or release step. The install script's own behaviour (the checksum, the cache)
+is ``test_install_pinned_swcraft.py``'s.
 
 Each check is a function over the workflow's text returning its problems, so the negative cases
 run on in-memory variants of the real file.
@@ -39,9 +44,20 @@ ABSENT = ".gitea/ is closed and absent from the public tree: there is no workflo
 
 TESTS_STEP = "tests"
 PIN_STEP = "read the pin"
+INSTALL_STEP = "install the pinned SWCraft"
 BUILD_STEP = "build the colleague kit"
 PUBLIC_TREE_STEP = "the public tree, tests and the kit build"
-SUITE = "python -m unittest discover -s tests -v"
+#: The suite with the SWCraft directory appended to ``PATH``: in the checkout no skip passes, in the
+#: public tree only this file's, which skips there by design.
+SUITE = 'PATH="$PATH:$SWCRAFT_BIN" python tests/run_suite.py'
+CHECKOUT_SUITE = f"{SUITE} --no-skips"
+PUBLIC_SUITE = f"{CHECKOUT_SUITE} --allow-skip test_verify_workflow."
+REQUIRE_ENV = 'SHOWCASE_REQUIRE_SWCRAFT: "1"'
+BIN_ENV = "SWCRAFT_BIN: ${{ steps.swcraft.outputs.bin }}"
+INSTALL = 'python scripts/install_pinned_swcraft.py --swcraft-version "$SWCRAFT_VERSION"'
+#: The install step's root, given to the script and named again by its ``bin`` output.
+ROOT_ARG = '--root "$root"'
+BIN_OUTPUT = 'echo "bin=$root/installation/current/bin" >> "$GITHUB_OUTPUT"'
 BUILD = 'python scripts/build_colleague_kit.py "${kit_args[@]}"'
 #: The tag condition, as the build steps' environment carries it, and the one line that may
 #: add ``--tagged`` -- under it.
@@ -103,17 +119,13 @@ def check_single_job(text: str) -> list[str]:
 
 def check_order(text: str) -> list[str]:
     names = step_names(text)
-    order = [TESTS_STEP, PIN_STEP, BUILD_STEP, PUBLIC_TREE_STEP]
+    order = [PIN_STEP, INSTALL_STEP, TESTS_STEP, BUILD_STEP, PUBLIC_TREE_STEP]
     if [name for name in names if name in order] != order:
         return [f"the steps must run in the order {order}, found {names}"]
-    found = steps(text)
-    problems = []
-    if SUITE not in found[TESTS_STEP]:
-        problems.append("the tests step does not run the suite")
-    tree = code_lines(found[PUBLIC_TREE_STEP])
-    if SUITE not in tree or BUILD not in tree or tree.index(SUITE) > tree.index(BUILD):
-        problems.append("the public tree does not run the suite before the kit build")
-    return problems
+    tree = code_lines(steps(text)[PUBLIC_TREE_STEP])
+    if PUBLIC_SUITE not in tree or BUILD not in tree or tree.index(PUBLIC_SUITE) > tree.index(BUILD):
+        return ["the public tree does not run the suite before the kit build"]
+    return []
 
 
 def check_version_from_manifest(text: str) -> list[str]:
@@ -132,6 +144,9 @@ def check_version_from_manifest(text: str) -> list[str]:
         block = found.get(name, "")
         if VERSION_ENV not in block or 'kit_args=(--swcraft-version "$SWCRAFT_VERSION")' not in block:
             problems.append(f"{name!r} does not build with the version read from the manifest")
+    install = found.get(INSTALL_STEP, "")
+    if VERSION_ENV not in install or INSTALL not in install:
+        problems.append(f"{INSTALL_STEP!r} does not install the version read from the manifest")
     literals = re.findall(r"\b\d+\.\d+\.\d+\b", text)
     if literals:
         problems.append(f"{VERSION_LITERAL}: {literals}")
@@ -179,6 +194,28 @@ def check_public_tree(text: str) -> list[str]:
     return problems
 
 
+def check_swcraft_for_the_suite(text: str) -> list[str]:
+    """The install step hands on its root's directory; both suite runs require SWCraft and find it last on ``PATH``."""
+    found = steps(text)
+    problems = []
+    install = found.get(INSTALL_STEP, "")
+    installs = [line for line in code_lines(install) if INSTALL in line]
+    if len(installs) != 1 or not installs[0].endswith(f" {ROOT_ARG}"):
+        problems.append(f"the install step does not run the script once with {ROOT_ARG!r}: {installs}")
+    for wanted in ("id: swcraft", BIN_OUTPUT):
+        if wanted not in code_lines(install):
+            problems.append(f"the install step lacks {wanted!r}")
+    for name, suite in ((TESTS_STEP, CHECKOUT_SUITE), (PUBLIC_TREE_STEP, PUBLIC_SUITE)):
+        block = found.get(name, "")
+        for wanted in (REQUIRE_ENV, BIN_ENV):
+            if wanted not in block:
+                problems.append(f"{name!r} lacks {wanted!r} in its environment")
+        runs = [line.removeprefix("run: ") for line in code_lines(block) if "tests/run_suite.py" in line]
+        if runs != [suite]:
+            problems.append(f"{name!r} must run the suite once as {suite!r}, found {runs}")
+    return problems
+
+
 def check_public_tree_identity(text: str) -> list[str]:
     block = steps(text).get(PUBLIC_TREE_STEP, "")
     commits = [line for line in code_lines(block) if re.search(r"\bgit\b.*\bcommit\b", line)]
@@ -223,6 +260,7 @@ CHECKS: tuple[Callable[[str], list[str]], ...] = (
     check_version_from_manifest,
     check_tagged_only_on_tags,
     check_public_tree,
+    check_swcraft_for_the_suite,
     check_public_tree_identity,
     check_nothing_published,
     check_interpreter,
@@ -299,16 +337,59 @@ class TestTheChecksRefuseVariants(unittest.TestCase):
         text = self.variant("        run: python --version\n", "        run: python --version && echo 0." + "1.2\n")
         self.assertEqual([f"{VERSION_LITERAL}: ['0." + "1.2']"], check_version_from_manifest(text))
 
+    def the_tests_step(self) -> str:
+        start = self.text.index("      - name: tests\n")
+        return self.text[start : self.text.index("      - name: build the colleague kit\n")]
+
     def test_the_build_before_the_suite_is_refused(self) -> None:
-        tests = "      - name: tests\n        run: python -m unittest discover -s tests -v\n\n"
+        tests = self.the_tests_step()
         text = self.variant(tests, "") + "\n" + tests
         self.assertTrue(check_order(text))
 
-    def test_a_public_tree_without_the_suite_is_refused(self) -> None:
-        text = self.variant(
-            "          python -m unittest discover -s tests -v\n          kit_args", "          kit_args"
-        )
+    def test_the_suite_before_the_install_is_refused(self) -> None:
+        tests = self.the_tests_step()
+        text = self.variant(tests, "").replace("      - name: install the pinned SWCraft\n", tests + "      - name: install the pinned SWCraft\n")
         self.assertTrue(check_order(text))
+
+    def test_a_public_tree_without_the_suite_is_refused(self) -> None:
+        text = self.variant(f"          {PUBLIC_SUITE}\n          kit_args", "          kit_args")
+        self.assertTrue(check_order(text))
+
+    def test_a_suite_run_without_the_requirement_or_the_directory_is_refused(self) -> None:
+        for env in (REQUIRE_ENV, BIN_ENV):
+            for kept in (0, 1):
+                with self.subTest(env=env, kept=kept):
+                    cut = self.text.split(f"          {env}\n")
+                    self.assertEqual(3, len(cut))
+                    text = cut[0] + (f"          {env}\n" if kept else "") + cut[1] + ("" if kept else f"          {env}\n") + cut[2]
+                    self.assertTrue(check_swcraft_for_the_suite(text))
+
+    def test_the_swcraft_directory_first_on_path_is_refused(self) -> None:
+        text = self.variant(f"run: {CHECKOUT_SUITE}\n", 'run: PATH="$SWCRAFT_BIN:$PATH" python tests/run_suite.py --no-skips\n')
+        self.assertTrue(check_swcraft_for_the_suite(text))
+
+    def test_a_suite_that_lets_skips_pass_is_refused(self) -> None:
+        for old, new in (
+            (f"run: {CHECKOUT_SUITE}\n", f"run: {SUITE}\n"),
+            (f"          {PUBLIC_SUITE}\n", f"          {SUITE}\n"),
+            (f"          {PUBLIC_SUITE}\n", f"          {CHECKOUT_SUITE} --allow-skip test_\n"),
+        ):
+            with self.subTest(new=new):
+                self.assertTrue(check_swcraft_for_the_suite(self.variant(old, new)))
+
+    def test_an_install_step_that_does_not_hand_on_its_root_is_refused(self) -> None:
+        for old, new in (
+            ("        id: swcraft\n", ""),
+            (f"          {BIN_OUTPUT}\n", ""),
+            (BIN_OUTPUT, BIN_OUTPUT.replace("$root/", "$HOME/other/")),
+            (f" {ROOT_ARG}\n", ' --root "$HOME/other"\n'),
+        ):
+            with self.subTest(old=old, new=new):
+                self.assertTrue(check_swcraft_for_the_suite(self.variant(old, new)))
+
+    def test_an_install_without_the_pinned_version_is_refused(self) -> None:
+        text = self.variant('--swcraft-version "$SWCRAFT_VERSION" --root', "--swcraft-version latest --root")
+        self.assertTrue(check_version_from_manifest(text))
 
     def test_a_public_tree_not_reading_the_allow_list_is_refused(self) -> None:
         text = self.text.replace(" public-paths.txt | grep", " other.txt | grep")

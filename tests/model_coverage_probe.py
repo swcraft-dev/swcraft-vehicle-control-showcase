@@ -31,12 +31,10 @@ reader SWCraft itself uses:
         never its message.
 
     <python> -I tests/model_coverage_probe.py --links <model_root>
-        ``{"links": [...], "decisions": [...]}``: every ``satisfies`` list of the
-        model, one entry per site -- ``{"site": {kind, owner, name}, "members":
-        [...]}``, addressed as the trace link search addresses a target (``owner``
-        the component of a port or a runnable, ``null`` otherwise), sorted -- and
-        the records of ``trace-decisions.yaml`` beside the model root's parent
-        (``[]`` without one), both read with SWCraft's own YAML reader.
+        ``{"links": [...]}``: every ``satisfies`` list of the model, one entry per
+        site -- ``{"site": {kind, owner, name}, "members": [...]}`` (``owner`` the
+        component of a port or a runnable, ``null`` otherwise) -- sorted, read from
+        the model's files alone with SWCraft's own YAML reader.
 
 What "carries" means: the element file holds the key. For the one placement
 field (``swc.swc.group``) it means the element sits in a group directory; for a
@@ -237,11 +235,7 @@ def links(model_root: Path) -> dict[str, Any]:
                 for member in document.get(collection) or ():
                     add(member_kind, document["name"], member["name"], member)
     sites.sort(key=lambda entry: json.dumps(entry["site"], sort_keys=True))
-    decisions_file = model_root.parent / "trace-decisions.yaml"
-    decisions: list[Any] = []
-    if decisions_file.is_file():
-        decisions = (load_yaml_document(decisions_file.read_text(encoding="utf-8")) or {}).get("decisions") or []
-    return {"links": sites, "decisions": decisions}
+    return {"links": sites}
 
 
 def main(argv: list[str] | None = None) -> int:

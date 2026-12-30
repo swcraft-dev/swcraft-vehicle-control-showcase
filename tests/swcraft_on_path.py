@@ -14,9 +14,10 @@ The lookup:
 * ``swcraft --version`` must equal ``swcraft.yaml``'s ``toolchain_version``.
 
 The policy: when any of the three fails the gate **skips**, naming the reason --
-the CI runner has no SWCraft, and a runner serving several repositories may
-carry another release. ``SHOWCASE_REQUIRE_SWCRAFT=1`` turns each skip into a
-failure; the maintainer's runs and the evidence set it.
+the open copy's release workflow has no SWCraft, nor has a machine without the
+installation, and a machine may carry another release.
+``SHOWCASE_REQUIRE_SWCRAFT=1`` turns each skip into a failure; the verify
+workflow, the maintainer's runs and the evidence set it.
 
 What this does not reach: the version check compares strings, and a
 ``swcraft`` that answers the pin but whose interpreter imports a different
@@ -29,7 +30,8 @@ and each script is imported under its own name, once. The answer to ``swcraft --
 the refusal of another release and every command's timeout (:data:`COMMAND_TIMEOUT`) are
 the generators' own (``scripts/pinned_swcraft.py``); and the generators' tests share a fake
 ``swcraft`` (:func:`fake_swcraft`) and a fixture (:class:`GeneratorCase`). The tests read an
-element's ``uuid`` line from YAML text one way (:func:`yaml_uuids`).
+element's ``uuid`` line from YAML text one way (:func:`yaml_uuids`), and a whole YAML file through
+the installation's reader (:func:`read_yaml`).
 """
 
 from __future__ import annotations
@@ -179,7 +181,7 @@ def rule_records(toolchain: Toolchain, model_root: Path = MODEL_ROOT) -> list[st
 
 
 def model_links(toolchain: Toolchain, model_root: Path = MODEL_ROOT) -> dict[str, Any]:
-    """Every ``satisfies`` site of *model_root* and the records of the project's ``trace-decisions.yaml``."""
+    """Every ``satisfies`` site of *model_root*, under ``links``."""
     return _probe(toolchain, "--links", str(model_root))
 
 
@@ -187,6 +189,19 @@ def check_model(toolchain: Toolchain, manifest: Path = MANIFEST, *extra: str) ->
     return PINNED.run_command(
         [str(toolchain.swcraft), "check-model", "--project", str(manifest), *extra], "swcraft check-model"
     )
+
+
+def read_yaml(toolchain: Toolchain, path: Path) -> Any:
+    """The YAML document at *path*, read by the installation's own reader (its values as JSON holds them)."""
+    code = (
+        "import json, pathlib, sys\n"
+        "from swcraft_tools.yaml_load import load_yaml_document\n"
+        "print(json.dumps(load_yaml_document(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'))))\n"
+    )
+    completed = PINNED.run_command([str(toolchain.python), "-I", "-c", code, str(path)], "SWCraft's YAML reader")
+    if completed.returncode != 0:
+        raise AssertionError(f"{path.name} could not be read:\n{completed.stderr}")
+    return json.loads(completed.stdout)
 
 
 def yaml_uuids(text: str, name: str | None = None, section: str | None = None) -> list[str]:

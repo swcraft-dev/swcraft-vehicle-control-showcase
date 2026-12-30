@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | FB-SHOWCASE-001 |
-| Revision | 0.24 |
+| Revision | 0.26 |
 | Status | Revision 0.2 — the storefront scope; approved by the owner on 2026-10-08 (0.1 was approved as the scope baseline for model development) |
 | Owner | Vehicle Control Showcase project lead |
 | Applies to | Synthetic SWCraft showcase only |
@@ -32,7 +32,7 @@ Since revision 0.2 it also makes one observable claim of its own:
 > Every model feature SWCraft supports is visible in one coherent model.
 
 "Every model feature" is every kind and every field of the model contract of the SWCraft release
-the project pins — on SWCraft 0.26.0, contract `12.11.1`, 67 kinds and 403 fields — each used at
+the project pins — on SWCraft 0.27.0, contract `12.13.0`, 67 kinds and 405 fields — each used at
 least once by a model that passes `swcraft check-model` and `swcraft validate`. Showing the `stub`
 field costs one warning, and showing a link that needs confirmation three more, one per interface
 still naming the version before `REQ_BTP_TEMPERATURE_RANGE`'s (§ 5): the model passes with exactly
@@ -93,10 +93,12 @@ Around it, revision 0.2 places a small vehicle, so that every model feature has 
   `REQ_BTP_EXECUTION_CONTEXT`, both channels in an ASIL B partition on a core and with a memory
   capable of it, by the 50 ms task, `P_Brake`, `Core1` and `RAM`. The last two derive from the two
   decomposed requirements;
-- the provenance of the external requirements, as a requirements team's delivery would carry it
-  (synthetic, like the rest): a `revision` on each, the delivery that holds them as their
-  `baseline` — `0.9`, the requirements team's earlier delivery (§ 5) — and on the two baseline
-  requirements the document that states them (`BL-SHOWCASE-001`, § 6);
+- the provenance of the external requirements, as an imported delivery gives it (synthetic, like the
+  rest): a `revision` on each, the type and the status it was delivered with (`delivered`), the
+  source it came from (`import_source`), the delivery that holds it as its `baseline`, which is
+  `0.9`, the authors' earlier delivery (§ 5), and on the two baseline requirements the document that
+  states them (`BL-SHOWCASE-001`, § 6). This state is written into the model; the walkthrough does
+  not import it;
 - a stub: the safety goal derives from `HAZ_BTP_BRAKE_FADE`, the hazard it answers, which the
   requirements have not received; `HAZ_BTP_BRAKE_FADE` is the placeholder the requirements import
   writes for such a parent (`stub: true`), and one of the model's four warnings by design (§ 2);
@@ -217,26 +219,30 @@ element allocates no level and records what the element meets:
 
 Since revision 0.19 the model carries **no** demonstration requirements. The **requirements
 exchange** (`demos/requirements-exchange.md`) is declared demonstration content beside the model:
-a synthetic requirements team keeps its software requirements in a Sphinx-Needs project
-(`demos/requirements-exchange/team/`) and delivers them as `needs.json`, and the committed model is
-the state before the team's delivery 1.0 — its four external requirements at the team's earlier
-delivery `0.9`, no software requirement, no link to one and no `trace-decisions.yaml`. Delivery 1.0
-holds those four and 46 software requirements (`SWR-*`), written against this model's element names
+the requirements' authors keep the software requirements in a Sphinx-Needs project
+(`demos/requirements-exchange/team/`, synthetic) and deliver them as `needs.json`, and the committed
+model is the state before delivery 1.0: its seven external requirements at the earlier delivery
+`0.9`, no software requirement and no link to one, no answers of an import in `swcraft.yaml` and no
+`requirement-links/` with proposals or approvals. Delivery 1.0
+holds those seven and 46 software requirements (`SWR-*`), written against this model's element names
 and derived from no real project: 42 in four documents — *SRS Brake Control* (12), *SRS Thermal
 Protection* (12), *SRS Diagnostics* (10) and *SRS Driver Information* (8) — and four with none.
-The walkthrough imports them, links two by hand in SWCraft's trace link search and rejects one
-candidate, then applies the rest of the links from a prepared decisions file
-(`demos/requirements-exchange/prepared-links.json`, generated, copied under `dist/` and never
-changed by use). It builds `dist/needs.json` for the team's Sphinx site, opens the ready-made sites
+The walkthrough imports them, answering once what the delivery's types and fields mean. An AI
+assistant proposes the links, or the presenter takes the saved proposals of one real run
+(`demos/requirements-exchange/proposals/`); a person approves or changes every proposal in
+*Link Requirements*, and only the approved links are written into the model.
+`demos/requirements-exchange/decisions.json` records, with a reason each, the four decisions the
+person takes: three settle a requirement the assistant left open, and one gives an element to a
+requirement it proposed none for. The walkthrough builds `dist/needs.json` for the authors' Sphinx
+site and the traceability page `dist/trace.html`, opens the ready-made sites
 under `demos/requirements-exchange/sites/`, and imports delivery 1.1, which changes one linked
-requirement and drops one distractor. Nothing the walk writes into the model is committed.
-**Eight are distractors** —
-`SWR-BRK-011` *Pedal feel*, `SWR-THP-010` *Cooling estimate*, `SWR-DIA-009` *DTC clearing*,
-`SWR-DIA-010` *Diagnostic session*, `SWR-DRV-005` *Warning lamp*, `SWR-DRV-006` *Display
-brightness*, `SWR-GEN-003` *Service brake availability* and `SWR-GEN-004` *Software update*: the
-architecture realises none of them, on purpose, and none shall be linked. These requirements are
-not part of the feature's engineering story (§ 4); `demos/requirements-exchange/answer-key.json`
-names the element each of the others was written against.
+requirement and drops another requirement. Nothing the walk writes into the model is committed.
+A link names the element **obliged to fulfil** the requirement, whether or not the model shows the
+function yet; a requirement that obliges nothing in this architecture stays without an element, on
+purpose. These requirements are not part of the feature's engineering story (§ 4).
+`demos/requirements-exchange/answer-key.json` names the obliged element of each; for one the text
+leaves it open, and for two there is none. It was written together with the texts, from the model, and
+checked by an independent reader: a reference to look things up in.
 
 The **test tables** (`demos/test-tables.md`) are declared demonstration content of the same kind: a
 synthetic test team's review of the tables SWCraft generates from the model, committed under
@@ -249,7 +255,7 @@ week's model is part of the feature's engineering story.
 ## 6. Complexity Budget
 
 Since revision 0.2 the budget is the storefront's element count, layer by layer — exactly what
-the claim of § 2 needs on SWCraft 0.26.0 (contract `12.11.1`), and no element more; the
+the claim of § 2 needs on SWCraft 0.27.0 (contract `12.13.0`), and no element more; the
 requirements exchange's requirements (§ 5) are not in the committed model:
 
 | Model layer | Maximum |
@@ -296,8 +302,8 @@ Every committed model element shall support at least one of these observable cla
 6. a component can be exported with its supported dependency closure;
 7. deterministic replay and the controlled-AI path reach equivalent accepted semantics;
 8. every model feature SWCraft supports is visible in one coherent model (§ 2);
-9. requirements can be exchanged with a requirements team and linked to the architecture with
-   SWCraft's trace link search, proposals decided by a person and written by Apply (§ 5).
+9. requirements can be exchanged with their authors and linked to the architecture: an AI assistant
+   proposes the links, a person approves each one, and only the approved ones are written (§ 5).
 
 If an element supports none of these claims, it shall be omitted.
 
@@ -358,6 +364,8 @@ creep, not showcase progress.
 | 0.22 | 2026-11-26 | SWCraft 0.24.0 (contract `12.7.1`, a patch over `12.7.0`; 67 kinds and 359 fields, unchanged): § 2 and § 6 name the release and the contract. No element, member or link changes: the element count stays 76 (§ 6), the warnings by design stay 4 (§ 2), and the generated ARXML, needs file and component exports are byte-identical to 0.23.0's. Evidence: the migration's evidence record. |
 | 0.23 | 2026-12-10 | SWCraft 0.25.0 (contract `12.10.0`, three minors over `12.7.1`; 67 kinds and 401 fields, the 42 new ones each a `uuid`): § 2 and § 6 name the release and the contract. Every element and member that carries a `uuid` holds one, given once by `swcraft uuid assign` (165 UUIDs in 49 elements, `uuid` lines only), so the 42 new fields are covered. No element, member or link is added or removed: the element count stays 76 (§ 6) and the warnings by design stay 4 (§ 2). The generated ARXML carries the UUIDs; with them taken out, it and the component exports are byte-identical to 0.24.0's. Evidence: the migration's evidence record. |
 | 0.24 | 2026-12-15 | SWCraft 0.26.0 (contract `12.11.1`, a patch over `12.11.0`; 67 kinds and 403 fields, unchanged): § 2 and § 6 name the release and the contract, and correct the figures revision 0.23 gave: the released 0.25.0 is contract `12.11.0` with 403 fields, the two beyond the 42 a `uuid` on a task and on each entry of its list of runnables, which the model's three tasks and their eight entries hold. No element, member or link changes: the element count stays 76 (§ 6), the warnings by design stay 4 (§ 2), and the generated ARXML, needs file and component exports are byte-identical to the released 0.25.0's. Evidence: the migration's evidence record. |
+| 0.25 | 2026-12-30 | SWCraft 0.27.0 (contract `12.13.0`, two minors over `12.11.1`; 67 kinds and 405 fields): § 2 and § 6 name the release and the contract. The two new fields, a requirement's `delivered` and `import_source`, are on the four external requirements (§ 4). § 5's requirements exchange is told as it now runs: the import asks and keeps its answers in `swcraft.yaml`, an AI assistant proposes the links, a person approves them in *Link Requirements*, and the build draws the traceability page; the mapping file, the link search and its prepared links are gone, § 5 no longer lists requirements that none may link, since a link names the obliged element, and claim 9 (§ 7) follows. No element, member or link changes: the element count stays 76 (§ 6), the warnings by design stay 4 (§ 2), and the generated ARXML, needs file and component exports are byte-identical to the released 0.26.0's. Evidence: the migration's evidence record. |
+| 0.26 | 2026-12-30 | Three requirements that say what the software shall do go to their authors: `REQ_BTP_DECOMP_MAIN`, `REQ_BTP_DECOMP_MONITOR` and `REQ_BTP_DIAGNOSTICS` are `source: external`, at the earlier delivery `0.9`, and stand in the deliveries 1.0 and 1.1 (§ 5). Their texts say "shall" and name nothing of the model; the note that the independence of the decomposition is not modelled stands in § 4 and in the model tour. Ids, versions, levels, parents and links do not move; `req_type` is `req`, as the import writes it. The architect keeps the three design constraints. The generated ARXML and the component exports are byte-identical; `dist/needs.json` no longer publishes the three, since they are the authors' own |
 | 0.15 | 2026-10-23 | SWCraft 0.19.1 (contract `12.0.0`, unchanged; 59 kinds and 323 fields): § 2 and § 6 name the release; the element count stays 122, no model file moves, and the 35 warnings by design are unchanged. The ARXML, the Sphinx-Needs export, the component exports and the views are byte-identical to 0.19.0's |
 | 0.14 | 2026-10-23 | SWCraft 0.19.0 (contract `12.0.0`, unchanged; 59 kinds and 323 fields): § 2 and § 6 name the release; the element count stays 122, no model file moves, and the 35 warnings by design are unchanged. The ARXML, the Sphinx-Needs export, the component exports and the views are byte-identical to 0.18.1's |
 | 0.13 | 2026-10-22 | Requirements traceability: two natural port sites beside a runnable's link — `DiagnosticManager.rThermalProtectionEvent` satisfies `REQ_BTP_DIAGNOSTICS` and `BrakeThermalProtection.pPermittedBrakeAction` satisfies `REQ_SHOWCASE_FEATURE_001`, allocating nothing new — and one stale case: `REQ_BTP_TEMPERATURE_RANGE` goes to version 2 (its description now states that both ends of the range are included) while its three interfaces keep `@1`, so each link needs confirmation (§ 5). check-model's warnings by design go from 32 to 35 (§ 2); the trace link demonstration's 31 unlinked requirements and its walkthrough do not move, and no element is added (the count stays 122) |

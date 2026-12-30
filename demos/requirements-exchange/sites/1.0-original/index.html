@@ -46,15 +46,15 @@
             
   <section id="vehicle-control-software-requirements-delivery-1-0">
 <h1>Vehicle control software requirements, delivery 1.0<a class="headerlink" href="#vehicle-control-software-requirements-delivery-1-0" title="Link to this heading">¶</a></h1>
-<p>The requirements team’s software requirements for the vehicle control architecture.
+<p>The software requirements for the vehicle control architecture.
 Synthetic, derived from no real project.</p>
 <section id="srs-brake-control">
 <h2>SRS Brake Control<a class="headerlink" href="#srs-brake-control" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-edb74852">
+<div class="need_container docutils container" id="SNCB-30726fea">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake request processing</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-001" title="SWR-BRK-001">SWR-BRK-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Cycle of the brake request</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-001" title="SWR-BRK-001">SWR-BRK-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -67,16 +67,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake controller shall process every brake request within one control cycle.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake request shall be computed and output every 50 ms.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-c4a00083">
+<div class="need_container docutils container" id="SNCB-613b01dd">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-002">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake request input</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-002" title="SWR-BRK-002">SWR-BRK-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Braking in the protective state</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-002" title="SWR-BRK-002">SWR-BRK-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -89,16 +89,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake controller shall receive the brake request from the pedal interface.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>While the thermal protection permits protective action only, the brake control shall not request any other brake action.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-481184f9">
+<div class="need_container docutils container" id="SNCB-2dc29a8e">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-003">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Permitted brake action applied</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-003" title="SWR-BRK-003">SWR-BRK-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Temperature input of the brake control</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-003" title="SWR-BRK-003">SWR-BRK-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -111,16 +111,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake controller shall apply only the permitted brake action.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake control shall use the temperature measured at the rear brake as its temperature input.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-f61aa8b5">
+<div class="need_container docutils container" id="SNCB-731cacbb">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-004">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Rear brake temperature use</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-004" title="SWR-BRK-004">SWR-BRK-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Cycle of the temperature measurement</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-004" title="SWR-BRK-004">SWR-BRK-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -133,16 +133,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake controller shall read the rear brake temperature before each brake request is processed.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The current temperature of the front brake and of the rear brake shall be made available every 50 ms.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-f209e424">
+<div class="need_container docutils container" id="SNCB-478098dd">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-005">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake request rejection</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-005" title="SWR-BRK-005">SWR-BRK-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Temperatures of the individual wheels</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-005" title="SWR-BRK-005">SWR-BRK-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -155,16 +155,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A brake request that exceeds the permitted brake action shall be limited, not rejected.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>In addition to the brake disc temperature, the temperature measurement shall output a separate brake temperature for each of the four wheels.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-f3c8caeb">
+<div class="need_container docutils container" id="SNCB-7691bfc0">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-006">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake request timing</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-006" title="SWR-BRK-006">SWR-BRK-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Same measurement software for front and rear</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-006" title="SWR-BRK-006">SWR-BRK-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -177,16 +177,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Processing of a brake request shall complete within 10 ms.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The software that measures the brake temperature shall be usable without modification for both the front and the rear brake.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-3ce47019">
+<div class="need_container docutils container" id="SNCB-95678781">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-007">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake request plausibility</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-007" title="SWR-BRK-007">SWR-BRK-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">No termination of measurement and control</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-007" title="SWR-BRK-007">SWR-BRK-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -199,16 +199,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake request shall be checked for plausibility against the operating state.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The software for measuring the brake temperature and the software for computing the brake request shall not be terminated or restarted while the control unit is in operation.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-05a6206f">
+<div class="need_container docutils container" id="SNCB-4ab68e09">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-008">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake pressure ramp</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-008" title="SWR-BRK-008">SWR-BRK-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Working memory of the brake control</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-008" title="SWR-BRK-008">SWR-BRK-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -221,16 +221,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake pressure shall ramp up at no more than 200 bar/s.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake control software shall not use more than 3072 bytes of RAM.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-ae26cc2a">
+<div class="need_container docutils container" id="SNCB-0f64444e">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-009">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake controller start</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-009" title="SWR-BRK-009">SWR-BRK-009</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Safety classification of the disc temperature</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-009" title="SWR-BRK-009">SWR-BRK-009</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -243,16 +243,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake controller shall be ready to process a brake request 50 ms after start.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Wherever the brake disc temperature is exchanged between software components, the signal shall be classified as ASIL B.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-82b2cbdf">
+<div class="need_container docutils container" id="SNCB-bdff83d0">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-010">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake controller degraded mode</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-010" title="SWR-BRK-010">SWR-BRK-010</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Start value of the brake temperature</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-010" title="SWR-BRK-010">SWR-BRK-010</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -265,16 +265,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>In degraded mode the brake controller shall keep the last permitted brake action.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Until the first measured value is available, a defined start value shall be used for the brake temperature.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-3bf454ed">
+<div class="need_container docutils container" id="SNCB-df8ae1ca">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-011">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Pedal feel</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-011" title="SWR-BRK-011">SWR-BRK-011</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Activation of the brake lights</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-011" title="SWR-BRK-011">SWR-BRK-011</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -287,16 +287,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The pedal feel shall remain constant over the full temperature range.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake lights shall be switched on no later than 100 ms after the start of a braking action.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-13b26fe5">
+<div class="need_container docutils container" id="SNCB-6ed8e0a7">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-BRK-012">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake request logging</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-012" title="SWR-BRK-012">SWR-BRK-012</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Format of the brake request</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-BRK-012" title="SWR-BRK-012">SWR-BRK-012</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -309,7 +309,7 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Each rejected brake request shall be reported to diagnostics.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake control shall output the brake request as an unsigned 16-bit value.</p></td>
 </tr>
 </tbody>
 </table>
@@ -317,11 +317,11 @@ Synthetic, derived from no real project.</p>
 </section>
 <section id="srs-thermal-protection">
 <h2>SRS Thermal Protection<a class="headerlink" href="#srs-thermal-protection" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-86474acd">
+<div class="need_container docutils container" id="SNCB-ce32fcf7">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal protection evaluation</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-001" title="SWR-THP-001">SWR-THP-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Cycle of the thermal evaluation</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-001" title="SWR-THP-001">SWR-THP-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -334,16 +334,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Thermal protection shall be evaluated every 50 ms from the brake temperature.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal protection shall evaluate the brake temperature every 50 ms.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-8f2819d3">
+<div class="need_container docutils container" id="SNCB-d5c6eea2">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-002">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal protection initialisation</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-002" title="SWR-THP-002">SWR-THP-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Permitted brake action at start-up</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-002" title="SWR-THP-002">SWR-THP-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -356,16 +356,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Thermal protection shall be initialised at start with a cold brake assumption.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>At start-up, the permitted brake action shall be set to a defined value before the first cyclic evaluation.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-85a3b199">
+<div class="need_container docutils container" id="SNCB-02d293e8">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-003">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Permitted action under fade</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-003" title="SWR-THP-003">SWR-THP-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Reduction of the permitted brake action</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-003" title="SWR-THP-003">SWR-THP-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -378,16 +378,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>When the brake temperature exceeds 600 degC the permitted brake action shall be reduced.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>When the brake temperature exceeds 600 degC, the thermal protection shall reduce the permitted brake action.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-38b1bb16">
+<div class="need_container docutils container" id="SNCB-8aa64581">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-004">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal protection status</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-004" title="SWR-THP-004">SWR-THP-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Missing brake temperature</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-004" title="SWR-THP-004">SWR-THP-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -400,16 +400,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal protection status shall be published to the instrument cluster.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>If no new brake temperature has been received for more than 150 ms, the thermal protection shall use a substitute value instead of the last value received.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-ed0ab739">
+<div class="need_container docutils container" id="SNCB-4baf863e">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-005">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal protection event</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-005" title="SWR-THP-005">SWR-THP-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake temperature outside the valid range</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-005" title="SWR-THP-005">SWR-THP-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -422,16 +422,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A thermal protection event shall be raised when the permitted brake action is reduced.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A received brake temperature outside the valid range shall be limited to the nearest limit of that range.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-49ac7036">
+<div class="need_container docutils container" id="SNCB-9166fc34">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-006">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake temperature publication</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-006" title="SWR-THP-006">SWR-THP-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Protected reception of the brake temperature</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-006" title="SWR-THP-006">SWR-THP-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -444,16 +444,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake temperature sensor shall publish the brake temperature every 50 ms.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal protection shall receive the brake disc temperature with end-to-end protection.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-973c6464">
+<div class="need_container docutils container" id="SNCB-42eb939c">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-007">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake temperature range</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-007" title="SWR-THP-007">SWR-THP-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Safety level of the thermal protection</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-007" title="SWR-THP-007">SWR-THP-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -466,16 +466,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake temperature shall be carried from -40 degC to 1000 degC.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The software of the thermal protection shall be developed in accordance with ASIL B.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-712d575a">
+<div class="need_container docutils container" id="SNCB-31efbdf0">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-008">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Operating state use</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-008" title="SWR-THP-008">SWR-THP-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Execution time of the evaluation</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-008" title="SWR-THP-008">SWR-THP-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -488,16 +488,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Thermal protection shall take the vehicle operating state into account.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>One evaluation of the thermal protection shall take no longer than 3.5 ms in the worst case.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-391904dd">
+<div class="need_container docutils container" id="SNCB-6c877401">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-009">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Temperature sensor fault</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-009" title="SWR-THP-009">SWR-THP-009</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Plausibility of the vehicle operating state</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-009" title="SWR-THP-009">SWR-THP-009</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -510,16 +510,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A brake temperature sensor fault shall set the thermal protection status to unknown.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal protection shall check the received vehicle operating state for plausibility against the brake request.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-cd9806ab">
+<div class="need_container docutils container" id="SNCB-3cd0dec0">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-010">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Cooling estimate</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-010" title="SWR-THP-010">SWR-THP-010</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Consistency of the derating state</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-010" title="SWR-THP-010">SWR-THP-010</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -532,16 +532,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The cooling of the brake disc shall be estimated from vehicle speed.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The initialization and the cyclic evaluation of the thermal protection shall never access the shared derating state at the same time.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-b28c937c">
+<div class="need_container docutils container" id="SNCB-f19660e3">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-011">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Fade warning threshold</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-011" title="SWR-THP-011">SWR-THP-011</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Content of the thermal status</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-011" title="SWR-THP-011">SWR-THP-011</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -554,16 +554,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The fade warning threshold shall be calibratable.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal status shall report the thermal protection state together with the brake temperature on which that state was decided.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-ac5f4776">
+<div class="need_container docutils container" id="SNCB-c2cadb69">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-THP-012">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal protection recovery</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-012" title="SWR-THP-012">SWR-THP-012</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Filtering of the brake temperature</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-THP-012" title="SWR-THP-012">SWR-THP-012</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -576,7 +576,7 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Thermal protection shall restore the full permitted brake action below 400 degC.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake temperature shall be filtered before it is compared with the derating thresholds.</p></td>
 </tr>
 </tbody>
 </table>
@@ -584,11 +584,11 @@ Synthetic, derived from no real project.</p>
 </section>
 <section id="srs-diagnostics">
 <h2>SRS Diagnostics<a class="headerlink" href="#srs-diagnostics" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-9fb59a5c">
+<div class="need_container docutils container" id="SNCB-2e254efb">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Diagnostic event processing</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-001" title="SWR-DIA-001">SWR-DIA-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Buffering of thermal protection events</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-001" title="SWR-DIA-001">SWR-DIA-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -601,16 +601,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The diagnostic manager shall process every thermal protection event.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The diagnostics shall be able to buffer at least four received thermal protection events until they are processed.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-6192b1a0">
+<div class="need_container docutils container" id="SNCB-8926edaa">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-002">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Snapshot storage</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-002" title="SWR-DIA-002">SWR-DIA-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Processing on reception of an event</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-002" title="SWR-DIA-002">SWR-DIA-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -623,16 +623,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>On a thermal protection event the diagnostic manager shall store a snapshot in non-volatile storage.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The reception of a thermal protection event shall trigger its processing in the diagnostics.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-9b765a8a">
+<div class="need_container docutils container" id="SNCB-83314b64">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-003">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Snapshot read service</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-003" title="SWR-DIA-003">SWR-DIA-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">No event processing in sleep mode</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-003" title="SWR-DIA-003">SWR-DIA-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -645,16 +645,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The diagnostic manager shall serve a read snapshot request from the tester.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Thermal protection events shall not be processed while the control unit is in sleep mode.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-363b4a64">
+<div class="need_container docutils container" id="SNCB-b7aec875">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-004">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake diagnostics publication</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-004" title="SWR-DIA-004">SWR-DIA-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Storing without waiting</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-004" title="SWR-DIA-004">SWR-DIA-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -667,16 +667,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Brake diagnostics shall be published to the instrument cluster.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>After starting to store a snapshot in non-volatile memory, the event processing shall continue without waiting for the write operation to finish.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-92da2b20">
+<div class="need_container docutils container" id="SNCB-ad05c40e">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-005">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">ECU mode dependency</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-005" title="SWR-DIA-005">SWR-DIA-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Result of storing a snapshot</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-005" title="SWR-DIA-005">SWR-DIA-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -689,16 +689,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Diagnostic events shall not be stored while the ECU mode is shutdown.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>When the write operation for a snapshot has ended, it shall be recorded whether the snapshot was stored.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-f2f13071">
+<div class="need_container docutils container" id="SNCB-576e76df">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-006">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">NvM write retry</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-006" title="SWR-DIA-006">SWR-DIA-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Content of a diagnostic snapshot</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-006" title="SWR-DIA-006">SWR-DIA-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -711,16 +711,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A failed non-volatile storage write shall be retried once.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A snapshot returned by the diagnostic service shall contain the number of samples, the brake temperatures of the four wheels and the counter value at the time it was taken.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-3c6fe011">
+<div class="need_container docutils container" id="SNCB-8808c770">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-007">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Snapshot content</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-007" title="SWR-DIA-007">SWR-DIA-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Simultaneous snapshot requests</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-007" title="SWR-DIA-007">SWR-DIA-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -733,16 +733,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A snapshot shall hold the brake temperature and the permitted brake action.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A request for a snapshot shall be served even if an earlier request is still being processed.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-1205cdef">
+<div class="need_container docutils container" id="SNCB-47ecaf43">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-008">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Event debouncing</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-008" title="SWR-DIA-008">SWR-DIA-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Common thermal states</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-008" title="SWR-DIA-008">SWR-DIA-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -755,16 +755,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A diagnostic event shall be debounced over three evaluation cycles.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal protection and the diagnostics shall both distinguish exactly the thermal states normal, derated and protective.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-09cf498e">
+<div class="need_container docutils container" id="SNCB-42c32130">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-009">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">DTC clearing</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-009" title="SWR-DIA-009">SWR-DIA-009</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Termination of the diagnostics</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-009" title="SWR-DIA-009">SWR-DIA-009</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -777,16 +777,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Stored trouble codes shall be cleared only by a tester request.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>It shall be possible to terminate the diagnostic software while the rest of the software continues to run.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-132f9136">
+<div class="need_container docutils container" id="SNCB-79e1511a">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DIA-010">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Diagnostic session</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-010" title="SWR-DIA-010">SWR-DIA-010</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Recorded state before the first event</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DIA-010" title="SWR-DIA-010">SWR-DIA-010</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -799,7 +799,7 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The extended diagnostic session shall time out after 5 s without a request.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>As long as no thermal protection event has occurred since start-up, the diagnostics shall hold normal as the last thermal state.</p></td>
 </tr>
 </tbody>
 </table>
@@ -807,11 +807,11 @@ Synthetic, derived from no real project.</p>
 </section>
 <section id="srs-driver-information">
 <h2>SRS Driver Information<a class="headerlink" href="#srs-driver-information" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-4af4cef6">
+<div class="need_container docutils container" id="SNCB-98db0e2a">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal status display</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-001" title="SWR-DRV-001">SWR-DRV-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Cycle of the vehicle state</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-001" title="SWR-DRV-001">SWR-DRV-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -824,16 +824,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The instrument cluster shall display the thermal protection status.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The vehicle operating state and the vehicle speed shall be updated every 100 ms.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-2758750d">
+<div class="need_container docutils container" id="SNCB-27eece23">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-002">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal status update</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-002" title="SWR-DRV-002">SWR-DRV-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Range and resolution of the vehicle speed</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-002" title="SWR-DRV-002">SWR-DRV-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -846,16 +846,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The instrument cluster shall update the thermal status within 100 ms.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The vehicle speed shall be output in the range from 0 to 300 km/h with a resolution of 0.01 km/h.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-2ce6f75a">
+<div class="need_container docutils container" id="SNCB-c3407a20">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-003">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake diagnostics display</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-003" title="SWR-DRV-003">SWR-DRV-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Vehicle operating states</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-003" title="SWR-DRV-003">SWR-DRV-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -868,16 +868,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The instrument cluster shall show brake diagnostics to the driver.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The software shall distinguish whether the vehicle is switched off, powered and stationary, or being driven.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-56ece739">
+<div class="need_container docutils container" id="SNCB-7100230d">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-004">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Odometer display</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-004" title="SWR-DRV-004">SWR-DRV-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Refresh of the thermal display</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-004" title="SWR-DRV-004">SWR-DRV-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -890,16 +890,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The instrument cluster shall display the odometer.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The thermal status shown to the driver shall be refreshed every 100 ms.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-7ba1fdc9">
+<div class="need_container docutils container" id="SNCB-7bf3fdb3">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-005">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Warning lamp</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-005" title="SWR-DRV-005">SWR-DRV-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Age of the displayed brake temperature</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-005" title="SWR-DRV-005">SWR-DRV-005</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -912,16 +912,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>A brake fade warning lamp shall be lit while thermal protection is active.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake temperature shown to the driver shall not be older than 200 ms.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-43944bb5">
+<div class="need_container docutils container" id="SNCB-69e58490">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-006">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Display brightness</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-006" title="SWR-DRV-006">SWR-DRV-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Source of the distance travelled</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-006" title="SWR-DRV-006">SWR-DRV-006</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -934,16 +934,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>Display brightness shall follow the ambient light sensor.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The instrument cluster shall take the distance travelled from the odometer signal of the platform.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-c1bc6c97">
+<div class="need_container docutils container" id="SNCB-daa4e98d">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-007">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Operating state publication</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-007" title="SWR-DRV-007">SWR-DRV-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Thermal status before the first reception</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-007" title="SWR-DRV-007">SWR-DRV-007</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -956,16 +956,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The vehicle state manager shall publish the operating state every 100 ms.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Until it has received a thermal status for the first time, the instrument cluster shall assume the normal state and a brake temperature of 20 degC.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-d467a6a2">
+<div class="need_container docutils container" id="SNCB-25b6ae01">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-DRV-008">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Operating state start</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-008" title="SWR-DRV-008">SWR-DRV-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Snapshot at each display update</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-DRV-008" title="SWR-DRV-008">SWR-DRV-008</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -978,7 +978,7 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The operating state shall be valid 100 ms after ignition on.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>At each update of the thermal display, the latest brake temperature snapshot shall be requested from the diagnostics.</p></td>
 </tr>
 </tbody>
 </table>
@@ -986,7 +986,7 @@ Synthetic, derived from no real project.</p>
 </section>
 <section id="bl-showcase-001">
 <h2>BL-SHOWCASE-001<a class="headerlink" href="#bl-showcase-001" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-d6b11a1d">
+<div class="need_container docutils container" id="SNCB-023a08ce">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="REQ_SHOWCASE_BASELINE_001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -1008,7 +1008,7 @@ Synthetic, derived from no real project.</p>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-d9d9f555">
+<div class="need_container docutils container" id="SNCB-2f47ad91">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="REQ_SHOWCASE_BASELINE_002">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -1033,11 +1033,11 @@ Synthetic, derived from no real project.</p>
 </section>
 <section id="requirements-without-a-document">
 <h2>Requirements without a document<a class="headerlink" href="#requirements-without-a-document" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-d2c412df">
+<div class="need_container docutils container" id="SNCB-765bf809">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-GEN-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Brake temperature resolution</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-001" title="SWR-GEN-001">SWR-GEN-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Authenticity of software updates</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-001" title="SWR-GEN-001">SWR-GEN-001</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -1049,16 +1049,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The brake temperature shall have a resolution of 0.1 degC.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A software update shall be installed only if its digital signature has been verified successfully.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-3cc07330">
+<div class="need_container docutils container" id="SNCB-d588ad40">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-GEN-002">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Core load limit</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-002" title="SWR-GEN-002">SWR-GEN-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Order within the brake cycle</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-002" title="SWR-GEN-002">SWR-GEN-002</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -1070,16 +1070,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The core load shall stay below 70 percent.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>In every 50 ms cycle, the brake temperatures shall be measured first, then the thermal protection shall be evaluated, and then the brake request shall be computed.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-ebbf1c73">
+<div class="need_container docutils container" id="SNCB-cee0a954">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-GEN-003">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Service brake availability</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-003" title="SWR-GEN-003">SWR-GEN-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Restart of vehicle state and display</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-003" title="SWR-GEN-003">SWR-GEN-003</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -1091,16 +1091,16 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The service brake shall remain available after a single fault.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The vehicle state software and the instrument cluster software shall each support being terminated and restarted while the control unit is in operation.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-ac9708bc">
+<div class="need_container docutils container" id="SNCB-c59e82b6">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="SWR-GEN-004">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Software update</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-004" title="SWR-GEN-004">SWR-GEN-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Working memory of diagnostics and display</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#SWR-GEN-004" title="SWR-GEN-004">SWR-GEN-004</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
 </div>
 </td>
 </tr>
@@ -1112,12 +1112,12 @@ Synthetic, derived from no real project.</p>
 </div>
 </td>
 </tr>
-<tr class="need content row-odd"><td class="need content" colspan="1"><p>The software shall be updatable over the diagnostic interface.</p></td>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The diagnostic software and the instrument cluster software shall each use no more than 1536 bytes of RAM.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-6c7f2d8f">
+<div class="need_container docutils container" id="SNCB-61a74c74">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="REQ_SHOWCASE_FEATURE_001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -1138,7 +1138,7 @@ Synthetic, derived from no real project.</p>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-58467c26">
+<div class="need_container docutils container" id="SNCB-daf61f5c">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_sgoal docutils align-default" id="REQ_BTP_SAFETY_GOAL">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -1152,6 +1152,7 @@ Synthetic, derived from no real project.</p>
 <div class="line"><span class="needs_rev"><span class="needs_label">rev: </span><span class="needs_data">4</span></span></div>
 </span></span></div>
 <div class="line"><span><div class="line">parent: <span class="parent"><span><span class="needs_dead_link">HAZ_BTP_BRAKE_FADE</span></span></span></div>
+<div class="line">parent incoming: <span class="parent"><span><a class="reference internal" href="#REQ_BTP_DECOMP_MAIN" title="REQ_BTP_SAFETY_GOAL">REQ_BTP_DECOMP_MAIN</a>, <a class="reference internal" href="#REQ_BTP_DECOMP_MONITOR" title="REQ_BTP_SAFETY_GOAL">REQ_BTP_DECOMP_MONITOR</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1161,10 +1162,78 @@ Synthetic, derived from no real project.</p>
 </tbody>
 </table>
 </div>
+<div class="need_container docutils container" id="SNCB-3af6759f">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="REQ_BTP_DECOMP_MAIN">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Main channel measures the temperature and applies the brake request</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BTP_DECOMP_MAIN" title="REQ_BTP_DECOMP_MAIN">REQ_BTP_DECOMP_MAIN</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span><div class="line"><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">approved</span></span></div>
+<div class="line"><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">B(D)</span></span></div>
+<div class="line"><span class="needs_rev"><span class="needs_label">rev: </span><span class="needs_data">2</span></span></div>
+</span></span></div>
+<div class="line"><span><div class="line">parent: <span class="parent"><span><a class="reference internal" href="#REQ_BTP_SAFETY_GOAL" title="REQ_BTP_DECOMP_MAIN">REQ_BTP_SAFETY_GOAL</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The main channel shall measure the brake temperature and shall apply only the permitted brake action.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="need_container docutils container" id="SNCB-e342b873">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="REQ_BTP_DECOMP_MONITOR">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Monitor channel limits the permitted brake action</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BTP_DECOMP_MONITOR" title="REQ_BTP_DECOMP_MONITOR">REQ_BTP_DECOMP_MONITOR</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span><div class="line"><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">approved</span></span></div>
+<div class="line"><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">B(D)</span></span></div>
+<div class="line"><span class="needs_rev"><span class="needs_label">rev: </span><span class="needs_data">2</span></span></div>
+</span></span></div>
+<div class="line"><span><div class="line">parent: <span class="parent"><span><a class="reference internal" href="#REQ_BTP_SAFETY_GOAL" title="REQ_BTP_DECOMP_MONITOR">REQ_BTP_SAFETY_GOAL</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The monitor channel shall reduce the permitted brake action when the brake temperature rises.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="need_container docutils container" id="SNCB-915872d0">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_swreq docutils align-default" id="REQ_BTP_DIAGNOSTICS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Software requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Record thermal protection events</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BTP_DIAGNOSTICS" title="REQ_BTP_DIAGNOSTICS">REQ_BTP_DIAGNOSTICS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span><div class="line"><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">approved</span></span></div>
+<div class="line"><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">A</span></span></div>
+<div class="line"><span class="needs_rev"><span class="needs_label">rev: </span><span class="needs_data">1</span></span></div>
+</span></span></div>
+<div class="line"><span></span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The diagnostics shall record every thermal protection event and shall store a snapshot in non-volatile memory.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="test-cases">
 <h2>Test cases<a class="headerlink" href="#test-cases" title="Link to this heading">¶</a></h2>
-<div class="need_container docutils container" id="SNCB-cfb404cc">
+<div class="need_container docutils container" id="SNCB-eb85d41a">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_test docutils align-default" id="TC-BRK-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -1185,7 +1254,7 @@ Synthetic, derived from no real project.</p>
 </tbody>
 </table>
 </div>
-<div class="need_container docutils container" id="SNCB-17a29971">
+<div class="need_container docutils container" id="SNCB-10db8ff6">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_test docutils align-default" id="TC-THP-001">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">

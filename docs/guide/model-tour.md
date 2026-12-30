@@ -7,14 +7,14 @@ checked, and how the demo is released. Paths on this page are from the repositor
 ## The storefront
 
 The model on `main` is the **storefront**: one coherent vehicle-control story that uses every kind
-and every field of the model contract of the SWCraft release it is pinned to, **SWCraft 0.26.0**
-(model contract `12.11.1`). Enumeration values and rules are not coverage targets: not
+and every field of the model contract of the SWCraft release it is pinned to, **SWCraft 0.27.0**
+(model contract `12.13.0`). Enumeration values and rules are not coverage targets: not
 every value of an enumeration is used, and a valid model breaks no rule — showing a rule is what
 the rejected changes below are for.
 
 ## What the model shows
 
-76 elements in the fifteen layers of contract `12.11.1`. Brake Thermal
+76 elements in the fifteen layers of contract `12.13.0`. Brake Thermal
 Protection is the feature, committed, inside a three-level vehicle: `VehicleControl` holds
 `Chassis`, which holds `BrakeSubsystem`, with boundary ports and delegations on the two nested
 compositions; the root holds the connectors between its members. Seven components — six
@@ -29,7 +29,9 @@ inline and by reference to a unit, a compu method and a data constraint, an enum
 and an array, the implementation types they map to — one platform implementation type,
 `PlatformCounter16`, is a stub in the same way — two base types and one mapping set.
 Ten requirements of the feature itself, each with a `version` and a `source`, among them an ASIL D safety goal
-decomposed into two requirements written `B(D)` that name it in `derived_from`, and three design
+decomposed into two requirements written `B(D)` that name it in `derived_from` — the independence such a
+decomposition assumes is not modelled: both channels run in `Task_50ms` on `Core1`, and the monitor
+channel reads the main channel's brake temperature — and three design
 constraints the architecture states and its own numbers meet — each core within its load budget,
 the brake temperature's range and resolution, the ASIL B context both channels run in; the trace
 links live in the elements that satisfy a requirement — in a component, one of its ports or one of
@@ -51,9 +53,10 @@ explicit, on `uint16` — and the evaluation runs inside the exclusive area `The
 start-up may enter. `DiagnosticManager`'s `ProcessDiagnosticEvent` is also started by each arrival
 of a thermal protection event, a data event beside its 100 ms poll, and keeps the last one in the
 variable `LastThermalEvent`, which `ServeSnapshot` reads. The build writes ARXML that validates against the AUTOSAR 4.3.0
-schema where the licensed schema is present, eleven views and the needs file
-`dist/needs.json`: the architecture requirements and the elements that satisfy a requirement, each
-with the path of its file, as a requirements team's Sphinx-Needs build reads them.
+schema where the licensed schema is present, eleven views, the needs file
+`dist/needs.json` and the traceability page `dist/trace.html`. The needs file holds the architecture
+requirements and the elements that satisfy a requirement, each with the path of its file, as the
+Sphinx-Needs build of the requirements' authors reads them.
 Exported on its own with `swcraft generate arxml --component`, each of `BrakeController`,
 `BrakeTemperatureSensor`, `BrakeThermalProtection` and `VehicleStateManager` gives an XSD-valid
 file, while `DiagnosticManager` and `InstrumentCluster` are refused by design: their closures reach
@@ -62,32 +65,45 @@ its own could not contain. `swcraft metrics --project swcraft.yaml` reports what
 architecture is in and where it is heading — on this model one hub, `BrakeThermalProtection` — with
 no overall score; it is no gate.
 
-## What SWCraft 0.26.0 changes for the project
+## What SWCraft 0.27.0 changes for the project
 
-- **A large change comes as a plan.** SWCraft refuses a change that names more than 10 elements or
-  states more than 30 operations until you have approved a plan for it in the review tab; then each
-  item of the plan comes to the tab on its own. Chat step 4 proposes one operation on one element, so
-  it is reviewed as before and no plan is shown.
-- **The clients' files know the plan.** Copilot's agent profile, Kiro's steering and both Copilot
-  instructions files, the project's and the kit's, name the `change_plan` tool, and Copilot's hook
-  file `.github/hooks/swcraft.json` is in its new form, `"version": 1` with a `preToolUse` hook. All
-  are taken from a fresh 0.26.0 scaffold, as *SWCraft: Onboard Project* writes them; the guard's
-  decisions on the chat page are unchanged.
-- **The model and what it builds are unchanged.** The model needed no change: its ARXML, the four
-  component exports, `dist/needs.json` and the test tables' CSVs are the same bytes as the released
-  0.25.0's, and `check-model` prints the same 4 warnings by design. Contract `12.11.1` rewords five
-  descriptions and adds no kind, field or rule.
-- **The review tab writes a created part one field a line.** Each of the three entries of the
-  README's picture lists its fields one a line, its `uuid` line among them, and names the fields
-  left empty on a closing line, such as `(not set: description)`; before, a created part was one
-  line of JSON. The picture is rendered from the installed release by
-  `scripts/render_readme_picture.py`, and `tests/test_readme_picture.py`, run with the pinned SWCraft
-  on `PATH`, fails when that change's review text moves.
+- **The import asks, and keeps the answers.** *Model → Import Requirements* opens a form: it asks
+  once what the types and fields of a delivery mean, says what the import would change, and writes
+  nothing before **Import**. The answers are kept in `swcraft.yaml`, under `requirements_import`, and
+  the next delivery is read with them. On the command line `swcraft import requirements` stops with
+  exit code 3 while a question is open and prints the lines to add; the project carries them ready to
+  paste, `demos/requirements-exchange/import-answers.yaml`. There is no mapping file any more.
+- **An AI assistant proposes links, a person approves them.** *Model → Link Requirements* goes
+  through the requirements document by document. The assistant set up in the project proposes the
+  component, port or runnable each requirement belongs to; a person approves a proposal, chooses
+  another element or none; and the approved links reach the model only with **Write** under their
+  preview, or with `swcraft links apply`. Proposals and approvals are kept in `requirement-links/`,
+  which git ignores. This replaces the earlier search for links with its settings and its record of
+  decisions.
+- **The build draws a traceability page.** `swcraft generate trace` writes `dist/trace.html` from the
+  model alone: which requirements are linked, which links must be confirmed again, which requirements
+  have no link. *Model → Traceability* shows it in a tab. The panel's **Build** has seven steps with
+  it, and `moon.yml` has the task `generate-trace`. The page checks nothing; `swcraft validate` is
+  the gate.
+- **The model says how a requirement was delivered.** Contract `12.13.0` adds two fields to a
+  requirement, and the authors' seven requirements carry both: `delivered`, the type and the status as
+  the delivery spelled them, and `import_source`, the source they came from.
+- **What the model builds is unchanged.** The ARXML, the four component exports, the diagrams,
+  `dist/needs.json` and the test tables' CSVs are the same bytes as the released 0.26.0's, and
+  `check-model` prints the same 4 warnings by design.
+- **The clients' files know the new tool.** Copilot's agent profile and Kiro's steering name
+  `propose_links` and the traceability page and list the two fields. They are taken from a fresh
+  0.27.0 scaffold, as *SWCraft: Onboard Project* writes them.
+
+Since SWCraft 0.26.0 a large change comes as a plan: SWCraft refuses a change that names more than 10
+elements or states more than 30 operations until you have approved a plan for it in the review tab;
+then each item of the plan comes to the tab on its own. Chat step 4 proposes one operation on one
+element, so no plan is shown.
 
 ## Every element keeps its AUTOSAR UUID
 
 Since SWCraft 0.25.0 every element keeps its AUTOSAR `UUID`, so a tool that recognises an element by
-its UUID still recognises it after a rename and a re-export. Contract `12.11.1` gives 44 kinds a
+its UUID still recognises it after a rename and a re-export. Contract `12.13.0` gives 44 kinds a
 `uuid` field: the 42 SWCraft writes as ARXML elements, and a task and each entry of its list of
 runnables, which are the model's own identities and are not written as ARXML:
 
@@ -104,7 +120,7 @@ runnables, which are the model's own identities and are not written as ARXML:
   `INvStorage` shows no `uuid` line.
 - **`dist/needs.json` names an element by its UUID.** A need of a component, port, runnable,
   interface or composition that holds a UUID is `SWC-<uuid>`, `PORT-<uuid>`, … with a `uuid` field;
-  18 of the 33 needs. The requirements team's `conf.py` declares `uuid` and its mapping ignores it,
+  18 of the 30 needs. The `conf.py` of the requirements' Sphinx project declares `uuid`,
   and its site shows the UUID-form ids, so its links hold after a rename
   (`demos/requirements-exchange.md`).
 - **The test tables are `schema_version` `3.0.0`**: two grouped tables, `components.csv` (each
@@ -159,18 +175,20 @@ one; `docs/briefs/FB-SHOWCASE-001-brake-thermal-protection.md` § 5 names them.
 
 `tests/test_model_coverage.py` reads the model contract of the **installed**
 SWCraft and fails when a kind or a field of it is absent from the model, or when the model carries a
-key that contract does not declare. On SWCraft 0.26.0 the model carries 67 of 67 kinds and 403 of
-403 fields, with no undeclared key, and passes `swcraft check-model` with no error and **exactly 4
+key that contract does not declare. On SWCraft 0.27.0 the model carries 67 of 67 kinds and 405 of
+405 fields, with no undeclared key, and passes `swcraft check-model` with no error and **exactly 4
 warnings, by design**: `HAZ_BTP_BRAKE_FADE` is a stub, the placeholder the requirements import
 writes for a parent it does not have — here the hazard the safety goal derives from — and every
 stub is a warning; and three are one stale case:
 `REQ_BTP_TEMPERATURE_RANGE` is at version 2 while its three interfaces still name version 1, the stale case: each of those links needs confirmation, a warning of its own. `check-model --warnings-as-errors` therefore
 fails on exactly that set, and the gate asserts both, so that an unexpected warning still fails it.
-The model holds 11 requirements: the feature's six architecture requirements, its four external
-requirements and the stub. The external requirements carry the provenance a requirements team's
-delivery would: a `revision` each, the delivery that holds them as their `baseline` — `0.9`, the
-requirements team's earlier delivery (below) — and the two baseline requirements their document
-(`BL-SHOWCASE-001`); like the rest of the model, the values are synthetic.
+The model holds 11 requirements: seven the requirements' authors delivered, among them the safety goal and
+its two halves, the architect's three design constraints, and the stub. The authors' requirements carry the provenance an imported delivery
+gives them: a `revision` each, the type and the status they were delivered with (`delivered`), the
+source they came from (`import_source`), the delivery that holds them as their `baseline`, which is
+`0.9`, the authors' earlier delivery (below), and the two baseline requirements their document
+(`BL-SHOWCASE-001`). This state is written into the model, not imported in the walkthrough; like the
+rest of the model, the values are synthetic.
 
 ## The rejected changes
 
@@ -183,28 +201,41 @@ asks for an update flag. `demos/README.md` says how to apply and undo each one;
 
 ## The requirements exchange
 
-`demos/requirements-exchange.md` follows requirements from the team
-that writes them into the architecture and back. A synthetic requirements team keeps its software
-requirements in a Sphinx-Needs project (`demos/requirements-exchange/team/`) — brake requirements
-written against this model's own element names, derived from no real project — and hands the
-architect a delivery, a `needs.json`. Delivery 1.0 holds 50 requirements: the feature's four
-external ones and 46 software requirements, 42 in four documents (*SRS Brake Control*, *SRS Thermal
-Protection*, *SRS Diagnostics*, *SRS Driver Information*) and four with none, eight of them
-distractors the architecture does not realise. The walkthrough imports it with *Model → Import
-Requirements* and the team's mapping (`team.needs-mapping.yaml`), links the new requirements with
-the trace link search — two by hand in Labelling, then the rest of the answer key from a prepared
-proposals file (`prepared-links.json`), each written by **Apply** — and builds `dist/needs.json`,
-which the team's Sphinx site shows beside its requirements, each architecture need linking to its
-file in VS Code (a `vscode://` link SWCraft's extension opens); the team's site comes ready-made in
-three states under `demos/requirements-exchange/sites/`. Delivery 1.1 changes one linked requirement
-and drops a distractor; the link turns unconfirmed on both sides until the architect confirms it.
-The warnings go 4 → 50 → 48 → 12 → 12 → 11, in VS Code and on the command line; the page says how
-to start over, and `demos/requirements-exchange/answer-key.json` is the presenter's script. None of
-it is committed in the model: `tests/test_requirements_exchange.py` holds the shipped state and
-walks the page on the command line on a temporary copy, and holds each ready-made site's needs file
-to the walk's; `scripts/generate_requirements_prepared.py` writes the prepared links and the sites.
-Building the team's site yourself needs Python 3.11 or later and `pip` access to PyPI for the team's
-Sphinx; the project itself still installs nothing.
+`demos/requirements-exchange.md` follows requirements from their authors
+into the architecture and back. The authors keep their software requirements in a Sphinx-Needs
+project (`demos/requirements-exchange/team/`), synthetic brake requirements written against this
+model's own element names and derived from no real project, and hand the architect a delivery, a
+`needs.json`. Delivery 1.0 holds 53 requirements: the seven the model already holds and 46 new software
+requirements, 42 in four documents (*SRS Brake Control*, *SRS Thermal Protection*, *SRS
+Diagnostics*, *SRS Driver Information*) and four with none.
+
+- **Import.** *Model → Import Requirements* asks what the delivery's types and fields mean and keeps
+  the answers in `swcraft.yaml`. `check-model` then prints 50 warnings: the 4 by design and one for
+  each new requirement, which nothing satisfies yet.
+- **Link.** An AI assistant proposes, a person decides in *Link Requirements*, and **Write** puts the
+  approved links into the model. The project carries the answers of one real run of an assistant
+  (`demos/requirements-exchange/proposals/`), so the walkthrough also runs without an assistant. The
+  assistant leaves open what a text does not settle, and it may name only components, ports and
+  runnables; the person's four decisions on that stand, with a reason each, in `decisions.json`. 44 of
+  the 46 are linked in the end, five of them to two elements, and `check-model` prints 6 warnings.
+- **Build.** The traceability page shows what is linked, and `dist/needs.json` goes to the authors,
+  whose Sphinx site shows the architecture beside the requirements, each architecture need linking to
+  its file in VS Code (a `vscode://` link SWCraft's extension opens). The site comes ready-made in
+  three states under `demos/requirements-exchange/sites/`.
+- **The next delivery.** Delivery 1.1 changes one linked requirement and drops another requirement. The
+  link turns unconfirmed on both sides until the architect confirms it in *Link Requirements*.
+
+`demos/requirements-exchange/answer-key.json` names, for each software requirement, the element
+obliged to fulfil it. It was written together with the texts, from the model, and an independent
+reader checked it. For one requirement the text leaves the element open, and for two there is none. It
+is a reference to look things up in, not the walkthrough's script.
+
+The page says how to start over. None of the exchange is committed in the
+model: `tests/test_requirements_exchange.py` holds the shipped state, walks the page on the command
+line on a temporary copy, and holds each ready-made site's needs file to the walk's;
+`scripts/generate_requirements_prepared.py` writes the needs files and the sites. Building the site
+yourself needs Python 3.11 or later and `pip` access to PyPI for Sphinx; the project itself still
+installs nothing.
 
 ## Diagrams in VS Code
 
@@ -259,12 +290,12 @@ Cross-platform verification (`WI-SHOWCASE-001` § 9) has not yet been run on a n
 - `docs/guide/install-on-a-workstation.md` — the one page a colleague follows to install SWCraft and
   this demo on a Windows, macOS or Linux workstation from two zip files; `kit/README.md` and
   `scripts/build_colleague_kit.py` are how the demo's zip is produced.
-- `demos/requirements-exchange.md` — the requirements exchange: a requirements team's delivery
-  imported, linked with the trace link search, published as `dist/needs.json` to the team's Sphinx
-  site, the next delivery's change confirmed on both sides, and how to start over.
+- `demos/requirements-exchange.md` — the requirements exchange: a delivery imported,
+  linked from an AI assistant's proposals that a person approves, published as `dist/needs.json` to
+  the authors' Sphinx site, the next delivery's change confirmed on both sides, and how to start over.
 - `demos/requirements-exchange-presentation.md` — the requirements exchange told to an audience in
-  ten slides (*Enrich, never change*), the speaker notes as comments; `demos/build_public.py`
-  renders it as the presenter's `demos/requirements-exchange-presentation.html` and the public
+  twelve slides (*Links added, requirements never changed*), the speaker
+  notes as comments; `demos/build_public.py` renders it as the presenter's `demos/requirements-exchange-presentation.html` and the public
   `demos/requirements-exchange-presentation-public.md` and `.html`. The kit ships the public HTML
   only, linked from the exchange's page and the demos' index.
 
@@ -279,9 +310,9 @@ or ISO 26262 qualification claim.
 ## Setup and build
 
 **This project installs nothing.** The SWCraft toolchain is installed **once per machine** from
-the workstation archive. Download `swcraft-0.26.0-<platform>.zip` (`linux-x64`, `windows-x64` or
+the workstation archive. Download `swcraft-0.27.0-<platform>.zip` (`linux-x64`, `windows-x64` or
 `macos-arm64`) and its `SHA256SUMS-<platform>` from the Releases page of SWCraft's repository,
-<https://github.com/swcraft-dev/swcraft/releases/tag/v0.26.0>, check the zip's SHA-256 against its
+<https://github.com/swcraft-dev/swcraft/releases/tag/v0.27.0>, check the zip's SHA-256 against its
 line in that file (`WI-SHOWCASE-001` § 8.3 has the commands), and unpack it. On macOS, clear the
 quarantine flag on the unpacked folder once before the installer, since the archive is not signed:
 
@@ -299,8 +330,8 @@ workstation needs no Python, no Node.js and no access to the VS Code Marketplace
 `toolchain_version` in `swcraft.yaml` names the release this project is built with, and every
 `swcraft` command checks that pin before it does anything else. moon is the other per-machine
 tool; `.prototools` pins its version for `proto use`. There is no `.venv`, no bootstrap and no
-requirements file of the project's own (`demos/requirements-exchange/team/requirements.txt` is the
-requirements team's, for its Sphinx site) — a leftover `.venv` activated in a terminal shadows the installation, so delete
+requirements file of the project's own (`demos/requirements-exchange/team/requirements.txt` is for
+the requirements' Sphinx site) — a leftover `.venv` activated in a terminal shadows the installation, so delete
 one if you find it.
 
 The build is the committed graph:
@@ -342,9 +373,9 @@ licensed schema was not found and the check was structural.
 build and pin the colleague kit and the two workflows (the work repository's
 `verify.yml` and `.github/workflows/release.yml`) and check the model, on the CI
 runner or a maintainer's machine, with any Python 3.11 or newer. Nothing a user of the project
-runs to build it is Python. The one Python member of the kit is the requirements team's
-`demos/requirements-exchange/team/conf.py`, which only the team's own Sphinx reads, in step 4 of the
-requirements exchange.
+runs to build it is Python. The one Python member of the kit is
+`demos/requirements-exchange/team/conf.py`, which only the requirements' own Sphinx build reads, in
+the requirements exchange.
 
 Run the tests with a Python of the machine named by its path (`/usr/bin/python3.12`, `py -3.12`),
 not with the `python3` the setup above puts on `PATH`: that one is the SWCraft installation's own
@@ -358,7 +389,7 @@ python3 -m unittest discover -s tests -v
 Several of the tests run the installed SWCraft: `tests/test_model_coverage.py`, the coverage gate,
 `tests/test_rejected_changes.py`, which applies each rejected change to a temporary copy of the
 model, `tests/test_requirements_exchange.py`, which walks the requirements exchange on one,
-`tests/test_requirements_deliveries.py`, which imports the team's two deliveries into one, and the
+`tests/test_requirements_deliveries.py`, which imports the two deliveries into one, and the
 tests of the demonstration pages — `tests/test_test_tables.py`, `tests/test_chat_scenario.py`,
 `tests/test_diagram_navigation.py` and `tests/test_client_files.py` — and
 `tests/test_readme_picture.py`, which stages the README picture's recorded change on a copy. They
@@ -367,7 +398,7 @@ the coverage gate runs the probe `tests/model_coverage_probe.py` under the insta
 Python. Without SWCraft on `PATH`, or with a release other than the one
 `swcraft.yaml` pins, they **skip** and say why; with `SHOWCASE_REQUIRE_SWCRAFT=1` in the environment
 either case is a **failure** instead — set it on a maintainer's machine, where a skip would hide the
-model's check:
+model's check; the gate, `verify.yml`, sets it too:
 
 ```text
 SHOWCASE_REQUIRE_SWCRAFT=1 python3 -m unittest discover -s tests -v
@@ -378,18 +409,20 @@ SHOWCASE_REQUIRE_SWCRAFT=1 python3 -m unittest discover -s tests -v
 and closed paths, the legal files to their texts, and the open files to a scan for private
 addresses, home paths, e-mail addresses, dead relative links and, in the README and
 `docs/guide/`, closed paths.
-`scripts/generate_requirements_deliveries.py` writes the requirements team's two sources from one
+`scripts/generate_requirements_deliveries.py` writes the two deliveries' sources from one
 table; `tests/test_requirements_deliveries.py` holds the committed sources to it (`--check`), the
-two deliveries and the answer key to that table, and the team's `conf.py` to the showcase's address
-and the handover path.
+two deliveries to that table, the answer key, the saved proposals and the decisions to delivery 1.0
+and the model's elements, and the Sphinx project's `conf.py` to the showcase's address and the
+handover path.
 
 Four more scripts write committed files. The first three take `--check`, which writes nothing and
 exits 1 when a committed file differs from what the script would write:
 
-- `scripts/generate_requirements_prepared.py` writes the requirements exchange's prepared links and
-  the three needs files, and with `--sphinx-build <venv>/bin/sphinx-build` the team's four sites (the
-  three states and delivery 1.0 before the handover, `sites/1.0-original/`). It
-  needs the pinned SWCraft on `PATH` and, for the sites, the team's Sphinx: a virtual environment
+- `scripts/generate_requirements_prepared.py` writes the requirements exchange's three needs files,
+  and with `--sphinx-build <venv>/bin/sphinx-build` the four sites (the three states and delivery 1.0
+  before the handover, `sites/1.0-original/`). It follows the walkthrough on a temporary copy, with
+  the saved proposals approved as the person's decisions say. It
+  needs the pinned SWCraft on `PATH` and, for the sites, Sphinx: a virtual environment
   made from `demos/requirements-exchange/team/requirements.txt`. Without `--sphinx-build` it refuses
   to change a needs file, since the site built from it would go stale; `--check` compares the sites
   with Sphinx-Needs' random container ids (`SNCB-…`) masked. `tests/test_requirements_exchange.py`
@@ -431,17 +464,33 @@ maintainer walks the showcase by hand in VS Code, on the colleague kit unpacked 
 folder, only when a release changes a demonstration scenario or its steps in the panel (the
 maintainer's rule of 2026-11-08).
 
+The order is fixed: SWCraft's release comes first, the showcase's after it. Only once SWCraft
+`vX.Y.Z` is published on its GitHub Releases page, with `swcraft-X.Y.Z-linux-x64.zip` and
+`SHA256SUMS-linux-x64`, does `toolchain_version` in `swcraft.yaml` move to `X.Y.Z`. The gate
+installs the pinned release from that page, so a pin naming a release that is not published yet
+fails the gate's install step, and the migration cannot go green before SWCraft's release exists.
+Raising the pin is then all the gate needs: it reads the version from the manifest.
+
 ### The gate, which publishes nothing
 
 The showcase is developed in the maintainer's work
 repository, whose workflow `verify.yml` runs on a Linux runner on every push to `main`, on every
-`v*` tag and on demand. It runs this repository's unit tests and builds the kit at the SWCraft
-release `swcraft.yaml` pins -- read from the manifest with the repository's own parser, never
-written into the workflow -- with `--tagged` on a tag only, and prints the kit's `SHA256SUMS`. It
-then does both again in a tree made of the open paths alone (`public-paths.txt`), so a test or a
-build step that needs a file the open copy does not carry fails there first. It uploads nothing
-and reads no secret. `tests/test_verify_workflow.py` holds it, and skips where the workflow is not
-present, as in the open copy.
+`v*` tag and on demand. It reads the SWCraft release `swcraft.yaml` pins with the repository's own
+parser -- the version is never written into the workflow -- and installs that release from its
+workstation archive on SWCraft's GitHub Releases page (`scripts/install_pinned_swcraft.py`), checked
+against the release's `SHA256SUMS-linux-x64` before anything of it runs. The archive is kept on the
+runner under its version and SHA-256 and checked again on every run; the installation is made
+afresh. It then runs this repository's unit tests with `SHOWCASE_REQUIRE_SWCRAFT=1`, so a test that
+needs SWCraft fails rather than skips, and with `--no-skips`, so a test that skips for any reason
+fails the run;
+`tests/run_suite.py` counts and names the skips at the end of the log. It builds the kit at the
+pinned release, with `--tagged` on a tag only, and prints the kit's `SHA256SUMS`. It then does both
+again in a tree made of the open paths alone (`public-paths.txt`), with SWCraft too, so a test or a
+build step that needs a file the open copy does not carry fails there first; there a skip is
+refused too, except the workflow's own test, which skips there by design, because the workflow is
+absent. It
+uploads nothing and reads no secret. `tests/test_verify_workflow.py` holds it, and skips where the
+workflow is not present, as in the open copy.
 
 ### The open copy, one commit per release
 
@@ -465,8 +514,9 @@ install page links both Releases pages.
 The tag names the *showcase* release; the kit's filename names the *SWCraft* release it is pinned
 to. They coincide when the showcase is tagged at a migration, and nothing requires them to.
 
-What neither workflow does: build the model. There is no SWCraft toolchain on their runners --
-this project installs nothing and the toolchain is one installation per machine -- so
-`moon run :build` and `swcraft validate` do not run there, the coverage gate and the
-rejected-change test skip, and a model defect is not caught by a tag. A release's model is
-exercised on a workstation, and the record is the maintainer's evidence record of the migration.
+What neither workflow does: build the model. `moon run :build` and `swcraft validate` do not run
+there. The model is exercised by the gate's SWCraft-gated tests -- `check-model`, the coverage gate,
+the rejected changes, the generated files compared with what the pinned release writes -- and on a
+workstation, and the record is the maintainer's evidence record of the migration. `release.yml` has
+no SWCraft on GitHub's runner, so its gated tests skip there: what gates them for the open copy is
+the green `verify.yml` run the publish step requires on the commit the copy is made from.

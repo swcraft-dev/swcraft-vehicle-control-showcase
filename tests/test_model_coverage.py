@@ -17,7 +17,8 @@ Two tests split the claim so that a broken probe cannot pass for full coverage:
   ``STALE_WARNING`` -- which the toolchain's total line ``findings_total()``
   counts, so ``--warnings-as-errors`` fails it on exactly that set;
 * the "no id missing" test: every kind and every field of the installed
-  contract is carried, so a change that loses any of them fails. (When the gate
+  contract is carried, so a change that loses any of them fails, and their
+  numbers are the ones the documents state. (When the gate
   landed the model missed 40 of 58 kinds and 224 of 295 fields; the execution
   log records that list.)
 
@@ -65,6 +66,11 @@ STALE_WARNING = (
     "WARNING: Interface '{holder}' satisfies '{id}@1', but requirement '{id}' is at version 2: "
     "confirm the link against version 2 and write '{id}@2'."
 )
+
+
+# The size of the pinned release's contract, which the model tour and the brief state.
+CONTRACT_KINDS = 67
+CONTRACT_FIELDS = 405
 
 
 def expected_warnings() -> list[str]:
@@ -453,6 +459,27 @@ class TestNoIdMissing(unittest.TestCase):
         facts = report()
         absent = sorted(missing(facts, "kinds")) + sorted(missing(facts, "fields"))
         self.assertEqual([], absent, f"{len(absent)} ids missing:\n" + "\n".join(absent))
+        self.assertEqual((CONTRACT_KINDS, CONTRACT_FIELDS), (len(facts["kinds"]), len(facts["fields"])))
+
+
+class TestLinks(unittest.TestCase):
+    """The probe's ``--links``: the model's ``satisfies`` lists, and nothing beside the model."""
+
+    def test_the_links_come_from_the_model_alone(self) -> None:
+        committed = gate.model_links(toolchain())
+        self.assertEqual({"links"}, set(committed))
+        stale = [entry for entry in committed["links"] if f"{STALE_REQUIREMENT}@1" in entry["members"]]
+        self.assertEqual(
+            [{"kind": "interface", "owner": None, "name": holder} for holder in STALE_HOLDERS],
+            [entry["site"] for entry in stale],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "model"
+            shutil.copytree(gate.MODEL_ROOT, copy)
+            (Path(tmp) / "trace-decisions.yaml").write_text(
+                "decisions:\n- requirement: REQ_BTP_CORE_LOAD\n  decision: reject\n", encoding="utf-8", newline="\n"
+            )
+            self.assertEqual(committed, gate.model_links(toolchain(), copy))
 
 
 class TestNegativeControl(unittest.TestCase):

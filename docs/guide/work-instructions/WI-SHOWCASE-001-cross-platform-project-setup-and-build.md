@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WI-SHOWCASE-001 |
-| Revision | 0.33 |
+| Revision | 0.34 |
 | Status | Draft — not released for production use |
 | Owner | Vehicle Control Showcase project lead |
 | Applies to | This repository |
@@ -44,7 +44,8 @@ The following files and behaviors are shared:
 - requirements, scenarios, and expected semantic results;
 - Moon build graph and toolchain version pins;
 - deterministic SWCraft commands;
-- generated ARXML, diagrams, the needs file `dist/needs.json`, and report semantics;
+- generated ARXML, diagrams, the needs file `dist/needs.json`, the traceability page
+  `dist/trace.html`, and report semantics;
 - acceptance criteria and evidence format.
 
 Only machine-local concerns may differ:
@@ -264,7 +265,7 @@ moon run :build
 Expected result:
 
 - model consistency checks pass before generation;
-- ARXML, diagrams, and the needs file are regenerated from a clean output state;
+- ARXML, diagrams, the needs file, and the traceability page are regenerated from a clean output state;
 - ARXML validation reports whether it used structural or XSD mode;
 - the command exits with status 0;
 - a failed build leaves no stale generated artifact that could be mistaken for current output.
@@ -302,6 +303,7 @@ platforms.
 | ARXML generation | Required | Required | SHA-256 and semantic/XSD verdict |
 | Diagram generation | Required | Required | SHA-256 of `views/index.html` or documented rendering delta |
 | Needs file generation (`dist/needs.json`) | Required | Required | SHA-256 |
+| Traceability page generation (`dist/trace.html`) | Required | Required | SHA-256 |
 | Failure removes stale outputs | Required | Required | Negative-test result |
 | Component export scenario | Required before demo release | Required before demo release | Closure summary and hash |
 
@@ -466,3 +468,4 @@ For each formal rehearsal or platform gate, record:
 | 0.31 | 2026-11-26 | Migrated to SWCraft 0.24.0 (contract `12.7.1`, a patch over 0.23.0's `12.7.0`: 67 kinds and 359 fields, unchanged): the pin. The release's archives, a macOS one among them, are downloaded from the Releases page of SWCraft's repository on GitHub, so § 8.3 names that page and the sums file, checks the archive's SHA-256 against its line, and adds the macOS step that clears the quarantine flag on the unpacked folder before the installer. The client files are taken from a fresh 0.24.0 scaffold as § 7 says (Copilot's agent profile and instructions and Kiro's steering changed); `moon.yml` follows the template's comment. The release reads a `.env` from the project's folder only; § 8.5's environment variable is unaffected. The generated ARXML, the Sphinx-Needs export and the component exports are byte-identical to what 0.23.0 generates from the same model; `check-model` still prints the 4 warnings by design. Evidence: the migration's evidence record. | Draft / not approved |
 | 0.32 | 2026-12-10 | Migrated to SWCraft 0.25.0 (contract `12.10.0`: 67 kinds and 401 fields, 42 of them a `uuid`): the pin, then the model's UUIDs, given once by `swcraft uuid assign` (165 UUIDs in 49 elements, `uuid` lines only, committed on their own). The model holds no `true` or `false` in a number field, which the release refuses. The client files are taken from a fresh 0.25.0 scaffold as § 7 says (Copilot's agent profile and Kiro's steering list the `uuid` field). The generated ARXML carries each element's `UUID` attribute; with those attributes taken out, it and the component exports are byte-identical to what 0.24.0 generates from the same model, and `check-model` still prints the 4 warnings by design. No procedure step changed. Evidence: the migration's evidence record. | Draft / not approved |
 | 0.33 | 2026-12-15 | Migrated to SWCraft 0.26.0 (contract `12.11.1`, a patch over the released 0.25.0's `12.11.0`: five descriptions reworded, 67 kinds and 403 fields unchanged): the pin. The client files are taken from a fresh 0.26.0 scaffold as § 7 says (Copilot's agent profile and instructions and Kiro's steering name the `change_plan` tool; Copilot's hook file `.github/hooks/swcraft.json` is in its new form, `"version": 1` with a `preToolUse` hook). The model needed no change. The generated ARXML, the Sphinx-Needs export, the component exports and the test tables' CSVs are byte-identical to what the released 0.25.0 generates from the same model, and `check-model` still prints the 4 warnings by design. No procedure step changed. Evidence: the migration's evidence record. | Draft / not approved |
+| 0.34 | 2026-12-30 | Migrated to SWCraft 0.27.0 (contract `12.13.0`, two minors over `12.11.1`: 67 kinds, and 405 fields with a requirement's new `delivered` and `import_source`): the pin. The client files are taken from a fresh 0.27.0 scaffold as § 7 says (Copilot's agent profile and Kiro's steering name the `propose_links` tool and the traceability page). The build graph draws the traceability page `dist/trace.html` with a new task, `generate-trace`; §§ 3 and 8.4 name the page, and § 9 asks for its SHA-256. The four external requirements carry the two new fields. The generated ARXML, the diagrams, the Sphinx-Needs export, the component exports and the test tables' CSVs are byte-identical to what the released 0.26.0 generates, and `check-model` still prints the 4 warnings by design. The commands of the procedure are unchanged. Evidence: the migration's evidence record. | Draft / not approved |

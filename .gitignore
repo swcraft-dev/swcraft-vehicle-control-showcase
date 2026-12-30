@@ -14,6 +14,9 @@ views/
 # The requirements team's copy of the architecture (step 4 of the requirements exchange)
 demos/requirements-exchange/team/swcraft/
 
+# SWCraft's link proposals and approvals, also when the folder is made by hand
+requirement-links/
+
 # IDE and operating-system state
 .DS_Store
 Thumbs.db

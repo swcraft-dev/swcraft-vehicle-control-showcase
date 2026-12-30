@@ -1,0 +1,107 @@
+{
+  "document": null,
+  "formatVersion": 1,
+  "kind": "requirement-link-proposals",
+  "openPart": null,
+  "parts": [
+    {
+      "client": "claude-code",
+      "model": "claude-opus-5-6",
+      "requirements": [
+        "SWR-GEN-001",
+        "SWR-GEN-002",
+        "SWR-GEN-003",
+        "SWR-GEN-004"
+      ],
+      "token": "00000000000000000000000000000001"
+    }
+  ],
+  "proposals": [
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:e973fc46e01580a6d856b6d3bce653753f4890c1267c860db2546e08d142ae4e",
+      "group": {
+        "reason": "No component, port or runnable in the list installs software updates or verifies signatures.",
+        "target": null
+      },
+      "requirement": "SWR-GEN-001",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:bae2fa835b66792dec74efb5378b8435b0b0831f78ff8b3a96296ab86582082a",
+      "group": {
+        "reason": "The order is set by the task Task_50ms, which runs the runnables in this order; no single component, port or runnable in the list can ensure it.",
+        "target": null
+      },
+      "requirement": "SWR-GEN-002",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:f0c20f12b5f10249024cde00063b207620fd4f2dd75dc6c27b61105f302af9eb",
+      "group": {
+        "reason": "This is the instrument cluster software; the component declares that it can be terminated and restarted.",
+        "target": {
+          "kind": "swc",
+          "name": "InstrumentCluster",
+          "owner": null
+        },
+        "topic": "Termination and restart"
+      },
+      "requirement": "SWR-GEN-003",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:f0c20f12b5f10249024cde00063b207620fd4f2dd75dc6c27b61105f302af9eb",
+      "group": {
+        "reason": "This is the vehicle state software; the component declares that it can be terminated and restarted.",
+        "target": {
+          "kind": "swc",
+          "name": "VehicleStateManager",
+          "owner": null
+        },
+        "topic": "Termination and restart"
+      },
+      "requirement": "SWR-GEN-003",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:dcb8c66b5be5c44e22a68600fe0f88833cf68c074ed9c6e871bd146ce010e07c",
+      "group": {
+        "reason": "This is the diagnostic software; the component declares a RAM budget of 1536 bytes.",
+        "target": {
+          "kind": "swc",
+          "name": "DiagnosticManager",
+          "owner": null
+        },
+        "topic": "Memory budget"
+      },
+      "requirement": "SWR-GEN-004",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:dcb8c66b5be5c44e22a68600fe0f88833cf68c074ed9c6e871bd146ce010e07c",
+      "group": {
+        "reason": "This is the instrument cluster software; the component declares a RAM budget of 1536 bytes.",
+        "target": {
+          "kind": "swc",
+          "name": "InstrumentCluster",
+          "owner": null
+        },
+        "topic": "Memory budget"
+      },
+      "requirement": "SWR-GEN-004",
+      "version": 1
+    }
+  ]
+}

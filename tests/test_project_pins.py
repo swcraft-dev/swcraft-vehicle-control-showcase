@@ -12,7 +12,7 @@ a version written in another form is not reached.
 
 It also holds the configuration around them: the manifest's outputs and roots, the
 build graph in ``moon.yml``, and the workspace settings (the spell checker's ignored
-folders, the requirements import's mapping).
+folders, the retired keys).
 """
 
 from __future__ import annotations
@@ -50,7 +50,6 @@ RELEASE_TOKENS = re.compile(
             rf"\btoolchain_version\W+{_VERSION}",
             rf"\b(?:release|version)\W{{1,3}}{_VERSION}",
             rf"\bthe {_VERSION} archive",
-            rf'"swcraftVersion":\s*"{_VERSION}"',
         )
     )
 )
@@ -65,7 +64,6 @@ USER_FILE_GLOBS = (
     "kit/README.md",
     "demos/*.md",
     "demos/*.html",
-    "demos/requirements-exchange/prepared-links.json",
     "docs/guide/**/*.md",
     "docs/briefs/*.md",
 )
@@ -82,6 +80,12 @@ RETIRED = (
     "setup-showcase.ps1",
     "scripts/setup_showcase.py",
     "tests/test_setup_showcase.py",
+)
+
+#: Workspace settings SWCraft no longer declares: the trace link search's and the import's mapping file.
+RETIRED_SETTINGS = (
+    "swcraft.experiments.trace.config",
+    "swcraft.requirementsImport.mapping",
 )
 
 
@@ -204,6 +208,17 @@ class TestPins(unittest.TestCase):
             with self.subTest(task=task):
                 self.assertIn("generate-needs", tasks[task]["deps"])
 
+    def test_the_build_graph_draws_the_trace_page(self) -> None:
+        tasks = moon_tasks()
+        self.assertIn("generate-trace", tasks)
+        trace = tasks["generate-trace"]
+        self.assertEqual(["generate", "trace", "--project", "swcraft.yaml"], trace["args"])
+        self.assertEqual(["check-model"], trace["deps"])
+        self.assertEqual(["dist/trace.html"], trace["outputs"])
+        for task in ("validate-arxml", "build"):
+            with self.subTest(task=task):
+                self.assertIn("generate-trace", tasks[task]["deps"])
+
     def test_the_spell_checker_ignores_the_model_and_the_generated_folders(self) -> None:
         """The release note's step 6: the template's ``cSpell.ignorePaths``, from the manifest's roots."""
         settings = json.loads((PROJECT_ROOT / ".vscode" / "settings.json").read_text(encoding="utf-8"))
@@ -214,17 +229,12 @@ class TestPins(unittest.TestCase):
                 self.assertIn(key, roots)
                 self.assertIn(f"{roots[key]}/**", ignored)
 
-    def test_the_requirements_import_mapping_exists_outside_the_model(self) -> None:
-        """*Import Requirements…* offers the workspace's mapping: a project-relative path that exists.
-
-        Outside ``model_root``, so the mapping is never read as a model file.
-        """
+    def test_the_retired_settings_are_gone(self) -> None:
+        """The pinned release's extension declares neither key, so a value left behind is read by nothing."""
         settings = json.loads((PROJECT_ROOT / ".vscode" / "settings.json").read_text(encoding="utf-8"))
-        mapping = settings.get("swcraft.requirementsImport.mapping")
-        self.assertEqual("demos/requirements-exchange/team.needs-mapping.yaml", mapping)
-        self.assertTrue((PROJECT_ROOT / mapping).is_file(), mapping)
-        model_root = (PROJECT_ROOT / manifest()[0]["model_root"]).resolve()
-        self.assertFalse((PROJECT_ROOT / mapping).resolve().is_relative_to(model_root), mapping)
+        for key in RETIRED_SETTINGS:
+            with self.subTest(setting=key):
+                self.assertNotIn(key, settings)
 
     def test_toolchain_version_is_one_exact_release(self) -> None:
         self.assertEqual("1.2.3", KIT.parse_toolchain_version('name: x\ntoolchain_version: "1.2.3"\n'))

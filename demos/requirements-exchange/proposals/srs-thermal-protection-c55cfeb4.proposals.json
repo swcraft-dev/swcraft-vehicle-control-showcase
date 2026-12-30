@@ -1,0 +1,237 @@
+{
+  "document": "SRS Thermal Protection",
+  "formatVersion": 1,
+  "kind": "requirement-link-proposals",
+  "openPart": null,
+  "parts": [
+    {
+      "client": "claude-code",
+      "model": "claude-opus-5-6",
+      "requirements": [
+        "SWR-THP-001",
+        "SWR-THP-002",
+        "SWR-THP-003",
+        "SWR-THP-004",
+        "SWR-THP-005",
+        "SWR-THP-006",
+        "SWR-THP-007",
+        "SWR-THP-008",
+        "SWR-THP-009",
+        "SWR-THP-010",
+        "SWR-THP-011",
+        "SWR-THP-012"
+      ],
+      "token": "00000000000000000000000000000005"
+    }
+  ],
+  "proposals": [
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:ffce97cd1ae236622f2c281ea10e7cbb28876934319cb3f4d1a539654b659ccb",
+      "group": {
+        "reason": "This runnable is the evaluation of the thermal protection; it runs every 50 ms and declares a worst-case execution time of 3500 us.",
+        "target": {
+          "kind": "runnable",
+          "name": "EvaluateThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Timing of the thermal evaluation"
+      },
+      "requirement": "SWR-THP-001",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:51f113f289abc6c62439bec253784364833d3665ea5375796adf9f9884d46968",
+      "group": {
+        "reason": "This runnable is started by the init event and writes the permitted brake action.",
+        "target": {
+          "kind": "runnable",
+          "name": "InitThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Permitted brake action at start-up"
+      },
+      "requirement": "SWR-THP-002",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:ad97b091c83cf975f5541da0ca03f8124dfb54ff2dd292353030302576219cc8",
+      "group": {
+        "reason": "This runnable writes the filtered brake temperature, compares the temperature against the derating thresholds and publishes the permitted action.",
+        "target": {
+          "kind": "runnable",
+          "name": "EvaluateThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Filtering and derating"
+      },
+      "requirement": "SWR-THP-003",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:e123dbed29b5ad6e9ec7adcd31fa1b5ce1f0cb27c9848f65120ee021adbfc9c1",
+      "group": {
+        "reason": "The thermal protection receives the brake temperature on this port, which declares a 150 ms timeout with replacement, saturation of out-of-range values and end-to-end protection.",
+        "target": {
+          "kind": "port",
+          "name": "rBrakeTemperature",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Reception of the brake temperature"
+      },
+      "requirement": "SWR-THP-004",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:3984320312475b48241a0c58c8947c24f1deeb2c7a8de498ea4cef3384298de3",
+      "group": {
+        "reason": "The thermal protection receives the brake temperature on this port, which declares a 150 ms timeout with replacement, saturation of out-of-range values and end-to-end protection.",
+        "target": {
+          "kind": "port",
+          "name": "rBrakeTemperature",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Reception of the brake temperature"
+      },
+      "requirement": "SWR-THP-005",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:c0f4f89b8921b236c22d30cd461c66a1e7002e43e1f4b4b95516a3d6ab10ce49",
+      "group": {
+        "reason": "The thermal protection receives the brake temperature on this port, which declares a 150 ms timeout with replacement, saturation of out-of-range values and end-to-end protection.",
+        "target": {
+          "kind": "port",
+          "name": "rBrakeTemperature",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Reception of the brake temperature"
+      },
+      "requirement": "SWR-THP-006",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:bff96923308e9d2171d3568bd49db5f8e2ae4051480064d27ea91934c2949eb2",
+      "group": {
+        "reason": "The safety level applies to the thermal protection software as a whole; the component declares ASIL B.",
+        "target": {
+          "kind": "swc",
+          "name": "BrakeThermalProtection",
+          "owner": null
+        },
+        "topic": "Safety level of the thermal protection"
+      },
+      "requirement": "SWR-THP-007",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:8ef7e79766c5c926b9f295461792b0e8cde0de26e66c0b5124febcd297d7bcd7",
+      "group": {
+        "reason": "This runnable is the evaluation of the thermal protection; it runs every 50 ms and declares a worst-case execution time of 3500 us.",
+        "target": {
+          "kind": "runnable",
+          "name": "EvaluateThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Timing of the thermal evaluation"
+      },
+      "requirement": "SWR-THP-008",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:e17bd38b78fca50d2dab977673aea447a08049344e24de98ef56db919cb99982",
+      "group": {
+        "reason": "This runnable reads both the vehicle operating state and the brake request, so it is the one that can check them against each other.",
+        "target": {
+          "kind": "runnable",
+          "name": "EvaluateThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Plausibility of the vehicle operating state"
+      },
+      "requirement": "SWR-THP-009",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:f10034e134dec16830add72490bfa0f9f4a2d8291c6baa33910bddd2ad23ae17",
+      "group": {
+        "reason": "This is the cyclic evaluation the requirement names; it runs inside the exclusive area ThermalState that guards the derating state.",
+        "target": {
+          "kind": "runnable",
+          "name": "EvaluateThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Consistency of the derating state"
+      },
+      "requirement": "SWR-THP-010",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:f10034e134dec16830add72490bfa0f9f4a2d8291c6baa33910bddd2ad23ae17",
+      "group": {
+        "reason": "This is the initialization the requirement names; it can enter the exclusive area ThermalState that guards the derating state.",
+        "target": {
+          "kind": "runnable",
+          "name": "InitThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Consistency of the derating state"
+      },
+      "requirement": "SWR-THP-010",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:fc2f6d04dc184f9ddf77849ccb5942ac0359c58fbebbbb466ce51aab0dd8480d",
+      "group": {
+        "reason": "The thermal protection outputs the thermal status on this port; its interface carries a temperature and a state together.",
+        "target": {
+          "kind": "port",
+          "name": "pThermalProtectionStatus",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Content of the thermal status"
+      },
+      "requirement": "SWR-THP-011",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:c932756660d932e5ec51c254f846f3b7195320c4d8ea3e505ca24ccedd62a442",
+      "group": {
+        "reason": "This runnable writes the filtered brake temperature, compares the temperature against the derating thresholds and publishes the permitted action.",
+        "target": {
+          "kind": "runnable",
+          "name": "EvaluateThermalProtection",
+          "owner": "BrakeThermalProtection"
+        },
+        "topic": "Filtering and derating"
+      },
+      "requirement": "SWR-THP-012",
+      "version": 1
+    }
+  ]
+}

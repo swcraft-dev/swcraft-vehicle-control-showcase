@@ -3,356 +3,356 @@
 Vehicle control software requirements, delivery 1.0
 ===================================================
 
-The requirements team's software requirements for the vehicle control architecture.
+The software requirements for the vehicle control architecture.
 Synthetic, derived from no real project.
 
 SRS Brake Control
 -----------------
 
-.. swreq:: Brake request processing
+.. swreq:: Cycle of the brake request
    :id: SWR-BRK-001
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake controller shall process every brake request within one control cycle.
+   The brake request shall be computed and output every 50 ms.
 
-.. swreq:: Brake request input
+.. swreq:: Braking in the protective state
    :id: SWR-BRK-002
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake controller shall receive the brake request from the pedal interface.
+   While the thermal protection permits protective action only, the brake control shall not request any other brake action.
 
-.. swreq:: Permitted brake action applied
+.. swreq:: Temperature input of the brake control
    :id: SWR-BRK-003
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake controller shall apply only the permitted brake action.
+   The brake control shall use the temperature measured at the rear brake as its temperature input.
 
-.. swreq:: Rear brake temperature use
+.. swreq:: Cycle of the temperature measurement
    :id: SWR-BRK-004
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake controller shall read the rear brake temperature before each brake request is processed.
+   The current temperature of the front brake and of the rear brake shall be made available every 50 ms.
 
-.. swreq:: Brake request rejection
+.. swreq:: Temperatures of the individual wheels
    :id: SWR-BRK-005
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   A brake request that exceeds the permitted brake action shall be limited, not rejected.
+   In addition to the brake disc temperature, the temperature measurement shall output a separate brake temperature for each of the four wheels.
 
-.. swreq:: Brake request timing
+.. swreq:: Same measurement software for front and rear
    :id: SWR-BRK-006
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   Processing of a brake request shall complete within 10 ms.
+   The software that measures the brake temperature shall be usable without modification for both the front and the rear brake.
 
-.. swreq:: Brake request plausibility
+.. swreq:: No termination of measurement and control
    :id: SWR-BRK-007
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake request shall be checked for plausibility against the operating state.
+   The software for measuring the brake temperature and the software for computing the brake request shall not be terminated or restarted while the control unit is in operation.
 
-.. swreq:: Brake pressure ramp
+.. swreq:: Working memory of the brake control
    :id: SWR-BRK-008
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake pressure shall ramp up at no more than 200 bar/s.
+   The brake control software shall not use more than 3072 bytes of RAM.
 
-.. swreq:: Brake controller start
+.. swreq:: Safety classification of the disc temperature
    :id: SWR-BRK-009
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The brake controller shall be ready to process a brake request 50 ms after start.
+   Wherever the brake disc temperature is exchanged between software components, the signal shall be classified as ASIL B.
 
-.. swreq:: Brake controller degraded mode
+.. swreq:: Start value of the brake temperature
    :id: SWR-BRK-010
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   In degraded mode the brake controller shall keep the last permitted brake action.
+   Until the first measured value is available, a defined start value shall be used for the brake temperature.
 
-.. swreq:: Pedal feel
+.. swreq:: Activation of the brake lights
    :id: SWR-BRK-011
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   The pedal feel shall remain constant over the full temperature range.
+   The brake lights shall be switched on no later than 100 ms after the start of a braking action.
 
-.. swreq:: Brake request logging
+.. swreq:: Format of the brake request
    :id: SWR-BRK-012
    :status: approved
    :document: SRS Brake Control
    :rev: 1
 
-   Each rejected brake request shall be reported to diagnostics.
+   The brake control shall output the brake request as an unsigned 16-bit value.
 
 SRS Thermal Protection
 ----------------------
 
-.. swreq:: Thermal protection evaluation
+.. swreq:: Cycle of the thermal evaluation
    :id: SWR-THP-001
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   Thermal protection shall be evaluated every 50 ms from the brake temperature.
+   The thermal protection shall evaluate the brake temperature every 50 ms.
 
-.. swreq:: Thermal protection initialisation
+.. swreq:: Permitted brake action at start-up
    :id: SWR-THP-002
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   Thermal protection shall be initialised at start with a cold brake assumption.
+   At start-up, the permitted brake action shall be set to a defined value before the first cyclic evaluation.
 
-.. swreq:: Permitted action under fade
+.. swreq:: Reduction of the permitted brake action
    :id: SWR-THP-003
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   When the brake temperature exceeds 600 degC the permitted brake action shall be reduced.
+   When the brake temperature exceeds 600 degC, the thermal protection shall reduce the permitted brake action.
 
-.. swreq:: Thermal protection status
+.. swreq:: Missing brake temperature
    :id: SWR-THP-004
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   The thermal protection status shall be published to the instrument cluster.
+   If no new brake temperature has been received for more than 150 ms, the thermal protection shall use a substitute value instead of the last value received.
 
-.. swreq:: Thermal protection event
+.. swreq:: Brake temperature outside the valid range
    :id: SWR-THP-005
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   A thermal protection event shall be raised when the permitted brake action is reduced.
+   A received brake temperature outside the valid range shall be limited to the nearest limit of that range.
 
-.. swreq:: Brake temperature publication
+.. swreq:: Protected reception of the brake temperature
    :id: SWR-THP-006
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   The brake temperature sensor shall publish the brake temperature every 50 ms.
+   The thermal protection shall receive the brake disc temperature with end-to-end protection.
 
-.. swreq:: Brake temperature range
+.. swreq:: Safety level of the thermal protection
    :id: SWR-THP-007
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   The brake temperature shall be carried from -40 degC to 1000 degC.
+   The software of the thermal protection shall be developed in accordance with ASIL B.
 
-.. swreq:: Operating state use
+.. swreq:: Execution time of the evaluation
    :id: SWR-THP-008
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   Thermal protection shall take the vehicle operating state into account.
+   One evaluation of the thermal protection shall take no longer than 3.5 ms in the worst case.
 
-.. swreq:: Temperature sensor fault
+.. swreq:: Plausibility of the vehicle operating state
    :id: SWR-THP-009
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   A brake temperature sensor fault shall set the thermal protection status to unknown.
+   The thermal protection shall check the received vehicle operating state for plausibility against the brake request.
 
-.. swreq:: Cooling estimate
+.. swreq:: Consistency of the derating state
    :id: SWR-THP-010
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   The cooling of the brake disc shall be estimated from vehicle speed.
+   The initialization and the cyclic evaluation of the thermal protection shall never access the shared derating state at the same time.
 
-.. swreq:: Fade warning threshold
+.. swreq:: Content of the thermal status
    :id: SWR-THP-011
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   The fade warning threshold shall be calibratable.
+   The thermal status shall report the thermal protection state together with the brake temperature on which that state was decided.
 
-.. swreq:: Thermal protection recovery
+.. swreq:: Filtering of the brake temperature
    :id: SWR-THP-012
    :status: approved
    :document: SRS Thermal Protection
    :rev: 1
 
-   Thermal protection shall restore the full permitted brake action below 400 degC.
+   The brake temperature shall be filtered before it is compared with the derating thresholds.
 
 SRS Diagnostics
 ---------------
 
-.. swreq:: Diagnostic event processing
+.. swreq:: Buffering of thermal protection events
    :id: SWR-DIA-001
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   The diagnostic manager shall process every thermal protection event.
+   The diagnostics shall be able to buffer at least four received thermal protection events until they are processed.
 
-.. swreq:: Snapshot storage
+.. swreq:: Processing on reception of an event
    :id: SWR-DIA-002
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   On a thermal protection event the diagnostic manager shall store a snapshot in non-volatile storage.
+   The reception of a thermal protection event shall trigger its processing in the diagnostics.
 
-.. swreq:: Snapshot read service
+.. swreq:: No event processing in sleep mode
    :id: SWR-DIA-003
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   The diagnostic manager shall serve a read snapshot request from the tester.
+   Thermal protection events shall not be processed while the control unit is in sleep mode.
 
-.. swreq:: Brake diagnostics publication
+.. swreq:: Storing without waiting
    :id: SWR-DIA-004
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   Brake diagnostics shall be published to the instrument cluster.
+   After starting to store a snapshot in non-volatile memory, the event processing shall continue without waiting for the write operation to finish.
 
-.. swreq:: ECU mode dependency
+.. swreq:: Result of storing a snapshot
    :id: SWR-DIA-005
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   Diagnostic events shall not be stored while the ECU mode is shutdown.
+   When the write operation for a snapshot has ended, it shall be recorded whether the snapshot was stored.
 
-.. swreq:: NvM write retry
+.. swreq:: Content of a diagnostic snapshot
    :id: SWR-DIA-006
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   A failed non-volatile storage write shall be retried once.
+   A snapshot returned by the diagnostic service shall contain the number of samples, the brake temperatures of the four wheels and the counter value at the time it was taken.
 
-.. swreq:: Snapshot content
+.. swreq:: Simultaneous snapshot requests
    :id: SWR-DIA-007
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   A snapshot shall hold the brake temperature and the permitted brake action.
+   A request for a snapshot shall be served even if an earlier request is still being processed.
 
-.. swreq:: Event debouncing
+.. swreq:: Common thermal states
    :id: SWR-DIA-008
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   A diagnostic event shall be debounced over three evaluation cycles.
+   The thermal protection and the diagnostics shall both distinguish exactly the thermal states normal, derated and protective.
 
-.. swreq:: DTC clearing
+.. swreq:: Termination of the diagnostics
    :id: SWR-DIA-009
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   Stored trouble codes shall be cleared only by a tester request.
+   It shall be possible to terminate the diagnostic software while the rest of the software continues to run.
 
-.. swreq:: Diagnostic session
+.. swreq:: Recorded state before the first event
    :id: SWR-DIA-010
    :status: approved
    :document: SRS Diagnostics
    :rev: 1
 
-   The extended diagnostic session shall time out after 5 s without a request.
+   As long as no thermal protection event has occurred since start-up, the diagnostics shall hold normal as the last thermal state.
 
 SRS Driver Information
 ----------------------
 
-.. swreq:: Thermal status display
+.. swreq:: Cycle of the vehicle state
    :id: SWR-DRV-001
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   The instrument cluster shall display the thermal protection status.
+   The vehicle operating state and the vehicle speed shall be updated every 100 ms.
 
-.. swreq:: Thermal status update
+.. swreq:: Range and resolution of the vehicle speed
    :id: SWR-DRV-002
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   The instrument cluster shall update the thermal status within 100 ms.
+   The vehicle speed shall be output in the range from 0 to 300 km/h with a resolution of 0.01 km/h.
 
-.. swreq:: Brake diagnostics display
+.. swreq:: Vehicle operating states
    :id: SWR-DRV-003
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   The instrument cluster shall show brake diagnostics to the driver.
+   The software shall distinguish whether the vehicle is switched off, powered and stationary, or being driven.
 
-.. swreq:: Odometer display
+.. swreq:: Refresh of the thermal display
    :id: SWR-DRV-004
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   The instrument cluster shall display the odometer.
+   The thermal status shown to the driver shall be refreshed every 100 ms.
 
-.. swreq:: Warning lamp
+.. swreq:: Age of the displayed brake temperature
    :id: SWR-DRV-005
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   A brake fade warning lamp shall be lit while thermal protection is active.
+   The brake temperature shown to the driver shall not be older than 200 ms.
 
-.. swreq:: Display brightness
+.. swreq:: Source of the distance travelled
    :id: SWR-DRV-006
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   Display brightness shall follow the ambient light sensor.
+   The instrument cluster shall take the distance travelled from the odometer signal of the platform.
 
-.. swreq:: Operating state publication
+.. swreq:: Thermal status before the first reception
    :id: SWR-DRV-007
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   The vehicle state manager shall publish the operating state every 100 ms.
+   Until it has received a thermal status for the first time, the instrument cluster shall assume the normal state and a brake temperature of 20 degC.
 
-.. swreq:: Operating state start
+.. swreq:: Snapshot at each display update
    :id: SWR-DRV-008
    :status: approved
    :document: SRS Driver Information
    :rev: 1
 
-   The operating state shall be valid 100 ms after ignition on.
+   At each update of the thermal display, the latest brake temperature snapshot shall be requested from the diagnostics.
 
 BL-SHOWCASE-001
 ---------------
@@ -376,33 +376,33 @@ BL-SHOWCASE-001
 Requirements without a document
 -------------------------------
 
-.. swreq:: Brake temperature resolution
+.. swreq:: Authenticity of software updates
    :id: SWR-GEN-001
    :status: approved
    :rev: 1
 
-   The brake temperature shall have a resolution of 0.1 degC.
+   A software update shall be installed only if its digital signature has been verified successfully.
 
-.. swreq:: Core load limit
+.. swreq:: Order within the brake cycle
    :id: SWR-GEN-002
    :status: approved
    :rev: 1
 
-   The core load shall stay below 70 percent.
+   In every 50 ms cycle, the brake temperatures shall be measured first, then the thermal protection shall be evaluated, and then the brake request shall be computed.
 
-.. swreq:: Service brake availability
+.. swreq:: Restart of vehicle state and display
    :id: SWR-GEN-003
    :status: approved
    :rev: 1
 
-   The service brake shall remain available after a single fault.
+   The vehicle state software and the instrument cluster software shall each support being terminated and restarted while the control unit is in operation.
 
-.. swreq:: Software update
+.. swreq:: Working memory of diagnostics and display
    :id: SWR-GEN-004
    :status: approved
    :rev: 1
 
-   The software shall be updatable over the diagnostic interface.
+   The diagnostic software and the instrument cluster software shall each use no more than 1536 bytes of RAM.
 
 .. swreq:: Brake thermal protection evaluates and publishes
    :id: REQ_SHOWCASE_FEATURE_001
@@ -419,6 +419,32 @@ Requirements without a document
    :parent: HAZ_BTP_BRAKE_FADE
 
    Safety goal: the brake system shall not lose braking capability because the brakes overheat. Decomposed into REQ_BTP_DECOMP_MAIN and REQ_BTP_DECOMP_MONITOR, each ASIL B(D). Illustrative.
+
+.. swreq:: Main channel measures the temperature and applies the brake request
+   :id: REQ_BTP_DECOMP_MAIN
+   :status: approved
+   :rev: 2
+   :safety: B(D)
+   :parent: REQ_BTP_SAFETY_GOAL
+
+   The main channel shall measure the brake temperature and shall apply only the permitted brake action.
+
+.. swreq:: Monitor channel limits the permitted brake action
+   :id: REQ_BTP_DECOMP_MONITOR
+   :status: approved
+   :rev: 2
+   :safety: B(D)
+   :parent: REQ_BTP_SAFETY_GOAL
+
+   The monitor channel shall reduce the permitted brake action when the brake temperature rises.
+
+.. swreq:: Record thermal protection events
+   :id: REQ_BTP_DIAGNOSTICS
+   :status: approved
+   :rev: 1
+   :safety: A
+
+   The diagnostics shall record every thermal protection event and shall store a snapshot in non-volatile memory.
 
 Test cases
 ----------

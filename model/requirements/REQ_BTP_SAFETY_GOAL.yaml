@@ -9,3 +9,7 @@ revision: "4"
 derived_from:
 - HAZ_BTP_BRAKE_FADE@1
 asil: D
+delivered:
+  status: approved
+  type: sgoal
+import_source: Vehicle control software requirements (synthetic)

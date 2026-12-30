@@ -14,6 +14,7 @@ splits them into spans), and whether ``marp`` was the version that rendered the 
 
 from __future__ import annotations
 
+import base64
 import contextlib
 import html
 import io
@@ -36,8 +37,22 @@ PUBLIC_MD = DEMOS / "requirements-exchange-presentation-public.md"
 PUBLIC_HTML = DEMOS / "requirements-exchange-presentation-public.html"
 MAIN_HTML = DEMOS / "requirements-exchange-presentation.html"
 AUTHOR = "Konstantin Tarandevich"
+#: The deck's slides, and the documents that say how many it has, in words.
+SLIDES = 12
+SLIDE_COUNT_RE = re.compile(r"\b(\w+)[\s-]+slides?\b(?=[\s-]+(?:\(\*Links|deck))")
+COUNTING_FILES = tuple(
+    PROJECT_ROOT / name
+    for name in (
+        "demos/README.md",
+        "demos/requirements-exchange.md",
+        "docs/guide/model-tour.md",
+        "docs/guide/install-on-a-workstation.md",
+    )
+)
 
-BUILD = gate.load_script("build_public", DEMOS)
+# Loaded without a ``__pycache__`` in ``demos/``, which a test copying the folder would find in its copy.
+with mock.patch.object(sys, "dont_write_bytecode", True):
+    BUILD = gate.load_script("build_public", DEMOS)
 
 #: A note's markers, as the source writes them; none may reach the public copy.
 NOTE_MARKERS = ("Talk track", "Purpose:", "Audience:", "Transition:", "[Sources")
@@ -70,12 +85,13 @@ def html_text(page: str) -> str:
 def prose_lines(markdown: str) -> list[str]:
     """Each heading, list item, table cell and paragraph line of a deck, its inline marks dropped.
 
-    The front matter, style blocks, inline SVG drawings, comments and fenced code are left out.
+    The front matter, style blocks, inline SVG drawings, pictures, comments and fenced code are left out.
     """
     body = markdown.split("\n---\n", 1)[1]
     body = re.sub(r"^```.*?^```", "", body, flags=re.M | re.S)
     body = re.sub(r"<style\b.*?</style>", "", body, flags=re.S)
     body = re.sub(r"<svg\b.*?</svg>", "", body, flags=re.S)
+    body = re.sub(r"<img\b[^>]*>", "", body)
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     lines = []
     for line in body.splitlines():
@@ -122,11 +138,61 @@ class TestPublicCopy(unittest.TestCase):
     def test_both_html_copies_carry_every_slide_title(self) -> None:
         prose = re.sub(r"^```.*?^```", "", read(SOURCE), flags=re.M | re.S)
         titles = re.findall(r"^# (.+)$", prose, flags=re.M)
-        self.assertEqual(10, len(titles))
+        self.assertEqual(SLIDES, len(titles))
+        self.assertEqual(SLIDES, len(BUILD.split_slides(read(SOURCE))) - 1)
         for path in (MAIN_HTML, PUBLIC_HTML):
             text = read(path)
             for title in titles:
                 self.assertIn(title.split(":")[0].split(" —")[0], text, f"{path.name}: {title}")
+
+
+class TestPictures(unittest.TestCase):
+    """The deck's pictures: files in the repository, bytes inside both HTML copies."""
+
+    FOLDER = DEMOS / "requirements-exchange-presentation"
+
+    def names(self) -> list[str]:
+        """The pictures the source shows, as it writes their paths."""
+        return re.findall(r'<img\b[^>]*?\bsrc="([^"]*)"', read(SOURCE))
+
+    def test_every_picture_of_the_folder_is_shown_and_there(self) -> None:
+        self.assertEqual([], BUILD.missing_pictures(read(SOURCE), DEMOS))
+        self.assertEqual(
+            sorted(path.relative_to(DEMOS).as_posix() for path in self.FOLDER.iterdir() if path.suffix == ".png"),
+            sorted(self.names()),
+        )
+
+    def test_both_html_copies_hold_the_pictures_and_load_nothing(self) -> None:
+        self.assertTrue(self.names())
+        for path in (MAIN_HTML, PUBLIC_HTML):
+            page = read(path)
+            self.assertEqual([], BUILD.outside_references(page), path.name)
+            for name in self.names():
+                with self.subTest(file=path.name, picture=name):
+                    data = base64.b64encode((DEMOS / name).read_bytes()).decode("ascii")
+                    self.assertIn(f'src="data:image/png;base64,{data}"', page)
+
+    def test_a_reference_out_of_the_file_is_found(self) -> None:
+        for page, found in (
+            ('<img src="a.png">', ["a.png"]),
+            ("<img src='https://example.com/a.png'>", ["https://example.com/a.png"]),
+            ('<i style="background:url(&quot;a.png&quot;)">', ["a.png"]),
+            ("<style>i{background:url( 'b.png' )}</style>", ["b.png"]),
+            ('<img src="data:image/png;base64,AA=="><path marker-end="url(#arrow)"/>', []),
+        ):
+            with self.subTest(page=page):
+                self.assertEqual(found, BUILD.outside_references(page))
+
+    def test_a_picture_in_a_code_block_or_a_note_is_not_looked_for(self) -> None:
+        deck = '```html\n<img src="a.png">\n```\n<!-- ![b](b.png) -->\n![c](c.png)\n<img\n alt="" src="d.png">\n'
+        self.assertEqual(["c.png", "d.png"], BUILD.missing_pictures(deck, DEMOS))
+
+
+class TestSlideCount(unittest.TestCase):
+    def test_every_document_that_counts_the_slides_says_twelve(self) -> None:
+        for path in COUNTING_FILES:
+            with self.subTest(file=path.name):
+                self.assertEqual(["twelve"], [word.lower() for word in SLIDE_COUNT_RE.findall(read(path))])
 
 
 class TestAudienceMarks(unittest.TestCase):
@@ -314,7 +380,7 @@ class TestNotesAndDirectives(unittest.TestCase):
 
     def test_a_one_line_key_value_note_is_removed(self) -> None:
         for comment in (
-            "<!-- Transition: now the second enrichment -->",
+            "<!-- Transition: now the links -->",
             "<!-- Purpose: the close -->",
             "<!-- Note: ask the room -->",
             "<!-- _Class: compact -->",
@@ -406,6 +472,18 @@ class TestStructuralLeakCheck(unittest.TestCase):
         self.assertIn("both public copies removed", err)
         self.assertEqual(["deck.md", "main.html"], sorted(path.name for path in out.iterdir()))
 
+    def test_a_missing_picture_is_refused_and_nothing_written(self) -> None:
+        for picture in ('<img src="pictures/gone.png" alt="">', "![gone](pictures/gone.png)"):
+            with self.subTest(picture=picture):
+                self.assert_refused(f"{self.HEAD}\n---\n# A slide\n\n{picture}\n", "pictures/gone.png")
+
+    def test_a_copy_that_would_load_a_file_is_removed(self) -> None:
+        deck = f'{self.HEAD}\n---\n# A slide\n\n<i style="background:url(paper.png)">text</i>\n'
+        code, out, err = self.build(deck)
+        self.assertEqual(1, code)
+        self.assertIn("paper.png", err)
+        self.assertFalse((out / "main.html").exists() or (out / "public.html").exists())
+
     def test_the_real_deck_still_builds_identically(self) -> None:
         self.assertIsNone(BUILD.unterminated(read(SOURCE)))
         code, out, err = self.build(None)
@@ -429,7 +507,7 @@ class TestWording(unittest.TestCase):
     def test_the_only_name_is_the_author_on_the_title_slide(self) -> None:
         source = read(SOURCE)
         lines = [line for line in source.splitlines() if AUTHOR in line]
-        self.assertEqual([f'author: "{AUTHOR}"', f"{AUTHOR} · November 2026"], lines)
+        self.assertEqual([f'author: "{AUTHOR}"', f"{AUTHOR} · December 2026"], lines)
         self.assertEqual(2, read(PUBLIC_MD).count(AUTHOR))
 
 

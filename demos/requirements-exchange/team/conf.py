@@ -1,4 +1,4 @@
-# The requirements team's Sphinx-Needs project (synthetic): its software requirements, in its own
+# The requirements' authors' Sphinx-Needs project (synthetic): its software requirements, in its own
 # vocabulary, and the SWCraft architecture it loads from swcraft/needs.json. One conf for every
 # delivery, given with -c and the delivery's version with -D:
 #   sphinx-build -W -c demos/requirements-exchange/team -D version=1.0 -b needs \

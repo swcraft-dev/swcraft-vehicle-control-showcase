@@ -7,3 +7,7 @@ source: external
 document: "BL-SHOWCASE-001"
 baseline: "0.9"
 revision: "2"
+delivered:
+  status: approved
+  type: swreq
+import_source: Vehicle control software requirements (synthetic)

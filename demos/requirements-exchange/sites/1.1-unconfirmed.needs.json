@@ -35,8 +35,7 @@
           "content": "Illustrative showcase budget for CPU core 0, which runs the mixed-criticality 100 ms work.",
           "id": "HW-Core0",
           "satisfies": [
-            "REQ_BTP_CORE_LOAD",
-            "SWR-GEN-002"
+            "REQ_BTP_CORE_LOAD"
           ],
           "swcraft_path": "hardware/Core0.yaml",
           "tags": [
@@ -50,8 +49,7 @@
           "id": "HW-Core1",
           "satisfies": [
             "REQ_BTP_CORE_LOAD",
-            "REQ_BTP_EXECUTION_CONTEXT",
-            "SWR-GEN-002"
+            "REQ_BTP_EXECUTION_CONTEXT"
           ],
           "swcraft_path": "hardware/Core1.yaml",
           "tags": [
@@ -90,8 +88,7 @@
           "content": "The brake temperature as the sensor publishes it, for the disc and for each wheel.",
           "id": "IF-38a8fb7a-8f98-4dde-9282-a93f09b31482",
           "satisfies": [
-            "SWR-GEN-001",
-            "SWR-THP-007"
+            "SWR-BRK-009"
           ],
           "satisfies_unconfirmed": [
             "REQ_BTP_TEMPERATURE_RANGE"
@@ -145,40 +142,11 @@
           "type": "arch_element",
           "uuid": "cb6f4d96-4fee-49fd-855d-71229339ebde"
         },
-        "PORT-0240ee93-a0f1-495f-98dd-1092db0e627a": {
-          "content": "",
-          "id": "PORT-0240ee93-a0f1-495f-98dd-1092db0e627a",
-          "satisfies": [
-            "SWR-DIA-002",
-            "SWR-DIA-006"
-          ],
-          "swcraft_path": "swc/application/DiagnosticManager.yaml",
-          "tags": [
-            "port"
-          ],
-          "title": "DiagnosticManager.rNvStorage",
-          "type": "arch_element",
-          "uuid": "0240ee93-a0f1-495f-98dd-1092db0e627a"
-        },
-        "PORT-0a203fc6-f4c3-4f06-a9cc-1718dcc4dcd1": {
-          "content": "",
-          "id": "PORT-0a203fc6-f4c3-4f06-a9cc-1718dcc4dcd1",
-          "satisfies": [
-            "SWR-DRV-003"
-          ],
-          "swcraft_path": "swc/application/InstrumentCluster.yaml",
-          "tags": [
-            "port"
-          ],
-          "title": "InstrumentCluster.rBrakeDiagnostics",
-          "type": "arch_element",
-          "uuid": "0a203fc6-f4c3-4f06-a9cc-1718dcc4dcd1"
-        },
         "PORT-0ae7c4e8-bd6c-4beb-885f-2458b62b39ea": {
           "content": "",
           "id": "PORT-0ae7c4e8-bd6c-4beb-885f-2458b62b39ea",
           "satisfies": [
-            "SWR-THP-004"
+            "SWR-THP-011"
           ],
           "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
           "tags": [
@@ -192,7 +160,9 @@
           "content": "",
           "id": "PORT-0b910476-5367-43cb-b95a-3c504eb92ff3",
           "satisfies": [
-            "REQ_SHOWCASE_BASELINE_001"
+            "REQ_SHOWCASE_BASELINE_001",
+            "SWR-DRV-002",
+            "SWR-DRV-003"
           ],
           "swcraft_path": "swc/application/VehicleStateManager.yaml",
           "tags": [
@@ -206,7 +176,8 @@
           "content": "",
           "id": "PORT-1fb339e2-40b3-4c18-bf16-394703e85830",
           "satisfies": [
-            "REQ_SHOWCASE_BASELINE_001"
+            "REQ_SHOWCASE_BASELINE_001",
+            "SWR-BRK-012"
           ],
           "swcraft_path": "swc/application/BrakeController.yaml",
           "tags": [
@@ -220,7 +191,7 @@
           "content": "The rear brake temperature, from the second occurrence of the sensor type on the chassis.",
           "id": "PORT-2d219749-269d-49ea-8a80-c33950a101d0",
           "satisfies": [
-            "SWR-BRK-004"
+            "SWR-BRK-003"
           ],
           "swcraft_path": "swc/application/BrakeController.yaml",
           "tags": [
@@ -230,25 +201,11 @@
           "type": "arch_element",
           "uuid": "2d219749-269d-49ea-8a80-c33950a101d0"
         },
-        "PORT-3c706405-03c9-4f69-8482-72ab5b52daed": {
-          "content": "",
-          "id": "PORT-3c706405-03c9-4f69-8482-72ab5b52daed",
-          "satisfies": [
-            "SWR-THP-005"
-          ],
-          "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
-          "tags": [
-            "port"
-          ],
-          "title": "BrakeThermalProtection.pThermalProtectionEvent",
-          "type": "arch_element",
-          "uuid": "3c706405-03c9-4f69-8482-72ab5b52daed"
-        },
         "PORT-541947c2-6c8a-4bb3-89ab-7a6fb983848d": {
           "content": "",
           "id": "PORT-541947c2-6c8a-4bb3-89ab-7a6fb983848d",
           "satisfies": [
-            "SWR-DRV-001"
+            "SWR-DRV-007"
           ],
           "swcraft_path": "swc/application/InstrumentCluster.yaml",
           "tags": [
@@ -258,26 +215,12 @@
           "type": "arch_element",
           "uuid": "541947c2-6c8a-4bb3-89ab-7a6fb983848d"
         },
-        "PORT-557abef1-c571-45b7-884e-e8b48bf09f5d": {
-          "content": "",
-          "id": "PORT-557abef1-c571-45b7-884e-e8b48bf09f5d",
-          "satisfies": [
-            "SWR-DIA-005"
-          ],
-          "swcraft_path": "swc/application/DiagnosticManager.yaml",
-          "tags": [
-            "port"
-          ],
-          "title": "DiagnosticManager.rEcuMode",
-          "type": "arch_element",
-          "uuid": "557abef1-c571-45b7-884e-e8b48bf09f5d"
-        },
         "PORT-77dad4e2-119b-498b-a743-673c6b5b67a3": {
           "content": "",
           "id": "PORT-77dad4e2-119b-498b-a743-673c6b5b67a3",
           "satisfies": [
             "REQ_SHOWCASE_BASELINE_002",
-            "SWR-DIA-004"
+            "SWR-DIA-006"
           ],
           "swcraft_path": "swc/application/DiagnosticManager.yaml",
           "tags": [
@@ -291,7 +234,8 @@
           "content": "",
           "id": "PORT-7e328273-1ba1-4169-8889-172b670e2d56",
           "satisfies": [
-            "REQ_BTP_DIAGNOSTICS"
+            "REQ_BTP_DIAGNOSTICS",
+            "SWR-DIA-001"
           ],
           "swcraft_path": "swc/application/DiagnosticManager.yaml",
           "tags": [
@@ -305,7 +249,10 @@
           "content": "",
           "id": "PORT-7faa90f9-4371-409d-9a56-e7b465c593ce",
           "satisfies": [
-            "SWR-THP-009"
+            "SWR-BRK-010",
+            "SWR-THP-004",
+            "SWR-THP-005",
+            "SWR-THP-006"
           ],
           "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
           "tags": [
@@ -315,25 +262,12 @@
           "type": "arch_element",
           "uuid": "7faa90f9-4371-409d-9a56-e7b465c593ce"
         },
-        "PORT-939f2d6f-dca3-4e04-a70f-f4341b7ef091": {
-          "content": "",
-          "id": "PORT-939f2d6f-dca3-4e04-a70f-f4341b7ef091",
-          "satisfies": [
-            "SWR-BRK-003"
-          ],
-          "swcraft_path": "swc/application/BrakeController.yaml",
-          "tags": [
-            "port"
-          ],
-          "title": "BrakeController.rPermittedBrakeAction",
-          "type": "arch_element",
-          "uuid": "939f2d6f-dca3-4e04-a70f-f4341b7ef091"
-        },
         "PORT-9719553e-15b3-4820-aa6d-0c88eb968b06": {
           "content": "",
           "id": "PORT-9719553e-15b3-4820-aa6d-0c88eb968b06",
           "satisfies": [
-            "REQ_SHOWCASE_BASELINE_001"
+            "REQ_SHOWCASE_BASELINE_001",
+            "SWR-BRK-005"
           ],
           "swcraft_path": "swc/application/BrakeTemperatureSensor.yaml",
           "tags": [
@@ -349,9 +283,6 @@
           "satisfies": [
             "REQ_SHOWCASE_FEATURE_001"
           ],
-          "satisfies_unconfirmed": [
-            "SWR-THP-003"
-          ],
           "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
           "tags": [
             "port"
@@ -364,7 +295,7 @@
           "content": "",
           "id": "PORT-df2cb029-dd80-4f8e-8ca5-5128bb8ec3b8",
           "satisfies": [
-            "SWR-DRV-004"
+            "SWR-DRV-006"
           ],
           "swcraft_path": "swc/application/InstrumentCluster.yaml",
           "tags": [
@@ -374,59 +305,12 @@
           "type": "arch_element",
           "uuid": "df2cb029-dd80-4f8e-8ca5-5128bb8ec3b8"
         },
-        "PORT-f6f19b3b-9570-4757-87ae-d715f11aeddd": {
-          "content": "A QM signal read by an ASIL B component.",
-          "id": "PORT-f6f19b3b-9570-4757-87ae-d715f11aeddd",
-          "satisfies": [
-            "SWR-THP-008"
-          ],
-          "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
-          "tags": [
-            "port"
-          ],
-          "title": "BrakeThermalProtection.rOperatingState",
-          "type": "arch_element",
-          "uuid": "f6f19b3b-9570-4757-87ae-d715f11aeddd"
-        },
         "REQ_BTP_CORE_LOAD": {
           "content": "Design constraint: the worst-case load of each core of the processor, the sum over the tasks that run on it of wcet divided by period, shall stay at or below the core's budget, 70 % on Core0 and 60 % on Core1, enforced strictly.",
           "id": "REQ_BTP_CORE_LOAD",
           "swcraft_path": "requirements/REQ_BTP_CORE_LOAD.yaml",
           "tags": [],
           "title": "Each core stays within its load budget",
-          "type": "arch_spec"
-        },
-        "REQ_BTP_DECOMP_MAIN": {
-          "asil": "B(D)",
-          "content": "B(D) decomposition of REQ_BTP_SAFETY_GOAL, main channel: the sensor measures the brake temperature and the controller applies only the permitted brake action.",
-          "derived_from": [
-            "REQ_BTP_SAFETY_GOAL"
-          ],
-          "id": "REQ_BTP_DECOMP_MAIN",
-          "swcraft_path": "requirements/REQ_BTP_DECOMP_MAIN.yaml",
-          "tags": [],
-          "title": "Main channel measures the temperature and applies the brake request",
-          "type": "arch_spec"
-        },
-        "REQ_BTP_DECOMP_MONITOR": {
-          "asil": "B(D)",
-          "content": "B(D) decomposition of REQ_BTP_SAFETY_GOAL, monitor channel: the thermal protection derates the permitted brake action when the brake temperature rises. The independence a decomposition assumes is not modelled: both channels run in Task_50ms on Core1, and the monitor reads the main channel's brake temperature.",
-          "derived_from": [
-            "REQ_BTP_SAFETY_GOAL"
-          ],
-          "id": "REQ_BTP_DECOMP_MONITOR",
-          "swcraft_path": "requirements/REQ_BTP_DECOMP_MONITOR.yaml",
-          "tags": [],
-          "title": "Monitor channel limits the permitted brake action",
-          "type": "arch_spec"
-        },
-        "REQ_BTP_DIAGNOSTICS": {
-          "asil": "A",
-          "content": "The diagnostics record every thermal protection event and store a snapshot in non-volatile memory.",
-          "id": "REQ_BTP_DIAGNOSTICS",
-          "swcraft_path": "requirements/REQ_BTP_DIAGNOSTICS.yaml",
-          "tags": [],
-          "title": "Record thermal protection events",
           "type": "arch_spec"
         },
         "REQ_BTP_EXECUTION_CONTEXT": {
@@ -457,7 +341,8 @@
           "content": "Records whether the non-volatile storage stored the snapshot ProcessDiagnosticEvent started writing.",
           "id": "RUN-07bc481f-6008-4725-8a8a-51a644d160ca",
           "satisfies": [
-            "REQ_BTP_DIAGNOSTICS"
+            "REQ_BTP_DIAGNOSTICS",
+            "SWR-DIA-005"
           ],
           "swcraft_path": "swc/application/DiagnosticManager.yaml",
           "tags": [
@@ -471,7 +356,8 @@
           "content": "",
           "id": "RUN-2d45a73c-30cc-45d3-bd70-49aaceee1da8",
           "satisfies": [
-            "SWR-THP-002"
+            "SWR-THP-002",
+            "SWR-THP-010"
           ],
           "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
           "tags": [
@@ -485,7 +371,7 @@
           "content": "",
           "id": "RUN-4537470d-f4dd-4932-95a4-41dfbd7f70c9",
           "satisfies": [
-            "SWR-DIA-003"
+            "SWR-DIA-007"
           ],
           "swcraft_path": "swc/application/DiagnosticManager.yaml",
           "tags": [
@@ -500,8 +386,9 @@
           "id": "RUN-50f205b3-644e-413a-80db-2ea8d80af588",
           "satisfies": [
             "REQ_BTP_DIAGNOSTICS",
-            "SWR-DIA-001",
-            "SWR-DIA-007"
+            "SWR-DIA-002",
+            "SWR-DIA-003",
+            "SWR-DIA-004"
           ],
           "swcraft_path": "swc/application/DiagnosticManager.yaml",
           "tags": [
@@ -515,7 +402,8 @@
           "content": "",
           "id": "RUN-85df1fd3-099e-4495-8d36-a62ed43deec4",
           "satisfies": [
-            "SWR-BRK-001"
+            "SWR-BRK-001",
+            "SWR-BRK-002"
           ],
           "swcraft_path": "swc/application/BrakeController.yaml",
           "tags": [
@@ -529,7 +417,7 @@
           "content": "",
           "id": "RUN-98b493e2-aa1a-4a00-9fba-361a8715bc57",
           "satisfies": [
-            "SWR-DRV-007"
+            "SWR-DRV-001"
           ],
           "swcraft_path": "swc/application/VehicleStateManager.yaml",
           "tags": [
@@ -543,7 +431,9 @@
           "content": "",
           "id": "RUN-a0714d22-874a-4ca6-bd8f-88fa0738dd01",
           "satisfies": [
-            "SWR-DRV-002"
+            "SWR-DRV-004",
+            "SWR-DRV-005",
+            "SWR-DRV-008"
           ],
           "swcraft_path": "swc/application/InstrumentCluster.yaml",
           "tags": [
@@ -559,7 +449,13 @@
           "satisfies": [
             "REQ_SHOWCASE_FEATURE_001",
             "SWR-THP-001",
+            "SWR-THP-008",
+            "SWR-THP-009",
+            "SWR-THP-010",
             "SWR-THP-012"
+          ],
+          "satisfies_unconfirmed": [
+            "SWR-THP-003"
           ],
           "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
           "tags": [
@@ -573,7 +469,7 @@
           "content": "",
           "id": "RUN-fa5b6308-2d64-4f68-b190-a140929c2373",
           "satisfies": [
-            "SWR-THP-006"
+            "SWR-BRK-004"
           ],
           "swcraft_path": "swc/application/BrakeTemperatureSensor.yaml",
           "tags": [
@@ -588,13 +484,8 @@
           "id": "SWC-29d03dcd-34b0-49eb-a404-2e9de6484588",
           "satisfies": [
             "REQ_BTP_DECOMP_MAIN",
-            "SWR-BRK-008",
-            "SWR-BRK-002",
-            "SWR-BRK-005",
             "SWR-BRK-007",
-            "SWR-BRK-009",
-            "SWR-BRK-010",
-            "SWR-BRK-012"
+            "SWR-BRK-008"
           ],
           "swcraft_path": "swc/application/BrakeController.yaml",
           "tags": [
@@ -608,7 +499,7 @@
           "content": "",
           "id": "SWC-43da2337-5043-4ceb-82bd-fff9b08ca65f",
           "satisfies": [
-            "SWR-DRV-008"
+            "SWR-GEN-003"
           ],
           "swcraft_path": "swc/application/VehicleStateManager.yaml",
           "tags": [
@@ -623,7 +514,8 @@
           "id": "SWC-79f9441a-7197-4385-8bfc-b2e1ceedb4e6",
           "satisfies": [
             "REQ_BTP_DECOMP_MONITOR",
-            "SWR-THP-011"
+            "SWR-DIA-008",
+            "SWR-THP-007"
           ],
           "swcraft_path": "swc/application/BrakeThermalProtection.yaml",
           "tags": [
@@ -637,7 +529,9 @@
           "content": "",
           "id": "SWC-7e7d81fb-e81c-4adf-85a4-cf49659bd4c2",
           "satisfies": [
-            "REQ_BTP_DECOMP_MAIN"
+            "REQ_BTP_DECOMP_MAIN",
+            "SWR-BRK-006",
+            "SWR-BRK-007"
           ],
           "swcraft_path": "swc/application/BrakeTemperatureSensor.yaml",
           "tags": [
@@ -651,7 +545,9 @@
           "content": "",
           "id": "SWC-80b69e2e-e1f0-4e6b-b32c-75f31e60327d",
           "satisfies": [
-            "REQ_SHOWCASE_BASELINE_002"
+            "REQ_SHOWCASE_BASELINE_002",
+            "SWR-GEN-003",
+            "SWR-GEN-004"
           ],
           "swcraft_path": "swc/application/InstrumentCluster.yaml",
           "tags": [
@@ -665,8 +561,10 @@
           "content": "",
           "id": "SWC-9bbbdf92-8037-45c2-a3b8-e4b0d502c0dc",
           "satisfies": [
-            "SWR-BRK-012",
-            "SWR-DIA-008"
+            "SWR-DIA-008",
+            "SWR-DIA-009",
+            "SWR-DIA-010",
+            "SWR-GEN-004"
           ],
           "swcraft_path": "swc/application/DiagnosticManager.yaml",
           "tags": [
@@ -722,7 +620,7 @@
           "satisfies": [
             "REQ_BTP_CORE_LOAD",
             "REQ_BTP_EXECUTION_CONTEXT",
-            "SWR-BRK-006"
+            "SWR-GEN-002"
           ],
           "swcraft_path": "tasks/Task_50ms.yaml",
           "tags": [
@@ -732,7 +630,7 @@
           "type": "arch_element"
         }
       },
-      "needs_amount": 52
+      "needs_amount": 43
     }
   }
 }

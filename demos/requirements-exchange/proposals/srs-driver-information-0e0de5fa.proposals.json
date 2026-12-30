@@ -1,0 +1,170 @@
+{
+  "document": "SRS Driver Information",
+  "formatVersion": 1,
+  "kind": "requirement-link-proposals",
+  "openPart": null,
+  "parts": [
+    {
+      "client": "claude-code",
+      "model": "claude-opus-5-6",
+      "requirements": [
+        "SWR-DRV-001",
+        "SWR-DRV-002",
+        "SWR-DRV-003",
+        "SWR-DRV-004",
+        "SWR-DRV-005",
+        "SWR-DRV-006",
+        "SWR-DRV-007",
+        "SWR-DRV-008"
+      ],
+      "token": "00000000000000000000000000000004"
+    }
+  ],
+  "proposals": [
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:560817e76405ff16cc9f22cceb233e9a5318c4316b4588ef3fdc9445d4f6a801",
+      "group": {
+        "reason": "This runnable writes the vehicle operating state and the vehicle speed, and its timing event has a period of 100 ms.",
+        "target": {
+          "kind": "runnable",
+          "name": "PublishOperatingState",
+          "owner": "VehicleStateManager"
+        },
+        "topic": "Cycle of the vehicle state"
+      },
+      "requirement": "SWR-DRV-001",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:2a85505b125fa424b3b5a2f8fbaaa51410d13c3fe62f3a78a138d33a74dfcb08",
+      "group": {
+        "reason": "The vehicle speed is output on this port; its type is limited to 0 to 300 km/h and scaled by 0.01.",
+        "target": {
+          "kind": "port",
+          "name": "pOperatingState",
+          "owner": "VehicleStateManager"
+        },
+        "topic": "Range and resolution of the vehicle speed"
+      },
+      "requirement": "SWR-DRV-002",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:3854f3e9b4d2bd4cf110b775077517b7c5afcd4d70d29883a512b1cbf70885ba",
+      "group": {
+        "reason": "The vehicle operating state is output on this port; its type distinguishes OFF, STANDBY and DRIVING.",
+        "target": {
+          "kind": "port",
+          "name": "pOperatingState",
+          "owner": "VehicleStateManager"
+        },
+        "topic": "Vehicle operating states"
+      },
+      "requirement": "SWR-DRV-003",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:9acd7466504b1243c5e1da00a1e5d69871d3bfd5a7a1f0e789f18650ccd3cdb7",
+      "group": {
+        "reason": "This runnable updates the thermal display every 100 ms and calls ReadSnapshot of the diagnostics each time it runs.",
+        "target": {
+          "kind": "runnable",
+          "name": "UpdateThermalStatus",
+          "owner": "InstrumentCluster"
+        },
+        "topic": "Update of the thermal display"
+      },
+      "requirement": "SWR-DRV-004",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:35ce6c6e754f9a3b9c64ee0097cafe3c2d510725af3fffc9d7d4f63cbd833e9b",
+      "requirement": "SWR-DRV-005",
+      "unclear": [
+        {
+          "reason": "It shows the brake temperature to the driver, so the age limit applies at this end of the chain; it runs every 100 ms.",
+          "target": {
+            "kind": "runnable",
+            "name": "UpdateThermalStatus",
+            "owner": "InstrumentCluster"
+          }
+        },
+        {
+          "reason": "It passes the brake temperature on in the thermal status every 50 ms, which adds to the age of the displayed value.",
+          "target": {
+            "kind": "runnable",
+            "name": "EvaluateThermalProtection",
+            "owner": "BrakeThermalProtection"
+          }
+        },
+        {
+          "reason": "It publishes the measured temperature every 50 ms, which is where the age of the displayed value begins.",
+          "target": {
+            "kind": "runnable",
+            "name": "PublishBrakeTemperature",
+            "owner": "BrakeTemperatureSensor"
+          }
+        }
+      ],
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:0a074724d000a54999e3919e5e0157a93400f3eecb814a634fbcea25e0b9a08e",
+      "group": {
+        "reason": "The instrument cluster receives the distance travelled on this port, whose interface is the platform's odometer signal.",
+        "target": {
+          "kind": "port",
+          "name": "rOdometer",
+          "owner": "InstrumentCluster"
+        },
+        "topic": "Source of the distance travelled"
+      },
+      "requirement": "SWR-DRV-006",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:cfab2f567caad379408ac4c54e4cc7974a61b17778fd080b0b41260650295189",
+      "group": {
+        "reason": "The instrument cluster receives the thermal status on this port; its interface starts with the state NORMAL and a temperature of 20.",
+        "target": {
+          "kind": "port",
+          "name": "rThermalProtectionStatus",
+          "owner": "InstrumentCluster"
+        },
+        "topic": "Thermal status before the first reception"
+      },
+      "requirement": "SWR-DRV-007",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:a252b410be80c2e0a44303af36b599414077357153bdd5d22adc9d856201055d",
+      "group": {
+        "reason": "This runnable updates the thermal display every 100 ms and calls ReadSnapshot of the diagnostics each time it runs.",
+        "target": {
+          "kind": "runnable",
+          "name": "UpdateThermalStatus",
+          "owner": "InstrumentCluster"
+        },
+        "topic": "Update of the thermal display"
+      },
+      "requirement": "SWR-DRV-008",
+      "version": 1
+    }
+  ]
+}

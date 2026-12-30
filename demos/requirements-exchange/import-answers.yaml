@@ -1,0 +1,26 @@
+# The answers to what the import asks about the team's delivery 1.0. In VS Code the form asks and
+# stores them. On the command line, put this block at the end of swcraft.yaml before the first import.
+# The import then writes the block anew, without the comments inside it and with the delivery's file name.
+requirements_import:
+  sources:
+    # The source is the team's project, by the name its deliveries carry.
+    Vehicle control software requirements (synthetic):
+      project: Vehicle control software requirements (synthetic)
+      # Which of the team's types are requirements for the model. The team's test cases are not.
+      types:
+        sgoal: requirement
+        swreq: requirement
+        test: not imported
+      # The field that holds the ASIL. Its values (QM, A to D) need no translation.
+      asil:
+        safety: {}
+      # The field that names the requirement above this one.
+      parent: [parent]
+      # The field that names the document a requirement belongs to.
+      document: [document]
+      # The field that holds the status, and what each value means: no value removes a requirement.
+      status:
+        status:
+          approved: kept
+      # Fields kept with the requirement as they are: the team's revision counter.
+      context: [rev]

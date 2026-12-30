@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import difflib
+import fnmatch
 import hashlib
 import io
 import json
@@ -26,7 +27,8 @@ KIT = gate.load_script("build_colleague_kit")
 #: outputs, the evidence and the licensed schema -- and the files earlier
 #: releases retired (0.7.0's bootstrap, the Python preflight and its two
 #: launchers, 0.22.0's trace decisions file, Codex's hook the showcase dropped
-#: on 0.23.0), should one ever come back.
+#: on 0.23.0, the trace link search's configuration, the import's mapping file and
+#: the prepared links, which 0.27.0 has no use for), should one ever come back.
 NEVER_IN_KIT = (
     ".venv/bin/python",
     "bootstrap.py",
@@ -66,7 +68,12 @@ NEVER_IN_KIT = (
     "demos/requirements-exchange-presentation-public.md",
     "demos/build_public.py",
     "experiments/rebalance.yaml",
+    "experiments/trace.yaml",
     "trace-decisions.yaml",
+    "requirement-links/srs-brake-control-5e255eb9.approvals.json",
+    "demos/requirements-exchange/team.needs-mapping.yaml",
+    "demos/requirements-exchange/prepared-links.json",
+    "demos/requirements-exchange/proposals/notes.txt",
     "demos/.DS_Store",
     "model/.DS_Store",
 )
@@ -108,9 +115,15 @@ def make_project(root: Path) -> None:
         "demos/rejected-changes.json": "[]\n",
         "demos/requirements-exchange.md": "# The requirements exchange\n",
         "demos/requirements-exchange-presentation-public.html": "<section>public</section>\n",
-        "demos/requirements-exchange/team.needs-mapping.yaml": "types: {}\n",
+        "demos/requirements-exchange/import-answers.yaml": "requirements_import: {}\n",
         "demos/requirements-exchange/answer-key.json": "{}\n",
-        "demos/requirements-exchange/prepared-links.json": "{}\n",
+        "demos/requirements-exchange/decisions.json": "{}\n",
+        "demos/requirements-exchange/proposals/README.md": "# Proposals\n",
+        "demos/requirements-exchange/proposals/no-document.proposals.json": "{}\n",
+        "demos/requirements-exchange/proposals/srs-brake-control-5e255eb9.proposals.json": "{}\n",
+        "demos/requirements-exchange/proposals/srs-diagnostics-c6b59020.proposals.json": "{}\n",
+        "demos/requirements-exchange/proposals/srs-driver-information-0e0de5fa.proposals.json": "{}\n",
+        "demos/requirements-exchange/proposals/srs-thermal-protection-c55cfeb4.proposals.json": "{}\n",
         "demos/requirements-exchange/sites/1.0.needs.json": "{}\n",
         "demos/requirements-exchange/sites/1.1-unconfirmed.needs.json": "{}\n",
         "demos/requirements-exchange/sites/1.1-confirmed.needs.json": "{}\n",
@@ -128,7 +141,6 @@ def make_project(root: Path) -> None:
         "demos/test-tables.md": "# Test tables\n",
         "demos/test-tables/annotations/components.csv": '"row_id"\n',
         "demos/test-tables/annotations/scheduling.csv": '"row_id"\n',
-        "experiments/trace.yaml": "name: trace\n",
         "LICENSE": "Apache License\n",
         "NOTICE": "SWCraft Vehicle Control Showcase\n",
         "THIRD-PARTY-NOTICES.md": "# Third-party notices\n",
@@ -184,9 +196,15 @@ class TestMembers(unittest.TestCase):
                 "demos/rejected-changes.json",
                 "demos/requirements-exchange.md",
                 "demos/requirements-exchange-presentation-public.html",
-                "demos/requirements-exchange/team.needs-mapping.yaml",
+                "demos/requirements-exchange/import-answers.yaml",
                 "demos/requirements-exchange/answer-key.json",
-                "demos/requirements-exchange/prepared-links.json",
+                "demos/requirements-exchange/decisions.json",
+                "demos/requirements-exchange/proposals/README.md",
+                "demos/requirements-exchange/proposals/no-document.proposals.json",
+                "demos/requirements-exchange/proposals/srs-brake-control-5e255eb9.proposals.json",
+                "demos/requirements-exchange/proposals/srs-diagnostics-c6b59020.proposals.json",
+                "demos/requirements-exchange/proposals/srs-driver-information-0e0de5fa.proposals.json",
+                "demos/requirements-exchange/proposals/srs-thermal-protection-c55cfeb4.proposals.json",
                 "demos/requirements-exchange/sites/1.0.needs.json",
                 "demos/requirements-exchange/sites/1.1-unconfirmed.needs.json",
                 "demos/requirements-exchange/sites/1.1-confirmed.needs.json",
@@ -204,7 +222,6 @@ class TestMembers(unittest.TestCase):
                 "demos/test-tables.md",
                 "demos/test-tables/annotations/components.csv",
                 "demos/test-tables/annotations/scheduling.csv",
-                "experiments/trace.yaml",
                 "LICENSE",
                 "NOTICE",
                 "THIRD-PARTY-NOTICES.md",
@@ -420,8 +437,10 @@ class TestThisRepository(unittest.TestCase):
         self.assertNotIn("bootstrap.py", instructions)
         self.assertIn("swcraft validate", instructions)
         self.assertIn("schemas/", overlay[".gitignore"].decode("utf-8"))
-        # The kit carries the team's project, so it hides the team's copy of the architecture too.
-        self.assertIn("demos/requirements-exchange/team/swcraft/", overlay[".gitignore"].decode("utf-8").splitlines())
+        # The kit carries the requirements exchange, so it hides what a walk through it leaves behind.
+        ignored = overlay[".gitignore"].decode("utf-8").splitlines()
+        self.assertIn("demos/requirements-exchange/team/swcraft/", ignored)
+        self.assertIn("requirement-links/", ignored)
 
     def test_kit_instructions_differ_from_the_repository_only_in_the_building_section(self) -> None:
         """One release, one wording: the overlay is the root copy minus the moon build."""
@@ -477,6 +496,13 @@ class TestThisRepository(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.assertEqual((PROJECT_ROOT / relative).read_bytes(), members[relative])
 
+    def test_the_kit_carries_every_saved_proposal(self) -> None:
+        """The proposals are listed one by one, so a new document's file must not stay out unnoticed."""
+        folder = PROJECT_ROOT / "demos" / "requirements-exchange" / "proposals"
+        saved = {path.relative_to(PROJECT_ROOT).as_posix() for path in folder.glob("*.proposals.json")}
+        self.assertTrue(saved)
+        self.assertEqual(saved, {name for name in KIT.DEMO_FILES if name.endswith(".proposals.json")})
+
     def test_every_link_of_the_kits_pages_resolves_inside_the_kit(self) -> None:
         """A Markdown link on a page the kit carries names a member or a folder of the kit.
 
@@ -503,6 +529,24 @@ class TestThisRepository(unittest.TestCase):
                 resolved = posixpath.normpath(posixpath.join(posixpath.dirname(page), path)).rstrip("/")
                 with self.subTest(page=page, target=target):
                     self.assertTrue(resolved in members or resolved in folders, f"{page} links {target}")
+
+    def test_the_kit_carries_every_file_the_exchange_page_names(self) -> None:
+        """A path the page gives under its folder is a member, a folder or a pattern of members; the
+        needs file handed over in a walk (``team/swcraft/``) is made, not shipped."""
+        members = build(PROJECT_ROOT, KIT.DEFAULT_VERSION)
+        folder = "demos/requirements-exchange/"
+        page = members["demos/requirements-exchange.md"].decode("utf-8")
+        table = page[page.index("| File | What it is |") : page.index("## 0. Setup")]
+        rows = [line.split(" | ")[0] for line in table.splitlines() if line.startswith("| `")]
+        named = {folder + name for row in rows for name in re.findall(r"`([^`]+)`", row)}
+        named |= {path.rstrip(".") for path in re.findall(rf"{folder}[\w./*-]+", page)}
+        self.assertIn(f"{folder}import-answers.yaml", named)
+        for path in sorted(named):
+            if path.startswith(f"{folder}team/swcraft"):
+                continue
+            with self.subTest(path=path):
+                inside = f"{path.rstrip('/')}/*"
+                self.assertTrue(any(fnmatch.fnmatchcase(name, path) or fnmatch.fnmatchcase(name, inside) for name in members))
 
     def test_the_sites_ship_whole_and_nothing_else_of_their_folder(self) -> None:
         """Every file of the four ready-made sites, verbatim; under ``sites/`` only those and the needs files."""

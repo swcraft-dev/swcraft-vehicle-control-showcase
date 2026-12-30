@@ -1,0 +1,203 @@
+{
+  "document": "SRS Diagnostics",
+  "formatVersion": 1,
+  "kind": "requirement-link-proposals",
+  "openPart": null,
+  "parts": [
+    {
+      "client": "claude-code",
+      "model": "claude-opus-5-6",
+      "requirements": [
+        "SWR-DIA-001",
+        "SWR-DIA-002",
+        "SWR-DIA-003",
+        "SWR-DIA-004",
+        "SWR-DIA-005",
+        "SWR-DIA-006",
+        "SWR-DIA-007",
+        "SWR-DIA-008",
+        "SWR-DIA-009",
+        "SWR-DIA-010"
+      ],
+      "token": "00000000000000000000000000000003"
+    }
+  ],
+  "proposals": [
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:57ff823924dd4d14ca2bf662b10ee9e19db747966fefe2f46138936e8eb4394e",
+      "group": {
+        "reason": "The diagnostics receives the thermal protection events on this port, which declares a queue length of 4.",
+        "target": {
+          "kind": "port",
+          "name": "rThermalProtectionEvent",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Buffering of thermal protection events"
+      },
+      "requirement": "SWR-DIA-001",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:15fc2dd7079312b0c2910409534e5807dfde1beaabc53e23ca778f47dcf484e1",
+      "group": {
+        "reason": "This runnable processes the thermal protection events; it is triggered by their reception and its events are disabled in the SLEEP mode.",
+        "target": {
+          "kind": "runnable",
+          "name": "ProcessDiagnosticEvent",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Triggering of the event processing"
+      },
+      "requirement": "SWR-DIA-002",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:1b0c3221d74356350d37d34cec81b112ac71fcc3ee638a8b63ab96fc1fbba7b5",
+      "group": {
+        "reason": "This runnable processes the thermal protection events; it is triggered by their reception and its events are disabled in the SLEEP mode.",
+        "target": {
+          "kind": "runnable",
+          "name": "ProcessDiagnosticEvent",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Triggering of the event processing"
+      },
+      "requirement": "SWR-DIA-003",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:b8f3fa0a87127534289511d8e0179dd67dcf8505cfbb5f83f2cb5f2f7163f36c",
+      "group": {
+        "reason": "This runnable starts the write to non-volatile storage with an asynchronous call, so it is the one that must not wait.",
+        "target": {
+          "kind": "runnable",
+          "name": "ProcessDiagnosticEvent",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Storing snapshots"
+      },
+      "requirement": "SWR-DIA-004",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:2df36b2832e2139cbc37a013948accc4709c09121c0ef923387fe6c43c3a5407",
+      "group": {
+        "reason": "This runnable is started when the write call returns and is described as recording whether the snapshot was stored.",
+        "target": {
+          "kind": "runnable",
+          "name": "ConfirmSnapshotStored",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Storing snapshots"
+      },
+      "requirement": "SWR-DIA-005",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:72ea3284857017e3303f804494ced85a9ce06f86a7c09eb908a30f81e809335f",
+      "group": {
+        "reason": "This port provides the diagnostic service whose ReadSnapshot operation returns the snapshot.",
+        "target": {
+          "kind": "port",
+          "name": "pBrakeDiagnostics",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Content of a diagnostic snapshot"
+      },
+      "requirement": "SWR-DIA-006",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:c7596674be4251ec0da862d1b46b82b8bd4c305c6c14a82aa1768474dc8fc9e7",
+      "group": {
+        "reason": "This runnable serves the snapshot requests and is declared concurrent, so requests can overlap.",
+        "target": {
+          "kind": "runnable",
+          "name": "ServeSnapshot",
+          "owner": "DiagnosticManager"
+        },
+        "topic": "Serving snapshot requests"
+      },
+      "requirement": "SWR-DIA-007",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:83a358f41831d9377073407c3c2c0b494782926ede93b3dd6510062716b07656",
+      "group": {
+        "reason": "The requirement names the thermal protection as one of the two that must distinguish the same three thermal states.",
+        "target": {
+          "kind": "swc",
+          "name": "BrakeThermalProtection",
+          "owner": null
+        },
+        "topic": "Common thermal states"
+      },
+      "requirement": "SWR-DIA-008",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:83a358f41831d9377073407c3c2c0b494782926ede93b3dd6510062716b07656",
+      "group": {
+        "reason": "The requirement names the diagnostics as one of the two that must distinguish the same three thermal states.",
+        "target": {
+          "kind": "swc",
+          "name": "DiagnosticManager",
+          "owner": null
+        },
+        "topic": "Common thermal states"
+      },
+      "requirement": "SWR-DIA-008",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:463bc689f5712313217cba5c0063f1c675a0270549aa9e6e2fb03da2203070ea",
+      "group": {
+        "reason": "This is the diagnostic software; the component declares that it can be terminated.",
+        "target": {
+          "kind": "swc",
+          "name": "DiagnosticManager",
+          "owner": null
+        },
+        "topic": "Termination of the diagnostics"
+      },
+      "requirement": "SWR-DIA-009",
+      "version": 1
+    },
+    {
+      "by": "ai",
+      "context": "sha256:5a576f2af9eb045ffd4148353bc2d6ab1164c98b99311be6e32f11bc85feab82",
+      "fingerprint": "sha256:a27d9319186cf93dc7943dffc0b7bab4956a0e399ce138aed56c8530653b6b79",
+      "group": {
+        "reason": "The component holds the last thermal state in its variable LastThermalEvent, which starts as NORMAL.",
+        "target": {
+          "kind": "swc",
+          "name": "DiagnosticManager",
+          "owner": null
+        },
+        "topic": "Recorded state before the first event"
+      },
+      "requirement": "SWR-DIA-010",
+      "version": 1
+    }
+  ]
+}

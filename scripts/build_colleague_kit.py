@@ -6,8 +6,7 @@ with ``toolchain_version`` set, the model, the editor settings, the repository's
 ``.gitattributes`` (so a kit turned into a repository checks out LF on Windows too,
 whatever ``core.autocrlf`` says), the Copilot agent profile and model-guard hook, Kiro's three
 files (its MCP server settings, its steering file and its model-guard hook), the kit's own
-Copilot instructions,
-the trace link search's configuration (``experiments/trace.yaml``), the three legal files
+Copilot instructions, the three legal files
 (``LICENSE``, ``NOTICE`` and ``THIRD-PARTY-NOTICES.md``: the kit ships the third-party code the
 notices name -- Sphinx with its theme alabaster, its extensions sphinx-needs and sphinx-data-viewer,
 the Snowball stemmers, Pygments' style and jQuery in the sites, Marp in the presentation), the
@@ -15,12 +14,12 @@ demonstrations (``demos/README.md``,
 which holds the diagrams and the rejected changes, with ``demos/rejected-changes.json``; the chat
 with the model, ``demos/chat-with-the-model.md``; and the requirements exchange: its walkthrough
 ``demos/requirements-exchange.md`` and its files under ``demos/requirements-exchange/``:
-the requirements team's Sphinx project, its two deliveries, the architect's mapping,
-the answer key, the prepared links and the team's four ready-made sites, and the public
-copy of its presentation, ``demos/requirements-exchange-presentation-public.html``; and the
-test tables: their walkthrough ``demos/test-tables.md`` and the test team's annotations
-folder ``demos/test-tables/annotations/``, by a
-second allowlist and a list of site folders: the
+the requirements' Sphinx project, its two deliveries, the import's answers for the
+command line, the AI assistant's saved proposals, the person's decisions on them, the
+answer key and the four ready-made sites, and the public copy of its presentation,
+``demos/requirements-exchange-presentation-public.html``; and the test tables: their
+walkthrough ``demos/test-tables.md`` and the test team's annotations folder
+``demos/test-tables/annotations/``, by a second allowlist and a list of site folders: the
 rules and the exchange are shown to a colleague the way they are shown on stage, while
 the tests that run them stay out) and the install page, ``docs/guide/install-on-a-workstation.md``,
 as ``README.md``.
@@ -68,7 +67,7 @@ __all__ = ["IGNORED_NAMES", "SITE_REFUSED_NAMES", "ManifestError", "parse_toolch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 KIT_NAME = "vehicle-control-showcase"
-DEFAULT_VERSION = "0.26.0"
+DEFAULT_VERSION = "0.27.0"
 OVERLAY_DIR = PROJECT_ROOT / "kit" / "overlay"
 #: The install page, relative to a project root: the one path both the default and ``main``'s
 #: ``--project-root`` read, so it is written once.
@@ -97,21 +96,21 @@ PROJECT_FILES = (
     ".kiro/settings/mcp.json",
     ".kiro/steering/swcraft.md",
     ".kiro/hooks/swcraft-guard.json",
-    "experiments/trace.yaml",
     *LEGAL_FILES,
 )
 #: The demonstrations, by a second allowlist: the demos page (the diagrams and the rejected
 #: changes) with the data a presenter applies by hand, the chat scenario
 #: ``demos/chat-with-the-model.md``, and the requirements exchange: its walkthrough
-#: ``demos/requirements-exchange.md``, the public HTML of its presentation and its twelve files --
-#: the architect's mapping, the answer key, the prepared links, the team's two
-#: deliveries, the team's Sphinx project (its ``conf.py``, its ``requirements.txt`` and
-#: both sources) and the three needs files the ready-made sites were built from; and the
+#: ``demos/requirements-exchange.md``, the public HTML of its presentation and its files --
+#: the import's answers for the command line, the answer key, the AI assistant's saved
+#: proposals with their README, the person's decisions on them, the two deliveries, the
+#: Sphinx project they were built from (its ``conf.py``, its ``requirements.txt`` and both
+#: sources) and the three needs files the ready-made sites were built from; and the
 #: test tables: ``demos/test-tables.md`` and the test team's two annotated tables, which
 #: ``.vscode/settings.json`` names as the annotations folder. Nothing
-#: else under ``demos/`` ships beyond :data:`DEMO_TREES`: not the team's copy of the
-#: architecture (``team/swcraft/``, written in step 4), not the tests that run the demos,
-#: not the scripts that generate the team's sources, the prepared files and the test team's
+#: else under ``demos/`` ships beyond :data:`DEMO_TREES`: not the architecture's needs file
+#: handed over to the Sphinx project (``team/swcraft/``), not the tests that run the demos,
+#: not the scripts that generate the deliveries' sources, the sites and the test team's
 #: annotations (``scripts/generate_requirements_deliveries.py``,
 #: ``scripts/generate_requirements_prepared.py``, ``scripts/generate_test_annotations.py``
 #: and their shared ``scripts/pinned_swcraft.py`` and ``scripts/repository_rules.py``),
@@ -123,9 +122,15 @@ DEMO_FILES = (
     "demos/rejected-changes.json",
     "demos/requirements-exchange.md",
     "demos/requirements-exchange-presentation-public.html",
-    "demos/requirements-exchange/team.needs-mapping.yaml",
+    "demos/requirements-exchange/import-answers.yaml",
     "demos/requirements-exchange/answer-key.json",
-    "demos/requirements-exchange/prepared-links.json",
+    "demos/requirements-exchange/decisions.json",
+    "demos/requirements-exchange/proposals/README.md",
+    "demos/requirements-exchange/proposals/no-document.proposals.json",
+    "demos/requirements-exchange/proposals/srs-brake-control-5e255eb9.proposals.json",
+    "demos/requirements-exchange/proposals/srs-diagnostics-c6b59020.proposals.json",
+    "demos/requirements-exchange/proposals/srs-driver-information-0e0de5fa.proposals.json",
+    "demos/requirements-exchange/proposals/srs-thermal-protection-c55cfeb4.proposals.json",
     "demos/requirements-exchange/deliveries/1.0/needs.json",
     "demos/requirements-exchange/deliveries/1.1/needs.json",
     "demos/requirements-exchange/team/conf.py",
@@ -139,8 +144,8 @@ DEMO_FILES = (
     "demos/test-tables/annotations/components.csv",
     "demos/test-tables/annotations/scheduling.csv",
 )
-#: The requirements team's ready-made sites, which steps 4 and 5 open, and delivery 1.0's site
-#: as the team built it before any handover (``1.0-original``): every file under each
+#: The requirements' ready-made sites, which the walkthrough opens, and delivery 1.0's site
+#: as it was built before any handover (``1.0-original``): every file under each
 #: folder ships (Sphinx's pages, scripts, style sheets and images). A folder that is
 #: missing or empty is refused by name, and so is a file no reader opens: a dotfile or a
 #: dot folder (Sphinx's ``.buildinfo``, a ``.doctrees``) or Sphinx-Needs' build report

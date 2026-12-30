@@ -15,13 +15,16 @@ colleague kit, its `README.md`) takes them:
    accepted, rejected, not reviewed and stale, and a renamed runnable keeps its review. Its files are under
    `test-tables/`.
 5. [The requirements exchange](requirements-exchange.md) — a walkthrough, in VS Code and on the
-   command line. A synthetic requirements team delivers its requirements as a Sphinx-Needs
-   `needs.json`; the architect imports them, links them to the model with the trace link search, and
-   builds the architecture's own `needs.json`, which the team's Sphinx site shows beside its
-   requirements, each architecture element a link into VS Code. The team's next delivery changes a
-   linked requirement, and the link stays unconfirmed on both sides until the architect confirms it.
-   Its files are under `requirements-exchange/`. The same exchange, told to an audience in ten
-   slides (*Enrich, never change*), is
+   command line. The requirements' authors deliver them as a Sphinx-Needs `needs.json` (synthetic,
+   like the rest). The architect imports the file: SWCraft asks what its types and fields mean and
+   keeps the answers in `swcraft.yaml`. An AI assistant proposes which element each requirement
+   belongs to, the architect decides on every proposal in *Link Requirements*, and only the approved
+   links are written into the model. The build draws the traceability page and writes the
+   architecture's own `needs.json`, which the authors' Sphinx site shows beside the requirements,
+   each architecture element a link into VS Code. The next delivery changes a linked requirement, and
+   the link stays unconfirmed on both sides until the architect confirms it.
+   Its files are under `requirements-exchange/`. The same exchange, told to an audience in twelve
+   slides (*Links added, requirements never changed*), is
    [requirements-exchange-presentation-public.html](requirements-exchange-presentation-public.html):
    open it in a browser.
 
@@ -84,7 +87,7 @@ each one is a few lines in the editor.
 
 ### The nine demos
 
-The "what the build says" column quotes the message of SWCraft **0.26.0**, the release these demos
+The "what the build says" column quotes the message of SWCraft **0.27.0**, the release these demos
 were measured on. The rule id is what identifies a refusal; the wording of a message may change
 between releases.
 

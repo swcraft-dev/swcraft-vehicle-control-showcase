@@ -16,5 +16,8 @@ __pycache__/
 # The licensed AUTOSAR schema — never part of the kit, never committed.
 schemas/
 
-# The requirements team's copy of the architecture (the requirements exchange).
+# The architecture's needs file handed over to the requirements' Sphinx project (the requirements exchange).
 demos/requirements-exchange/team/swcraft/
+
+# SWCraft's link proposals and approvals, also when the folder is made by hand
+requirement-links/

@@ -61,7 +61,7 @@ and press *Model → Build* for the whole build: ARXML, diagrams and the require
 |---|---|
 | **The story** | Brake thermal protection in a three-level vehicle: an ASIL safety goal split over two channels, down to tasks on a two-core processor. [Model tour](docs/guide/model-tour.md) |
 | **Rejected changes** | Small edits to the model, each refused by the one rule it breaks. [demos/README.md](demos/README.md#rejected-changes) |
-| **Requirements exchange** | A requirements team's delivery imported, linked to the architecture and published back to the team's Sphinx-Needs site. [requirements-exchange.md](demos/requirements-exchange.md) |
+| **Requirements exchange** | A delivery of requirements imported, linked to the architecture from an AI assistant's proposals that a person approves, and published back to the authors' Sphinx-Needs site. [requirements-exchange.md](demos/requirements-exchange.md) |
 | **Diagrams in VS Code** | Ctrl+click (Cmd+click on macOS) a drawn element to open its model file, and go back. [demos/README.md](demos/README.md#diagrams-in-vs-code) |
 | **Test tables** | What a test team verifies, as tables, with a test team's review in every state. [test-tables.md](demos/test-tables.md) |
 | **Chat with the model** | Ask about the model in GitHub Copilot or Kiro, get a change proposed, approve or reject it. [chat-with-the-model.md](demos/chat-with-the-model.md) |
@@ -76,6 +76,6 @@ SWCraft's checks, not a safety concept.
 
 ## License
 
-Apache License 2.0: [LICENSE](LICENSE) and [NOTICE](NOTICE). The requirements team's ready-made
+Apache License 2.0: [LICENSE](LICENSE) and [NOTICE](NOTICE). The requirements exchange's ready-made
 sites and the presentation carry third-party code under its own licences, listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The name "SWCraft" is not licensed.
